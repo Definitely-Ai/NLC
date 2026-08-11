@@ -18,6 +18,10 @@ const labels = {
     cta: "Plan Your Visit",
     ctaHref: "/im-new#plan-your-visit",
     tagline: "Bonita Springs, FL",
+    navigation: "Primary navigation",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    skip: "Skip to main content",
   },
   es: {
     nav: [
@@ -32,6 +36,10 @@ const labels = {
     cta: "Planifica tu Visita",
     ctaHref: "/es/im-new#plan-your-visit",
     tagline: "Bonita Springs, FL",
+    navigation: "Navegación principal",
+    openMenu: "Abrir menú",
+    closeMenu: "Cerrar menú",
+    skip: "Saltar al contenido principal",
   },
 };
 
@@ -55,16 +63,22 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
-
   return (
     <header
+      lang={es ? "es" : "en"}
       className={`fixed inset-x-0 top-0 z-50 bg-sand-50/90 backdrop-blur-md transition-all duration-300 ${
         scrolled ? "py-2.5 shadow-sm shadow-sea-900/10" : "py-4"
       }`}
     >
+      <a href="#main-content" className="skip-link">
+        {t.skip}
+      </a>
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5">
-        <Link href={home} className="flex items-center gap-3">
+        <Link
+          href={home}
+          onClick={() => setOpen(false)}
+          className="flex items-center gap-3"
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo-mark.png"
@@ -81,11 +95,12 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav aria-label={t.navigation} className="hidden items-center gap-6 lg:flex">
           {t.nav.map((l) => (
             <Link
               key={l.href}
               href={l.href}
+              aria-current={pathname === l.href ? "page" : undefined}
               className={`text-sm font-medium transition-colors ${
                 pathname === l.href
                   ? "text-gold-600"
@@ -114,14 +129,18 @@ export default function Header() {
           <Link
             href={switchHref}
             aria-label={es ? "Switch to English" : "Cambiar a español"}
+            onClick={() => setOpen(false)}
             className="rounded-full border border-sea-200 px-3 py-1.5 text-xs font-bold tracking-wide text-sea-700"
           >
             {es ? "EN" : "ES"}
           </Link>
           <button
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-            className="text-sea-900"
+            type="button"
+            onClick={() => setOpen((current) => !current)}
+            aria-label={open ? t.closeMenu : t.openMenu}
+            aria-controls="mobile-navigation"
+            aria-expanded={open}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-sea-900 transition-colors hover:bg-sea-100"
           >
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               {open ? (
@@ -135,12 +154,18 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-sea-100 bg-sand-50 px-5 py-4 lg:hidden">
+        <nav
+          id="mobile-navigation"
+          aria-label={t.navigation}
+          className="border-t border-sea-100 bg-sand-50 px-5 py-4 lg:hidden"
+        >
           <div className="flex flex-col gap-1">
             {t.nav.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
+                aria-current={pathname === l.href ? "page" : undefined}
+                onClick={() => setOpen(false)}
                 className="rounded-lg px-3 py-2.5 font-medium text-sea-900 hover:bg-sea-50"
               >
                 {l.label}
@@ -148,6 +173,7 @@ export default function Header() {
             ))}
             <Link
               href={t.ctaHref}
+              onClick={() => setOpen(false)}
               className="mt-2 rounded-full bg-sea-700 px-4 py-2.5 text-center font-semibold text-white"
             >
               {t.cta}

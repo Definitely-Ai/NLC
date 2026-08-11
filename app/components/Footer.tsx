@@ -58,7 +58,7 @@ export default function Footer() {
   const t = es ? labels.es : labels.en;
 
   return (
-    <footer className="bg-sea-900 text-sand-100">
+    <footer lang={es ? "es" : "en"} className="bg-sea-900 text-sand-100">
       <div className="mx-auto max-w-6xl px-5 py-14">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
