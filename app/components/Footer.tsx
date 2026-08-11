@@ -24,10 +24,11 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-5 py-14">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <p className="font-display text-2xl font-semibold text-sand-50">
-              New Life Church
-            </p>
-            <p className="mt-1 font-display text-sea-300 italic">We Love Bonita.</p>
+            <span className="inline-flex items-center rounded-xl bg-white px-3 py-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="New Life Church — NLC" className="h-10 w-auto" />
+            </span>
+            <p className="mt-3 font-display text-sea-300 italic">We Love Bonita.</p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-sand-100/70">
               Making disciples of Jesus Christ in Bonita and beyond — helping
               people love God wholeheartedly, learn His Word faithfully, and

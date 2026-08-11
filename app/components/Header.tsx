@@ -38,20 +38,18 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5">
-        <Link href="/" className="group flex items-center gap-2.5">
+        <Link href="/" className="flex items-center">
           <span
-            className={`flex h-9 w-9 items-center justify-center rounded-full font-display text-lg font-semibold transition-colors ${
-              dark ? "bg-sand-50 text-sea-800" : "bg-sea-700 text-sand-50"
+            className={`flex items-center rounded-xl bg-white px-3 py-1.5 transition-shadow ${
+              dark ? "shadow-lg shadow-sea-950/30" : "shadow-sm shadow-sea-900/10"
             }`}
           >
-            N
-          </span>
-          <span
-            className={`font-display text-lg font-semibold tracking-tight transition-colors ${
-              dark ? "text-sand-50" : "text-sea-900"
-            }`}
-          >
-            New Life Church
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt="New Life Church — NLC"
+              className="h-9 w-auto"
+            />
           </span>
         </Link>
 
