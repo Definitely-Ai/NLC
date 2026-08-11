@@ -7,3 +7,90 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# New Life Church Bonita Springs — Agent Guide
+
+Production site for a real church: **https://nlc-rust.vercel.app** (repo: Definitely-Ai/NLC).
+**Every push to `main` deploys to production automatically via Vercel.** There is no staging
+environment — treat `main` as live.
+
+## Non-negotiable workflow
+
+1. Make your changes.
+2. Run **`npm run check`** (preflight + lint + production build). It must pass. Do not
+   commit if it fails — a red build on `main` means a broken deploy attempt on the live site.
+3. Commit with a descriptive message and push to `main`. GitHub Actions runs the same
+   checks (`.github/workflows/ci.yml`); Vercel deploys.
+4. If you can, verify the deploy: `curl -s https://nlc-rust.vercel.app/ | grep "<something you changed>"`
+   (deploys take ~1–2 minutes).
+
+`npm run preflight` alone (fast, no build) checks: EN/ES page parity, broken internal
+links, required church facts in the footer, required assets, and the Realm giving link.
+Read its output — it tells you exactly what to fix.
+
+## The one rule agents break most: bilingual parity
+
+The site is fully bilingual. Every page exists twice:
+
+- English: `app/<route>/page.tsx`
+- Spanish: `app/es/<route>/page.tsx` (same route name, translated content, `/es/...` internal links)
+
+**If you add, remove, or meaningfully change a page or its content, do the same to its
+counterpart in the other language.** Preflight fails on missing pages, but it cannot
+detect untranslated *content* changes — that's on you. The `Header.tsx` and `Footer.tsx`
+components are shared and hold both languages in their `labels` objects; update both.
+
+## Architecture (small on purpose)
+
+- Next.js (App Router) + Tailwind v4. **All pages are static** — no server code, no
+  database, no environment variables. Keep it that way unless the user asks otherwise.
+- Shared components live in `app/components/`: `Header.tsx` (nav + EN/ES toggle),
+  `Footer.tsx`, `PageHero.tsx` (interior page banner).
+- Design tokens are CSS variables in `app/globals.css` under `@theme`. The palette comes
+  from the church's logo: teal `sea-*` (#0e3d45 core), sage `sage-*` (#619277),
+  gold `gold-*` (#d5ab55), warm neutrals `sand-*`. `coral-*` is a legacy alias for gold —
+  don't use it in new code.
+- **Gotcha:** Tailwind does not generate a `font-display` utility (name collides with the
+  CSS property). The `.font-display` class is defined manually in `globals.css` — that's
+  the serif (Fraunces) heading font. Don't remove it.
+- Images are plain `<img>` tags (each needs the eslint-disable comment you'll see nearby).
+  Team photos in `public/team/`, logo files `public/logo.png` + `public/logo-mark.png`.
+
+## Live-data embeds (do not hardcode replacements)
+
+These stay current with zero maintenance — never replace them with a pinned video ID:
+
+- Latest sermon players embed the church's YouTube **uploads playlist**
+  `UUtWBqHJ4TH87p1_8zU_gz9w` (newest video always plays first). Used on the home and
+  sermons pages, both languages.
+- Students page music embeds: Hillsong Young & Free `UUaf7q8YEniBFuoIwxiLK5sw`,
+  Elevation Rhythm `UUQkkUENA70kTn495yEj6TwQ`.
+
+## Facts that must never drift (preflight enforces most of these)
+
+- Address: 3971 Via Del Rey, Bonita Springs, FL 34134
+- Phone: (239) 992-2952 · Email: pastor@nlcbonita.com
+- Sundays: Worship 10:00 AM · Life Groups 11:15 AM · Office: Mon–Thu 9 AM–4 PM
+- Online giving: https://onrealm.org/NewLifeChurchBonitaSprings/-/form/give/now
+- Socials: facebook.com/nlcbonita · instagram.com/nlcbonita · youtube.com/@NLCBonita
+- Footer credit "Website donated with ♥ by aidreambuilders.com" must remain.
+- Pastors: James Julian (Senior), Rick Futch (Associate, Worship & Next Gen).
+  Team: Amanda, Christine. Photos in `public/team/` match these names — do not swap them.
+
+## Voice & style decisions the owner has already made (don't relitigate)
+
+- Bright, colorful, logo-derived palette. The owner rejected both a dark theme and a
+  washed-out white one — keep sections tinted (`sea-100`, `sage-100`, `gold-100`).
+- Humor is welcome but must be **biblical wit, never slang or corny** (e.g. "Psalm 150
+  said it, not us", "the fishermen dropped their nets with less notice"). No "pull up",
+  no meme-speak, minimal emoji.
+- No Facebook timeline embed widgets — the owner explicitly rejected them. Social presence
+  is branded follow cards only.
+- Do not add cookie banners, popups, or newsletter modals.
+
+## Local dev
+
+`npm run dev` → http://localhost:3000 (a `.claude/launch.json` config named `nlc-dev`
+exists for browser preview). Test mobile (375px) and tablet (768px) widths for layout
+changes — the site must never scroll horizontally.
+

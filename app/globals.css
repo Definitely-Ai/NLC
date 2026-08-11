@@ -28,8 +28,9 @@
   --color-gold-300: #e2c377;
   --color-gold-400: #ddb967;
   --color-gold-500: #d5ab55;
-  --color-gold-600: #b8903b;
-  --color-gold-700: #96742d;
+  /* Darker gold steps keep small gold text readable on sand and white. */
+  --color-gold-600: #85621d;
+  --color-gold-700: #765414;
   /* legacy aliases (coral-* classes now render logo gold) */
   --color-coral-400: #ddb967;
   --color-coral-500: #d5ab55;
@@ -59,8 +60,9 @@ body {
 }
 
 :where(a, button):focus-visible {
-  outline: 3px solid var(--color-gold-500);
-  outline-offset: 3px;
+  outline: 3px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--color-sea-950);
 }
 
 .skip-link {
