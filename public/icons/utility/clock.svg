@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="clock-title">
+  <title id="clock-title">Clock</title>
+  <circle cx="24" cy="24" r="16.5" stroke="#0E3D45" stroke-width="2.25"/>
+  <path d="M24 9.5v2M38.5 24h-2M24 38.5v-2M9.5 24h2" stroke="#619277" stroke-width="2.25" stroke-linecap="round"/>
+  <path d="M24 14.5V24" stroke="#0E3D45" stroke-width="2.25" stroke-linecap="round"/>
+  <path d="m24 24 7.25 4.5" stroke="#D5AB55" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="24" r="2" fill="#619277"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="kids-icon-title" fill="none">
+  <title id="kids-icon-title">Kids ministry growing child icon</title>
+  <path d="M14.5 15.8C10.6 15.6 8.2 13.2 8 9.3c3.9.2 6.3 2.6 6.5 6.5Z" fill="#619277" stroke="#0E3D45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33.5 15.8c3.9-.2 6.3-2.6 6.5-6.5-3.9.2-6.3 2.6-6.5 6.5Z" fill="#619277" stroke="#0E3D45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="14" r="3.75" fill="#D5AB55" stroke="#0E3D45" stroke-width="2.25"/>
+  <path d="M24 18.75v12.5M23.75 22.75c-3.9-.3-7.15-2.7-9.25-6.95M24.25 22.75c3.9-.3 7.15-2.7 9.25-6.95M24 31.25 18 39M24 31.25 30 39" stroke="#0E3D45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14.5 40.5c2.75-1.2 5.8-1.8 9.5-1.8s6.75.6 9.5 1.8" stroke="#D5AB55" stroke-width="2.25" stroke-linecap="round"/>
+</svg>

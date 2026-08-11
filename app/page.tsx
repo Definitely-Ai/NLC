@@ -42,7 +42,7 @@ export default function Home() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(60rem 34rem at 85% -10%, #e3eee6 0%, transparent 60%), radial-gradient(46rem 28rem at 0% 110%, #f6ecd6 0%, transparent 55%), linear-gradient(180deg, #f2f7f6 0%, #fcfcfb 100%)",
+              "radial-gradient(60rem 36rem at 88% -12%, #a7c7b0 0%, transparent 60%), radial-gradient(48rem 30rem at -8% 115%, #ecd9a9 0%, transparent 58%), radial-gradient(70rem 44rem at 50% 120%, #c2dad6 0%, transparent 55%), linear-gradient(180deg, #e0edea 0%, #f4f1e9 100%)",
           }}
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -50,7 +50,7 @@ export default function Home() {
           src="/logo-mark.png"
           alt=""
           aria-hidden="true"
-          className="animate-float absolute right-[-4rem] top-1/2 hidden w-[26rem] -translate-y-1/2 opacity-[0.08] lg:block"
+          className="animate-float absolute right-[-4rem] top-1/2 hidden w-[26rem] -translate-y-1/2 opacity-[0.14] lg:block"
         />
 
         <div className="relative mx-auto w-full max-w-6xl px-5 pt-32 pb-20">
@@ -166,7 +166,7 @@ export default function Home() {
             ].map(([t, d], i) => (
               <div
                 key={t}
-                className={`rounded-2xl border border-sea-100 bg-white p-6 shadow-sm ${
+                className={`rounded-2xl p-6 shadow-sm ${["bg-sea-100","bg-gold-100","bg-sage-100"][i]} ${
                   i === 1 ? "sm:translate-x-6" : ""
                 }`}
               >
@@ -181,7 +181,7 @@ export default function Home() {
       </section>
 
       {/* Ministries */}
-      <section className="bg-sea-50 py-24">
+      <section className="bg-sea-100 py-24">
         <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
@@ -230,9 +230,13 @@ export default function Home() {
             &ldquo;Church isn&apos;t a building you visit — it&apos;s a family
             you belong to. Come as you are. We&apos;ll save you a seat.&rdquo;
           </p>
-          <p className="mt-6 font-display text-sage-300 italic">
-            Pastor James Julian · Senior Pastor
-          </p>
+          <div className="mt-7 flex items-center justify-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/team/james.jpg" alt="Pastor James Julian" className="h-14 w-14 rounded-full border-2 border-gold-500 object-cover object-top" />
+            <p className="font-display text-sage-300 italic">
+              Pastor James Julian · Senior Pastor
+            </p>
+          </div>
           <Link
             href="/who-we-are"
             className="mt-8 inline-block rounded-full bg-sand-50 px-7 py-3 font-semibold text-sea-900 transition-transform hover:scale-105"
@@ -243,7 +247,7 @@ export default function Home() {
       </section>
 
       {/* Visit CTA */}
-      <section className="bg-sand-100 py-24">
+      <section className="bg-sage-100 py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
           <div>
             <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">New Life Church small favicon</title>
+  <desc id="desc">One sage leaf beside a gold cross on deep teal</desc>
+  <rect width="64" height="64" rx="14" fill="#0E3D45"/>
+  <path d="M10.5 36.5c-1.5-12.4 5.9-22.2 18.2-25.1 4.5 11.8-.6 22.7-13 28.7l-5.2-3.6Z" fill="#A7C7B0"/>
+  <g fill="none" stroke="#D5AB55" stroke-width="6.5" stroke-linecap="square">
+    <path d="M42 17v34"/>
+    <path d="M32 31h21"/>
+  </g>
+</svg>

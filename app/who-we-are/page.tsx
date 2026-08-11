@@ -12,23 +12,23 @@ const pastors = [
   {
     name: "James Julian",
     role: "Senior Pastor",
-    initials: "JJ",
+    photo: "/team/james.jpg",
     bio: "Born in Greeneville, Tennessee, Pastor James studied at Gardner-Webb University and New Orleans Baptist Theological Seminary. Before coming to New Life in 2018, he served churches in North Carolina, Louisiana, and Tennessee for over a decade. He and his wife Haley have two daughters, Joy and Natalie.",
   },
   {
     name: "Rick Futch",
     role: "Associate Pastor · Worship & Next Gen",
-    initials: "RF",
+    photo: "/team/rick.jpg",
     bio: "Called to vocational ministry while at the University of Miami, Rick brings years of experience in youth, worship, and missions across Florida, Texas, and Tennessee. He also serves with The Forerunner Group as a worship leader and missions mobilizer. Rick lives in Estero with his wife Emily and their three children.",
   },
 ];
 
 const team = [
-  { name: "Amanda", role: "Pastoral Ministry Team", initials: "A" },
+  { name: "Amanda", role: "Pastoral Ministry Team", photo: "/team/amanda.jpg" },
   {
     name: "Christine",
     role: "Office Administrator · Bonita Springs Academy Director",
-    initials: "C",
+    photo: "/team/christine.jpg",
   },
 ];
 
@@ -71,9 +71,12 @@ export default function WhoWeAre() {
               className="rounded-3xl border border-sea-100 bg-white p-8 shadow-sm"
             >
               <div className="flex items-center gap-4">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-sea-700 font-display text-xl font-semibold text-sand-50">
-                  {p.initials}
-                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={p.photo}
+                  alt={p.name}
+                  className="h-20 w-20 rounded-full border-2 border-gold-500 object-cover object-top"
+                />
                 <div>
                   <p className="font-display text-2xl font-semibold text-sea-900">
                     {p.name}
@@ -95,9 +98,12 @@ export default function WhoWeAre() {
               key={p.name}
               className="flex items-center gap-4 rounded-2xl border border-sea-100 bg-white p-6 shadow-sm"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sea-100 font-display text-lg font-semibold text-sea-700">
-                {p.initials}
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p.photo}
+                alt={p.name}
+                className="h-16 w-16 shrink-0 rounded-full border-2 border-sage-500 object-cover object-top"
+              />
               <div>
                 <p className="font-display text-xl font-semibold text-sea-900">
                   {p.name}

@@ -8,28 +8,43 @@ export default function PageHero({
   subtitle?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-sea-50 pt-36 pb-16">
+    <section className="relative overflow-hidden pt-36 pb-16">
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(50rem 26rem at 88% -10%, #e3eee6 0%, transparent 60%), radial-gradient(40rem 22rem at 0% 110%, #f6ecd6 0%, transparent 55%), linear-gradient(180deg, #f2f7f6 0%, #fcfcfb 100%)",
+            "radial-gradient(50rem 28rem at 90% -10%, #619277 0%, transparent 60%), radial-gradient(40rem 24rem at -5% 115%, #d5ab55 0%, transparent 55%), linear-gradient(135deg, #1d4e56 0%, #2a6168 55%, #3a7a7e 100%)",
         }}
       />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logo-mark.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute right-[-3rem] bottom-[-4rem] hidden w-72 rotate-6 opacity-10 brightness-0 invert lg:block"
+      />
       <div className="relative mx-auto max-w-6xl px-5">
-        <p className="animate-fade-up text-xs font-semibold tracking-[0.22em] text-gold-600 uppercase">
+        <p className="animate-fade-up text-xs font-semibold tracking-[0.22em] text-gold-300 uppercase">
           {kicker}
         </p>
-        <h1 className="animate-fade-up delay-100 mt-3 max-w-3xl font-display text-4xl leading-tight font-semibold text-sea-900 sm:text-6xl">
+        <h1 className="animate-fade-up delay-100 mt-3 max-w-3xl font-display text-4xl leading-tight font-semibold text-white sm:text-6xl">
           {title}
         </h1>
         {subtitle && (
-          <p className="animate-fade-up delay-200 mt-5 max-w-2xl text-lg leading-relaxed text-sea-800/75">
+          <p className="animate-fade-up delay-200 mt-5 max-w-2xl text-lg leading-relaxed text-sea-50/90">
             {subtitle}
           </p>
         )}
         <div className="animate-fade-up delay-200 mt-8 h-1 w-24 rounded-full bg-gold-500" />
       </div>
+      <svg
+        className="absolute bottom-[-1px] left-0 w-full text-sand-50"
+        viewBox="0 0 1440 50"
+        fill="currentColor"
+        preserveAspectRatio="none"
+      >
+        <path d="M0 30c120 14 300 22 480 17s360-20 540-22 300 12 420 19v6H0V30z" />
+      </svg>
     </section>
   );
 }
