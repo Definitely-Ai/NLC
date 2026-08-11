@@ -52,7 +52,7 @@ export default function LifeGroups() {
               key={g.title}
               className="rounded-2xl border border-sea-100 bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
             >
-              <p className="text-xs font-semibold tracking-widest text-coral-600 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
                 {g.who}
               </p>
               <p className="mt-2 font-display text-2xl font-semibold text-sea-900">
@@ -71,7 +71,7 @@ export default function LifeGroups() {
             </p>
             <Link
               href="/contact"
-              className="mt-5 inline-block w-fit rounded-full bg-coral-500 px-6 py-2.5 font-semibold text-white transition-colors hover:bg-coral-600"
+              className="mt-5 inline-block w-fit rounded-full bg-gold-500 px-6 py-2.5 font-semibold text-sea-950 transition-colors hover:bg-gold-400"
             >
               Ask a Question
             </Link>

@@ -1,0 +1,142 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import PageHero from "../../components/PageHero";
+
+export const metadata: Metadata = {
+  title: "Quiénes Somos",
+  description:
+    "Conoce a los pastores y al equipo de New Life Church Bonita Springs, y nuestra misión de hacer discípulos de Jesucristo en Bonita y más allá.",
+};
+
+const pastors = [
+  {
+    name: "James Julian",
+    role: "Pastor Principal",
+    initials: "JJ",
+    bio: "Nacido en Greeneville, Tennessee, el Pastor James estudió en Gardner-Webb University y en el Seminario Teológico Bautista de Nueva Orleans. Antes de llegar a New Life en 2018, sirvió en iglesias de Carolina del Norte, Luisiana y Tennessee por más de una década. Él y su esposa Haley tienen dos hijas, Joy y Natalie.",
+  },
+  {
+    name: "Rick Futch",
+    role: "Pastor Asociado · Adoración y Nueva Generación",
+    initials: "RF",
+    bio: "Llamado al ministerio vocacional mientras estudiaba en la Universidad de Miami, Rick aporta años de experiencia en jóvenes, adoración y misiones en Florida, Texas y Tennessee. También sirve con The Forerunner Group como líder de adoración y movilizador de misiones. Rick vive en Estero con su esposa Emily y sus tres hijos.",
+  },
+];
+
+const team = [
+  { name: "Amanda", role: "Equipo de Ministerio Pastoral", initials: "A" },
+  {
+    name: "Christine",
+    role: "Administradora de Oficina · Directora de Bonita Springs Academy",
+    initials: "C",
+  },
+];
+
+const values = [
+  {
+    title: "Centrados en el Evangelio",
+    text: "Jesús — Su vida, muerte y resurrección — es el centro de cada sermón, canción y ministerio.",
+  },
+  {
+    title: "Saturados de la Biblia",
+    text: "Enseñamos la Palabra fielmente, libro por libro, confiando en que la Escritura hace lo que solo ella puede hacer.",
+  },
+  {
+    title: "Formados como Familia",
+    text: "La iglesia es una familia, no un evento. Conocemos los nombres, compartimos comidas y llevamos las cargas unos de otros.",
+  },
+  {
+    title: "Amamos a Nuestra Comunidad",
+    text: "Amamos a Bonita no es un eslogan — es cómo servimos a escuelas, vecinos y nuestra ciudad.",
+  },
+];
+
+export default function WhoWeAreEs() {
+  return (
+    <>
+      <PageHero
+        kicker="Quiénes Somos"
+        title="Una familia de iglesia en misión."
+        subtitle="Nuestra misión es hacer discípulos de Jesucristo en Bonita y más allá — ayudando a las personas a amar a Dios de todo corazón, aprender Su Palabra fielmente y vivir para Su gloria cada día. (Colosenses 1:28)"
+      />
+
+      <section className="mx-auto max-w-6xl px-5 py-20">
+        <h2 className="font-display text-3xl font-semibold text-sea-900">
+          Nuestros Pastores
+        </h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {pastors.map((p) => (
+            <div
+              key={p.name}
+              className="rounded-3xl border border-sea-100 bg-white p-8 shadow-sm"
+            >
+              <div className="flex items-center gap-4">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-sea-700 font-display text-xl font-semibold text-sand-50">
+                  {p.initials}
+                </span>
+                <div>
+                  <p className="font-display text-2xl font-semibold text-sea-900">
+                    {p.name}
+                  </p>
+                  <p className="text-sm font-medium text-gold-600">{p.role}</p>
+                </div>
+              </div>
+              <p className="mt-5 leading-relaxed text-sea-800/75">{p.bio}</p>
+            </div>
+          ))}
+        </div>
+
+        <h2 className="mt-16 font-display text-3xl font-semibold text-sea-900">
+          Equipo de Ministerio
+        </h2>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          {team.map((p) => (
+            <div
+              key={p.name}
+              className="flex items-center gap-4 rounded-2xl border border-sea-100 bg-white p-6 shadow-sm"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sea-100 font-display text-lg font-semibold text-sea-700">
+                {p.initials}
+              </span>
+              <div>
+                <p className="font-display text-xl font-semibold text-sea-900">
+                  {p.name}
+                </p>
+                <p className="text-sm text-sea-800/70">{p.role}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-sea-50 py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className="font-display text-3xl font-semibold text-sea-900">
+            Lo que nos define
+          </h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {values.map((v) => (
+              <div
+                key={v.title}
+                className="rounded-2xl border border-sea-100 bg-white p-7 shadow-sm"
+              >
+                <p className="font-display text-xl font-semibold text-sea-800">
+                  {v.title}
+                </p>
+                <p className="mt-2 leading-relaxed text-sea-800/70">{v.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 text-center">
+            <Link
+              href="/es/im-new"
+              className="inline-block rounded-full bg-sea-700 px-7 py-3.5 font-semibold text-white shadow-lg shadow-sea-700/20 transition-all hover:scale-105 hover:bg-sea-800"
+            >
+              Ven a Conocernos Este Domingo
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

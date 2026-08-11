@@ -8,33 +8,28 @@ export default function PageHero({
   subtitle?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-sea-900 pt-36 pb-20">
+    <section className="relative overflow-hidden bg-sea-50 pt-36 pb-16">
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(60rem 30rem at 85% 0%, #29666b 0%, transparent 60%), linear-gradient(180deg, #12292c 0%, #1e4347 100%)",
+            "radial-gradient(50rem 26rem at 88% -10%, #e3eee6 0%, transparent 60%), radial-gradient(40rem 22rem at 0% 110%, #f6ecd6 0%, transparent 55%), linear-gradient(180deg, #f2f7f6 0%, #fcfcfb 100%)",
         }}
       />
       <div className="relative mx-auto max-w-6xl px-5">
-        <p className="animate-fade-up font-display text-sea-300 italic">{kicker}</p>
-        <h1 className="animate-fade-up delay-100 mt-3 max-w-3xl font-display text-4xl leading-tight font-semibold text-sand-50 sm:text-6xl">
+        <p className="animate-fade-up text-xs font-semibold tracking-[0.22em] text-gold-600 uppercase">
+          {kicker}
+        </p>
+        <h1 className="animate-fade-up delay-100 mt-3 max-w-3xl font-display text-4xl leading-tight font-semibold text-sea-900 sm:text-6xl">
           {title}
         </h1>
         {subtitle && (
-          <p className="animate-fade-up delay-200 mt-5 max-w-2xl text-lg leading-relaxed text-sand-100/80">
+          <p className="animate-fade-up delay-200 mt-5 max-w-2xl text-lg leading-relaxed text-sea-800/75">
             {subtitle}
           </p>
         )}
+        <div className="animate-fade-up delay-200 mt-8 h-1 w-24 rounded-full bg-gold-500" />
       </div>
-      <svg
-        className="absolute bottom-[-1px] left-0 w-full text-sand-50"
-        viewBox="0 0 1440 60"
-        fill="currentColor"
-        preserveAspectRatio="none"
-      >
-        <path d="M0 36c120 16 300 26 480 20s360-24 540-26 300 14 420 22v8H0V36z" />
-      </svg>
     </section>
   );
 }

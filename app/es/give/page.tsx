@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import PageHero from "../../components/PageHero";
+
+export const metadata: Metadata = {
+  title: "Ofrendar",
+  description:
+    "Ofrendar en New Life Church Bonita Springs es un acto de adoración. Da en persona los domingos o por correo — cada ofrenda impulsa el ministerio en Bonita y más allá.",
+};
+
+export default function GiveEs() {
+  return (
+    <>
+      <PageHero
+        kicker="Ofrendar"
+        title="La generosidad es adoración."
+        subtitle='"Cada uno dé como propuso en su corazón: no con tristeza, ni por necesidad, porque Dios ama al dador alegre." — 2 Corintios 9:7'
+      />
+
+      <section className="mx-auto max-w-6xl px-5 py-20">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="rounded-3xl border border-sea-100 bg-white p-9 shadow-sm">
+            <p className="font-display text-2xl font-semibold text-sea-900">
+              Da en persona
+            </p>
+            <p className="mt-3 leading-relaxed text-sea-800/75">
+              Acompáñanos cualquier domingo y da durante el servicio de
+              adoración — también hay una caja de ofrendas en el vestíbulo.
+            </p>
+            <p className="mt-5 font-display text-lg text-sea-700">
+              Domingos · 10:00 AM
+            </p>
+          </div>
+          <div className="rounded-3xl border border-sea-100 bg-white p-9 shadow-sm">
+            <p className="font-display text-2xl font-semibold text-sea-900">
+              Da por correo
+            </p>
+            <p className="mt-3 leading-relaxed text-sea-800/75">
+              Los cheques pueden hacerse a nombre de{" "}
+              <span className="font-semibold">New Life Church</span> y enviarse
+              a:
+            </p>
+            <address className="mt-5 font-display text-lg text-sea-700 not-italic">
+              3971 Via Del Rey
+              <br />
+              Bonita Springs, FL 34134
+            </address>
+          </div>
+        </div>
+
+        <div className="mt-14 grid gap-5 sm:grid-cols-3">
+          {[
+            ["Local", "Ministerio en Bonita — niños, estudiantes, familias y vecinos servidos cada semana."],
+            ["Fiel", "Cada dólar es administrado con integridad y responsabilidad por nuestro liderazgo."],
+            ["Más Allá", "Misiones y alianzas llevando el evangelio mucho más allá de Bonita Springs."],
+          ].map(([t, d]) => (
+            <div key={t} className="rounded-2xl bg-sea-50 p-7">
+              <p className="font-display text-xl font-semibold text-sea-800">{t}</p>
+              <p className="mt-2 leading-relaxed text-sea-800/70">{d}</p>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-12 text-center text-sea-800/70">
+          ¿Preguntas sobre las ofrendas? Llama a la oficina al{" "}
+          <a href="tel:+12399922952" className="font-semibold text-gold-600 hover:text-gold-500">
+            (239) 992-2952
+          </a>{" "}
+          — de lunes a jueves, de 9 AM a 4 PM.
+        </p>
+      </section>
+    </>
+  );
+}

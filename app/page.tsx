@@ -37,35 +37,32 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-sea-950">
+      <section className="relative flex min-h-[88vh] items-center overflow-hidden">
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(80rem 40rem at 80% -10%, #29666b 0%, transparent 55%), radial-gradient(60rem 40rem at 10% 110%, #235257 0%, transparent 55%), linear-gradient(180deg, #0a1a1c 0%, #12292c 100%)",
+              "radial-gradient(60rem 34rem at 85% -10%, #e3eee6 0%, transparent 60%), radial-gradient(46rem 28rem at 0% 110%, #f6ecd6 0%, transparent 55%), linear-gradient(180deg, #f2f7f6 0%, #fcfcfb 100%)",
           }}
         />
-        <svg
-          className="absolute right-[-10%] top-[-20%] h-[70rem] w-[70rem] opacity-[0.07]"
-          viewBox="0 0 100 100"
-          fill="none"
-          stroke="#f5eede"
-          strokeWidth="0.4"
-        >
-          {Array.from({ length: 12 }).map((_, i) => (
-            <circle key={i} cx="50" cy="50" r={8 + i * 4} />
-          ))}
-        </svg>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo-mark.png"
+          alt=""
+          aria-hidden="true"
+          className="animate-float absolute right-[-4rem] top-1/2 hidden w-[26rem] -translate-y-1/2 opacity-[0.08] lg:block"
+        />
 
-        <div className="relative mx-auto w-full max-w-6xl px-5 pt-28 pb-24">
-          <p className="animate-fade-up font-display text-lg text-sea-300 italic">
+        <div className="relative mx-auto w-full max-w-6xl px-5 pt-32 pb-20">
+          <p className="animate-fade-up text-xs font-semibold tracking-[0.22em] text-sage-600 uppercase">
             New Life Church · Bonita Springs, Florida
           </p>
-          <h1 className="animate-fade-up delay-100 mt-4 max-w-3xl font-display text-5xl leading-[1.05] font-semibold text-sand-50 sm:text-7xl">
+          <h1 className="animate-fade-up delay-100 mt-4 max-w-3xl font-display text-5xl leading-[1.05] font-semibold text-sea-900 sm:text-7xl">
             We Love{" "}
-            <span className="text-coral-400">Bonita.</span>
+            <span className="text-sage-600">Bonita</span>
+            <span className="text-gold-500">.</span>
           </h1>
-          <p className="animate-fade-up delay-200 mt-6 max-w-xl text-lg leading-relaxed text-sand-100/85">
+          <p className="animate-fade-up delay-200 mt-6 max-w-xl text-lg leading-relaxed text-sea-800/80">
             We exist to make disciples of Jesus Christ in Bonita and beyond —
             loving God wholeheartedly, learning His Word faithfully, and living
             for His glory every day.
@@ -73,49 +70,68 @@ export default function Home() {
           <div className="animate-fade-up delay-300 mt-9 flex flex-wrap items-center gap-4">
             <Link
               href="/im-new"
-              className="rounded-full bg-coral-500 px-7 py-3.5 font-semibold text-white shadow-lg shadow-coral-500/25 transition-all hover:scale-105 hover:bg-coral-600"
+              className="rounded-full bg-sea-700 px-7 py-3.5 font-semibold text-white shadow-lg shadow-sea-700/20 transition-all hover:scale-105 hover:bg-sea-800"
             >
               Plan Your Visit
             </Link>
             <Link
               href="/sermons"
-              className="rounded-full border border-sand-100/30 px-7 py-3.5 font-semibold text-sand-50 transition-colors hover:bg-sand-50/10"
+              className="rounded-full border border-sea-300 px-7 py-3.5 font-semibold text-sea-800 transition-colors hover:border-gold-500 hover:text-gold-600"
             >
               Watch a Sermon
             </Link>
           </div>
 
-          <div className="animate-fade-up delay-300 mt-14 inline-flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl border border-sand-100/15 bg-sand-50/5 px-6 py-4 backdrop-blur-sm">
+          <div className="animate-fade-up delay-300 mt-14 inline-flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl border border-sea-100 bg-white/80 px-6 py-4 shadow-sm backdrop-blur-sm">
             <div>
-              <p className="text-xs font-semibold tracking-widest text-sea-300 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
                 Sundays
               </p>
-              <p className="mt-0.5 font-display text-xl text-sand-50">
+              <p className="mt-0.5 font-display text-xl text-sea-900">
                 Worship 10:00 AM · Life Groups 11:15 AM
               </p>
             </div>
-            <div className="hidden h-10 w-px bg-sand-100/15 sm:block" />
-            <p className="text-sm text-sand-100/75">
+            <div className="hidden h-10 w-px bg-sea-100 sm:block" />
+            <p className="text-sm text-sea-800/70">
               3971 Via Del Rey, Bonita Springs, FL
             </p>
           </div>
         </div>
-
-        <svg
-          className="absolute bottom-[-1px] left-0 w-full text-sand-50"
-          viewBox="0 0 1440 80"
-          fill="currentColor"
-          preserveAspectRatio="none"
-        >
-          <path d="M0 48c120 22 300 34 480 26s360-32 540-34 300 18 420 30v10H0V48z" />
-        </svg>
       </section>
+
+      {/* Ribbon */}
+      <div className="overflow-hidden bg-gold-500 py-3" aria-hidden="true">
+        <div className="animate-marquee flex w-max whitespace-nowrap">
+          {Array.from({ length: 2 }).map((_, i) => (
+            <span key={i} className="flex items-center">
+              {[
+                "We Love Bonita",
+                "Sundays · 10:00 AM",
+                "Come as you are",
+                "The coffee's ready",
+                "Kids love it here",
+                "We'll save you a seat",
+              ].map((m) => (
+                <span
+                  key={m}
+                  className="flex items-center font-display text-lg font-semibold text-sea-950"
+                >
+                  <span className="px-6">{m}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-sea-900/60">
+                    <path d="M12 2c1 5 4 8 10 10-6 2-9 5-10 10-1-5-4-8-10-10 6-2 9-5 10-10z" />
+                  </svg>
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* Mission */}
       <section className="mx-auto max-w-6xl px-5 py-24">
         <div className="grid items-center gap-12 md:grid-cols-2">
           <div>
-            <p className="text-xs font-semibold tracking-widest text-coral-600 uppercase">
+            <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
               Our Mission
             </p>
             <h2 className="mt-3 font-display text-4xl leading-tight font-semibold text-sea-900 sm:text-5xl">
@@ -137,7 +153,7 @@ export default function Home() {
             </p>
             <Link
               href="/who-we-are"
-              className="mt-7 inline-block font-semibold text-coral-600 hover:text-coral-500"
+              className="mt-7 inline-block font-semibold text-gold-600 hover:text-gold-500"
             >
               Meet our church →
             </Link>
@@ -168,7 +184,7 @@ export default function Home() {
       <section className="bg-sea-50 py-24">
         <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-widest text-coral-600 uppercase">
+            <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
               Ministries
             </p>
             <h2 className="mt-3 font-display text-4xl font-semibold text-sea-900">
@@ -181,7 +197,7 @@ export default function Home() {
                 key={m.title}
                 className="group rounded-2xl border border-sea-100 bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sea-100 text-sea-700 transition-colors group-hover:bg-coral-500 group-hover:text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sea-100 text-sea-700 transition-colors group-hover:bg-gold-500 group-hover:text-sea-950">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d={m.icon} />
                   </svg>
@@ -214,7 +230,7 @@ export default function Home() {
             &ldquo;Church isn&apos;t a building you visit — it&apos;s a family
             you belong to. Come as you are. We&apos;ll save you a seat.&rdquo;
           </p>
-          <p className="mt-6 font-display text-sea-300 italic">
+          <p className="mt-6 font-display text-sage-300 italic">
             Pastor James Julian · Senior Pastor
           </p>
           <Link
@@ -230,7 +246,7 @@ export default function Home() {
       <section className="bg-sand-100 py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
           <div>
-            <p className="text-xs font-semibold tracking-widest text-coral-600 uppercase">
+            <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
               This Sunday
             </p>
             <h2 className="mt-3 font-display text-4xl font-semibold text-sea-900">
@@ -243,7 +259,7 @@ export default function Home() {
                 ["Come as you are", "Flip-flops or Sunday best — you'll fit right in either way."],
               ].map(([t, d]) => (
                 <li key={t} className="flex gap-4">
-                  <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-coral-500 text-xs font-bold text-white">
+                  <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-600 text-xs font-bold text-white">
                     ✓
                   </span>
                   <p className="text-sea-800/80">
@@ -254,7 +270,7 @@ export default function Home() {
             </ul>
             <Link
               href="/im-new"
-              className="mt-8 inline-block rounded-full bg-coral-500 px-7 py-3.5 font-semibold text-white shadow-lg shadow-coral-500/25 transition-all hover:scale-105 hover:bg-coral-600"
+              className="mt-8 inline-block rounded-full bg-sea-700 px-7 py-3.5 font-semibold text-white shadow-lg shadow-sea-700/20 transition-all hover:scale-105 hover:bg-sea-800"
             >
               What to Expect
             </Link>

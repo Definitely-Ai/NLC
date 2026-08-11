@@ -62,7 +62,7 @@ export default function Give() {
 
         <p className="mt-12 text-center text-sea-800/70">
           Questions about giving? Call the office at{" "}
-          <a href="tel:+12399922952" className="font-semibold text-coral-600 hover:text-coral-500">
+          <a href="tel:+12399922952" className="font-semibold text-gold-600 hover:text-gold-500">
             (239) 992-2952
           </a>{" "}
           — Monday through Thursday, 9 AM to 4 PM.

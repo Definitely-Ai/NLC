@@ -4,19 +4,47 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const links = [
-  { href: "/who-we-are", label: "Who We Are" },
-  { href: "/im-new", label: "I'm New" },
-  { href: "/life-groups", label: "Life Groups" },
-  { href: "/sermons", label: "Sermons" },
-  { href: "/give", label: "Give" },
-  { href: "/contact", label: "Contact" },
-];
+const labels = {
+  en: {
+    nav: [
+      { href: "/who-we-are", label: "Who We Are" },
+      { href: "/im-new", label: "I'm New" },
+      { href: "/life-groups", label: "Life Groups" },
+      { href: "/sermons", label: "Sermons" },
+      { href: "/give", label: "Give" },
+      { href: "/contact", label: "Contact" },
+    ],
+    cta: "Plan Your Visit",
+    ctaHref: "/im-new#plan-your-visit",
+    tagline: "Bonita Springs, FL",
+  },
+  es: {
+    nav: [
+      { href: "/es/who-we-are", label: "Quiénes Somos" },
+      { href: "/es/im-new", label: "Soy Nuevo" },
+      { href: "/es/life-groups", label: "Grupos de Vida" },
+      { href: "/es/sermons", label: "Sermones" },
+      { href: "/es/give", label: "Ofrendar" },
+      { href: "/es/contact", label: "Contacto" },
+    ],
+    cta: "Planifica tu Visita",
+    ctaHref: "/es/im-new#plan-your-visit",
+    tagline: "Bonita Springs, FL",
+  },
+};
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const es = pathname === "/es" || pathname.startsWith("/es/");
+  const t = es ? labels.es : labels.en;
+  const home = es ? "/es" : "/";
+  const switchHref = es
+    ? pathname.replace(/^\/es/, "") || "/"
+    : pathname === "/"
+      ? "/es"
+      : `/es${pathname}`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -27,81 +55,87 @@ export default function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const dark = pathname === "/" && !scrolled && !open;
-
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        dark
-          ? "bg-transparent py-5"
-          : "bg-sand-50/90 shadow-sm shadow-sea-900/5 backdrop-blur-md py-3"
+      className={`fixed inset-x-0 top-0 z-50 bg-sand-50/90 backdrop-blur-md transition-all duration-300 ${
+        scrolled ? "py-2.5 shadow-sm shadow-sea-900/10" : "py-4"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5">
-        <Link href="/" className="flex items-center">
-          <span
-            className={`flex items-center rounded-xl bg-white px-3 py-1.5 transition-shadow ${
-              dark ? "shadow-lg shadow-sea-950/30" : "shadow-sm shadow-sea-900/10"
-            }`}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo.png"
-              alt="New Life Church — NLC"
-              className="h-9 w-auto"
-            />
+        <Link href={home} className="flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-mark.png"
+            alt=""
+            className="h-11 w-auto"
+          />
+          <span className="leading-tight">
+            <span className="block font-display text-lg font-semibold tracking-tight text-sea-900">
+              New Life Church
+            </span>
+            <span className="block text-[0.65rem] font-semibold tracking-[0.22em] text-sage-600 uppercase">
+              {t.tagline}
+            </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
-          {links.map((l) => (
+        <nav className="hidden items-center gap-6 lg:flex">
+          {t.nav.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               className={`text-sm font-medium transition-colors ${
                 pathname === l.href
-                  ? dark
-                    ? "text-sand-200"
-                    : "text-coral-600"
-                  : dark
-                    ? "text-sand-50/85 hover:text-sand-50"
-                    : "text-sea-800 hover:text-coral-600"
+                  ? "text-gold-600"
+                  : "text-sea-800 hover:text-gold-600"
               }`}
             >
               {l.label}
             </Link>
           ))}
           <Link
-            href="/im-new#plan-your-visit"
-            className={`rounded-full px-4 py-2 text-sm font-semibold transition-all hover:scale-105 ${
-              dark
-                ? "bg-sand-50 text-sea-800"
-                : "bg-coral-500 text-white hover:bg-coral-600"
-            }`}
+            href={t.ctaHref}
+            className="rounded-full bg-sea-700 px-4 py-2 text-sm font-semibold text-white transition-all hover:scale-105 hover:bg-sea-800"
           >
-            Plan Your Visit
+            {t.cta}
+          </Link>
+          <Link
+            href={switchHref}
+            aria-label={es ? "Switch to English" : "Cambiar a español"}
+            className="rounded-full border border-sea-200 px-3 py-1.5 text-xs font-bold tracking-wide text-sea-700 transition-colors hover:border-gold-500 hover:text-gold-600"
+          >
+            {es ? "EN" : "ES"}
           </Link>
         </nav>
 
-        <button
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-          className={`md:hidden ${dark ? "text-sand-50" : "text-sea-900"}`}
-        >
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {open ? (
-              <path d="M6 6l12 12M18 6L6 18" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            )}
-          </svg>
-        </button>
+        <div className="flex items-center gap-3 lg:hidden">
+          <Link
+            href={switchHref}
+            aria-label={es ? "Switch to English" : "Cambiar a español"}
+            className="rounded-full border border-sea-200 px-3 py-1.5 text-xs font-bold tracking-wide text-sea-700"
+          >
+            {es ? "EN" : "ES"}
+          </Link>
+          <button
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+            className="text-sea-900"
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              {open ? (
+                <path d="M6 6l12 12M18 6L6 18" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {open && (
-        <nav className="border-t border-sea-100 bg-sand-50 px-5 py-4 md:hidden">
+        <nav className="border-t border-sea-100 bg-sand-50 px-5 py-4 lg:hidden">
           <div className="flex flex-col gap-1">
-            {links.map((l) => (
+            {t.nav.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
@@ -111,10 +145,10 @@ export default function Header() {
               </Link>
             ))}
             <Link
-              href="/im-new#plan-your-visit"
-              className="mt-2 rounded-full bg-coral-500 px-4 py-2.5 text-center font-semibold text-white"
+              href={t.ctaHref}
+              className="mt-2 rounded-full bg-sea-700 px-4 py-2.5 text-center font-semibold text-white"
             >
-              Plan Your Visit
+              {t.cta}
             </Link>
           </div>
         </nav>

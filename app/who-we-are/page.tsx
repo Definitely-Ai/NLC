@@ -78,7 +78,7 @@ export default function WhoWeAre() {
                   <p className="font-display text-2xl font-semibold text-sea-900">
                     {p.name}
                   </p>
-                  <p className="text-sm font-medium text-coral-600">{p.role}</p>
+                  <p className="text-sm font-medium text-gold-600">{p.role}</p>
                 </div>
               </div>
               <p className="mt-5 leading-relaxed text-sea-800/75">{p.bio}</p>
@@ -130,7 +130,7 @@ export default function WhoWeAre() {
           <div className="mt-12 text-center">
             <Link
               href="/im-new"
-              className="inline-block rounded-full bg-coral-500 px-7 py-3.5 font-semibold text-white shadow-lg shadow-coral-500/25 transition-all hover:scale-105 hover:bg-coral-600"
+              className="inline-block rounded-full bg-sea-700 px-7 py-3.5 font-semibold text-white shadow-lg shadow-sea-700/20 transition-all hover:scale-105 hover:bg-sea-800"
             >
               Come Meet Us This Sunday
             </Link>

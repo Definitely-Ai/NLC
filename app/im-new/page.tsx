@@ -55,7 +55,7 @@ export default function ImNew() {
               key={title}
               className="rounded-2xl border border-sea-100 bg-white p-7 text-center shadow-sm"
             >
-              <p className="font-display text-3xl font-semibold text-coral-500">
+              <p className="font-display text-3xl font-semibold text-sea-700">
                 {time}
               </p>
               <p className="mt-2 font-display text-xl font-semibold text-sea-900">
@@ -93,7 +93,7 @@ export default function ImNew() {
           </p>
           <Link
             href="/contact"
-            className="mt-7 inline-block rounded-full bg-coral-500 px-7 py-3.5 font-semibold text-white transition-all hover:scale-105 hover:bg-coral-600"
+            className="mt-7 inline-block rounded-full bg-gold-500 px-7 py-3.5 font-semibold text-sea-950 transition-all hover:scale-105 hover:bg-gold-400"
           >
             Get in Touch
           </Link>

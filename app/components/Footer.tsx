@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const social = [
   {
@@ -18,21 +21,63 @@ const social = [
   },
 ];
 
+const labels = {
+  en: {
+    mission:
+      "Making disciples of Jesus Christ in Bonita and beyond — helping people love God wholeheartedly, learn His Word faithfully, and live for His glory every day.",
+    sundays: "Sundays",
+    worship: "Worship — 10:00 AM",
+    groups: "Life Groups — 11:15 AM",
+    office: "Office Hours",
+    officeHours: "Mon–Thu, 9 AM – 4 PM",
+    visit: "Visit Us",
+    give: "Give",
+    contact: "Contact",
+    giveHref: "/give",
+    contactHref: "/contact",
+  },
+  es: {
+    mission:
+      "Haciendo discípulos de Jesucristo en Bonita y más allá — ayudando a las personas a amar a Dios de todo corazón, aprender Su Palabra fielmente y vivir para Su gloria cada día.",
+    sundays: "Domingos",
+    worship: "Adoración — 10:00 AM",
+    groups: "Grupos de Vida — 11:15 AM",
+    office: "Horario de Oficina",
+    officeHours: "Lun–Jue, 9 AM – 4 PM",
+    visit: "Visítanos",
+    give: "Ofrendar",
+    contact: "Contacto",
+    giveHref: "/es/give",
+    contactHref: "/es/contact",
+  },
+};
+
 export default function Footer() {
+  const pathname = usePathname();
+  const es = pathname === "/es" || pathname.startsWith("/es/");
+  const t = es ? labels.es : labels.en;
+
   return (
-    <footer className="bg-sea-950 text-sand-100">
+    <footer className="bg-sea-900 text-sand-100">
       <div className="mx-auto max-w-6xl px-5 py-14">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <span className="inline-flex items-center rounded-xl bg-white px-3 py-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="New Life Church — NLC" className="h-10 w-auto" />
-            </span>
-            <p className="mt-3 font-display text-sea-300 italic">We Love Bonita.</p>
+            <div className="flex items-center gap-3">
+              <span className="inline-flex items-center justify-center rounded-xl bg-white p-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo-mark.png" alt="" className="h-10 w-auto" />
+              </span>
+              <span className="leading-tight">
+                <span className="block font-display text-xl font-semibold text-sand-50">
+                  New Life Church
+                </span>
+                <span className="block font-display text-sage-300 italic">
+                  We Love Bonita.
+                </span>
+              </span>
+            </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-sand-100/70">
-              Making disciples of Jesus Christ in Bonita and beyond — helping
-              people love God wholeheartedly, learn His Word faithfully, and
-              live for His glory every day.
+              {t.mission}
             </p>
             <div className="mt-5 flex gap-3">
               {social.map((s) => (
@@ -42,7 +87,7 @@ export default function Footer() {
                   aria-label={s.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-sea-800 text-sand-100 transition-colors hover:bg-coral-500 hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-sea-800 text-sand-100 transition-colors hover:bg-gold-500 hover:text-sea-950"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                     <path d={s.path} />
@@ -53,22 +98,22 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold tracking-widest text-sea-300 uppercase">
-              Sundays
+            <p className="text-xs font-semibold tracking-widest text-gold-300 uppercase">
+              {t.sundays}
             </p>
             <ul className="mt-3 space-y-2 text-sm text-sand-100/80">
-              <li>Worship — 10:00 AM</li>
-              <li>Life Groups — 11:15 AM</li>
+              <li>{t.worship}</li>
+              <li>{t.groups}</li>
             </ul>
-            <p className="mt-6 text-xs font-semibold tracking-widest text-sea-300 uppercase">
-              Office Hours
+            <p className="mt-6 text-xs font-semibold tracking-widest text-gold-300 uppercase">
+              {t.office}
             </p>
-            <p className="mt-3 text-sm text-sand-100/80">Mon–Thu, 9 AM – 4 PM</p>
+            <p className="mt-3 text-sm text-sand-100/80">{t.officeHours}</p>
           </div>
 
           <div>
-            <p className="text-xs font-semibold tracking-widest text-sea-300 uppercase">
-              Visit Us
+            <p className="text-xs font-semibold tracking-widest text-gold-300 uppercase">
+              {t.visit}
             </p>
             <address className="mt-3 text-sm text-sand-100/80 not-italic">
               3971 Via Del Rey
@@ -77,12 +122,12 @@ export default function Footer() {
             </address>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
-                <a href="tel:+12399922952" className="hover:text-coral-400">
+                <a href="tel:+12399922952" className="hover:text-gold-300">
                   (239) 992-2952
                 </a>
               </li>
               <li>
-                <a href="mailto:pastor@nlcbonita.com" className="hover:text-coral-400">
+                <a href="mailto:pastor@nlcbonita.com" className="hover:text-gold-300">
                   pastor@nlcbonita.com
                 </a>
               </li>
@@ -91,13 +136,26 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-sea-800 pt-6 text-xs text-sand-100/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} New Life Church of Bonita Springs</p>
+          <p>
+            © {new Date().getFullYear()} New Life Church of Bonita Springs ·{" "}
+            {es ? "Sitio web donado con" : "Website donated with"}{" "}
+            <span className="text-gold-400">♥</span>{" "}
+            {es ? "por" : "by"}{" "}
+            <a
+              href="https://aidreambuilders.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-sand-100/80 hover:text-gold-300"
+            >
+              aidreambuilders.com
+            </a>
+          </p>
           <div className="flex gap-5">
-            <Link href="/give" className="hover:text-sand-100">
-              Give
+            <Link href={t.giveHref} className="hover:text-sand-100">
+              {t.give}
             </Link>
-            <Link href="/contact" className="hover:text-sand-100">
-              Contact
+            <Link href={t.contactHref} className="hover:text-sand-100">
+              {t.contact}
             </Link>
           </div>
         </div>

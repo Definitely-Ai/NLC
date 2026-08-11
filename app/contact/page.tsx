@@ -44,7 +44,7 @@ export default function Contact() {
                 href={c.href}
                 className="block rounded-2xl border border-sea-100 bg-white p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
               >
-                <p className="text-xs font-semibold tracking-widest text-coral-600 uppercase">
+                <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
                   {c.label}
                 </p>
                 <p className="mt-1.5 font-display text-xl font-semibold text-sea-900">

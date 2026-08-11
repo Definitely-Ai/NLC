@@ -16,6 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nlc-rust.vercel.app"),
   title: {
     default: "New Life Church | Bonita Springs, FL",
     template: "%s | New Life Church Bonita Springs",

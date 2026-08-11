@@ -37,7 +37,7 @@ export default function Sermons() {
               <span className="font-semibold">@NLCBonita</span> — subscribe so
               you never miss a message.
             </p>
-            <p className="mt-4 font-semibold text-coral-600 group-hover:text-coral-500">
+            <p className="mt-4 font-semibold text-gold-600 group-hover:text-gold-500">
               youtube.com/@NLCBonita →
             </p>
           </a>
@@ -60,7 +60,7 @@ export default function Sermons() {
               Prefer Vimeo? Our teaching series are archived there as well —
               same faithful teaching, ad-free viewing.
             </p>
-            <p className="mt-4 font-semibold text-coral-600 group-hover:text-coral-500">
+            <p className="mt-4 font-semibold text-gold-600 group-hover:text-gold-500">
               vimeo.com/nlcbonita →
             </p>
           </a>
@@ -69,7 +69,7 @@ export default function Sermons() {
         <div className="mt-14 rounded-3xl bg-sea-50 p-9 sm:p-12">
           <div className="grid items-center gap-8 md:grid-cols-2">
             <div>
-              <p className="text-xs font-semibold tracking-widest text-coral-600 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
                 Better in person
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold text-sea-900">

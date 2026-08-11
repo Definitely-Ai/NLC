@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  --color-sea-50: #f0f7f7;
-  --color-sea-100: #d8ecec;
-  --color-sea-200: #b2d9d9;
-  --color-sea-300: #7fbfc0;
-  --color-sea-400: #4d9fa2;
-  --color-sea-500: #337f83;
-  --color-sea-600: #29666b;
-  --color-sea-700: #235257;
-  --color-sea-800: #1e4347;
-  --color-sea-900: #12292c;
-  --color-sea-950: #0a1a1c;
-  --color-sand-50: #fbf8f2;
-  --color-sand-100: #f5eede;
-  --color-sand-200: #ead9ba;
+  /* Palette drawn from the NLC logo: deep teal #0E3D45, sage #619277, gold #D5AB55 */
+  --color-sea-50: #f2f7f6;
+  --color-sea-100: #e0edea;
+  --color-sea-200: #c2dad6;
+  --color-sea-300: #93bdb9;
+  --color-sea-400: #5c9899;
+  --color-sea-500: #3a7a7e;
+  --color-sea-600: #2a6168;
+  --color-sea-700: #1d4e56;
+  --color-sea-800: #14444c;
+  --color-sea-900: #0e3d45;
+  --color-sea-950: #082a30;
+  --color-sage-100: #e3eee6;
+  --color-sage-200: #cbdfd2;
+  --color-sage-300: #a7c7b0;
+  --color-sage-500: #619277;
+  --color-sage-600: #4e7d63;
+  --color-sage-700: #3e6b52;
+  --color-sand-50: #fcfcfb;
+  --color-sand-100: #f4f1e9;
+  --color-sand-200: #e9e0cb;
   --color-sand-300: #dcc08e;
-  --color-sand-400: #cda463;
-  --color-sand-500: #c08f47;
-  --color-coral-400: #f2836b;
-  --color-coral-500: #e96548;
-  --color-coral-600: #d64e31;
+  --color-gold-100: #f6ecd6;
+  --color-gold-200: #ecd9a9;
+  --color-gold-300: #e2c377;
+  --color-gold-400: #ddb967;
+  --color-gold-500: #d5ab55;
+  --color-gold-600: #b8903b;
+  --color-gold-700: #96742d;
+  /* legacy aliases (coral-* classes now render logo gold) */
+  --color-coral-400: #ddb967;
+  --color-coral-500: #d5ab55;
+  --color-coral-600: #b8903b;
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
@@ -42,7 +55,25 @@ body {
 }
 
 ::selection {
-  background: var(--color-sea-200);
+  background: var(--color-sage-200);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.animate-float {
+  animation: float 7s ease-in-out infinite;
 }
 
 @keyframes fade-up {
