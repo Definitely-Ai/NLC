@@ -106,17 +106,7 @@ export default function Sermons() {
           <h2 className="mt-2 font-display text-3xl font-semibold text-sea-900">
             Follow along all week.
           </h2>
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-3xl border border-sea-100 bg-white shadow-sm">
-              <iframe
-                title="New Life Church on Facebook"
-                src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fnlcbonita&tabs=timeline&width=500&height=480&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true"
-                className="h-[480px] w-full border-0"
-                loading="lazy"
-                allow="encrypted-media"
-              />
-            </div>
-            <div className="flex flex-col gap-6">
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
               <a
                 href="https://www.instagram.com/nlcbonita"
                 target="_blank"
@@ -161,7 +151,6 @@ export default function Sermons() {
                   Like &amp; follow →
                 </p>
               </a>
-            </div>
           </div>
         </div>
 

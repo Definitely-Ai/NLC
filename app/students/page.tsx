@@ -10,23 +10,23 @@ export const metadata: Metadata = {
 const vibes = [
   {
     emoji: "🔥",
-    title: "Real Talk",
-    text: "No boring lectures. We dig into the Bible and talk about the stuff you're actually dealing with — school, friends, pressure, faith, doubts. Nothing's off the table.",
+    title: "Real Questions, Real Answers",
+    text: "Job asked hard questions. Thomas doubted to Jesus' face. David wrote entire psalms complaining. Your questions are welcome here — we open the Bible and actually deal with them.",
   },
   {
-    emoji: "🎮",
-    title: "Actually Fun",
-    text: "Games, snacks, competitions, and the occasional wildly unnecessary tournament. Church shouldn't feel like detention.",
+    emoji: "🍕",
+    title: "Food & Fun",
+    text: "The early church met daily and ate together with glad hearts (Acts 2:46). We're just being biblical about the snacks. Games and tournaments included.",
   },
   {
     emoji: "🎸",
     title: "Loud Worship",
-    text: "Worship that hits different — led by people who love the same music you do. Bring your voice (or just nod along, that's fine too).",
+    text: "\"Praise Him with loud clashing cymbals\" — Psalm 150 said it, not us. Worship led by people who love the same music you do. Sing loud or nod along; both count.",
   },
   {
     emoji: "🤝",
     title: "Your People",
-    text: "A crew that notices when you're not there. Real friends, leaders who remember your name, and zero cliques energy.",
+    text: "Iron sharpens iron (Proverbs 27:17). David had Jonathan, Paul had Timothy — nobody does faith alone. Real friends, leaders who know your name, no cliques.",
   },
 ];
 
@@ -52,15 +52,15 @@ export default function Students() {
             <span className="text-gold-500">LIFE.</span>
           </h1>
           <p className="animate-fade-up delay-200 mt-6 max-w-xl text-xl leading-relaxed text-sea-50/90">
-            Faith. Friends. Loud music. Free snacks. Sundays at 11:15 AM —
-            pull up.
+            Faith, friends, and food — the early church figured that combo out
+            in Acts 2. Sundays at 11:15 AM.
           </p>
           <div className="animate-fade-up delay-300 mt-8 flex flex-wrap gap-4">
             <Link
               href="/im-new"
               className="rounded-full bg-gold-500 px-8 py-4 text-lg font-bold text-sea-950 shadow-lg shadow-gold-500/30 transition-all hover:scale-105 hover:bg-gold-400"
             >
-              Pull Up Sunday
+              Come This Sunday
             </Link>
             <a
               href="https://www.instagram.com/nlcbonita"
@@ -68,7 +68,7 @@ export default function Students() {
               rel="noopener noreferrer"
               className="rounded-full border-2 border-white/40 px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-white/10"
             >
-              DM Us
+              Say Hi on Instagram
             </a>
           </div>
         </div>
@@ -112,11 +112,12 @@ export default function Students() {
             Press Play
           </p>
           <h2 className="mt-3 font-display text-4xl font-bold text-white">
-            Worship for your queue. 🎧
+            Make a joyful noise.
           </h2>
           <p className="mt-3 max-w-2xl text-sea-50/80">
-            The music we&apos;re into — Hillsong Young &amp; Free and Elevation
-            Rhythm, always the newest drops. Blast it on the way to school.
+            Psalm 100 says to make a joyful noise — it never said anything about
+            keeping the volume down. Hillsong Young &amp; Free and Elevation
+            Rhythm, always their newest releases.
           </p>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             <div>
@@ -176,10 +177,11 @@ export default function Students() {
           </div>
           <div className="flex flex-col justify-center rounded-3xl bg-gradient-to-br from-sea-700 to-sea-900 p-9 text-center">
             <p className="font-display text-3xl font-bold text-white">
-              First time? Just show up. 😎
+              First time? Just show up.
             </p>
             <p className="mt-3 text-sea-50/85">
-              Sundays · 11:15 AM · 3971 Via Del Rey. Look for the loudest room.
+              The fishermen dropped their nets with less notice (Matthew 4:20).
+              Sundays · 11:15 AM · 3971 Via Del Rey.
             </p>
             <Link
               href="/im-new"

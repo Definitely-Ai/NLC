@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "¿Qué debo vestir?",
-    a: "Lo que te resulte cómodo. Verás de todo, desde shorts y sandalias hasta ropa de domingo. Ven tal como eres — lo decimos en serio.",
+    a: "La Escritura dice que Dios mira el corazón, no la ropa (1 Samuel 16:7) — y nosotros seguimos Su ejemplo. Cualquier domingo verás sandalias junto a ropa de gala, y ambas son igual de bienvenidas. Esto es Florida; hasta Juan el Bautista se habría vestido para la humedad.",
   },
   {
     q: "¿Cómo es el servicio?",

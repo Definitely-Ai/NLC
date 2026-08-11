@@ -12,27 +12,39 @@ const groups = [
   {
     title: "NLC Kids",
     who: "Bebés – 5.º grado",
-    text: "Enseñanza bíblica, adoración y diversión apropiadas para cada edad, en un ambiente seguro con voluntarios amorosos y verificados.",
+    emoji: "🌱",
+    tint: "bg-sage-100",
+    text: "Jesús dijo «dejad a los niños venir a mí» — nosotros solo añadimos galletas y brillantina. Historias bíblicas a su nivel, canciones con movimientos y voluntarios verificados que aman de verdad a sus hijos.",
   },
   {
     title: "Vida Estudiantil",
     who: "Secundaria y Preparatoria",
-    text: "Estudiantes profundizando en las Escrituras juntos, haciendo preguntas honestas y construyendo amistades que apuntan a Cristo.",
+    emoji: "🔥",
+    tint: "bg-gold-100",
+    text: "Preguntas reales, adoración fuerte y comida — la fórmula de Hechos 2. Estudiantes profundizando en las Escrituras y construyendo amistades que apuntan a Cristo.",
+    href: "/es/students",
+    linkLabel: "Visita la página de Vida Estudiantil →",
   },
   {
     title: "Ministerio de Mujeres",
     who: "Mujeres de todas las edades",
-    text: "Estudio bíblico, oración y amistad genuina — mujeres caminando con Dios y unas con otras en cada temporada.",
+    emoji: "☕",
+    tint: "bg-sea-100",
+    text: "María y Elisabet lo entendieron: hay cosas que solo se caminan acompañadas. Estudio bíblico, oración honesta y amistad para cada temporada — el café siempre incluido.",
   },
   {
     title: "Ministerio de Hombres",
     who: "Hombres de todas las edades",
-    text: "Hierro con hierro se afila. Hombres reunidos alrededor de la Palabra y la conversación honesta, llegando a ser los hombres que Dios los llama a ser.",
+    emoji: "🔨",
+    tint: "bg-sand-100",
+    text: "Hierro con hierro se afila (Proverbios 27:17) — y el desayuno también. Hombres alrededor de la Palabra y la conversación honesta. Sí, hay tocino.",
   },
   {
     title: "Estudio Bíblico para Adultos",
     who: "Adultos y parejas",
-    text: "Estudio y discusión versículo por versículo, donde el sermón del domingo se convierte en conversación — y las filas en relaciones.",
+    emoji: "📖",
+    tint: "bg-sage-100",
+    text: "Los de Berea examinaban las Escrituras cada día para ver si era verdad (Hechos 17:11) — nosotros apuntamos por lo menos a los domingos. Estudio versículo por versículo donde el sermón se convierte en conversación.",
   },
 ];
 
@@ -50,15 +62,26 @@ export default function LifeGroupsEs() {
           {groups.map((g) => (
             <div
               key={g.title}
-              className="rounded-2xl border border-sea-100 bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
+              className={`rounded-2xl p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10 ${g.tint}`}
             >
-              <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
-                {g.who}
-              </p>
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-semibold tracking-widest text-gold-700 uppercase">
+                  {g.who}
+                </p>
+                <span className="text-2xl">{g.emoji}</span>
+              </div>
               <p className="mt-2 font-display text-2xl font-semibold text-sea-900">
                 {g.title}
               </p>
-              <p className="mt-3 leading-relaxed text-sea-800/70">{g.text}</p>
+              <p className="mt-3 leading-relaxed text-sea-800/75">{g.text}</p>
+              {g.href && (
+                <Link
+                  href={g.href}
+                  className="mt-4 inline-block font-semibold text-gold-700 hover:text-gold-600"
+                >
+                  {g.linkLabel}
+                </Link>
+              )}
             </div>
           ))}
           <div className="flex flex-col justify-center rounded-2xl bg-sea-900 p-7">

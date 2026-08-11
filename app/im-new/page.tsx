@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What should I wear?",
-    a: "Whatever's comfortable. You'll see everything from shorts and flip-flops to Sunday best. Come as you are — we mean it.",
+    a: "Scripture says God looks at the heart, not the outfit (1 Samuel 16:7) — and we follow His lead. Any given Sunday you'll see flip-flops next to Sunday best, and both are equally welcome. This is Florida; even John the Baptist would've dressed for the humidity.",
   },
   {
     q: "What's the service like?",

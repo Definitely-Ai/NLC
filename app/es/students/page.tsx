@@ -10,23 +10,23 @@ export const metadata: Metadata = {
 const vibes = [
   {
     emoji: "🔥",
-    title: "Conversaciones Reales",
-    text: "Nada de sermones aburridos. Estudiamos la Biblia y hablamos de lo que realmente vives — escuela, amigos, presión, fe, dudas. Ningún tema está prohibido.",
+    title: "Preguntas Reales, Respuestas Reales",
+    text: "Job hizo preguntas difíciles. Tomás dudó en la cara de Jesús. David escribió salmos enteros quejándose. Tus preguntas son bienvenidas aquí — abrimos la Biblia y las tratamos de verdad.",
   },
   {
-    emoji: "🎮",
-    title: "Diversión de Verdad",
-    text: "Juegos, snacks, competencias y algún torneo totalmente innecesario de vez en cuando. La iglesia no debería sentirse como un castigo.",
+    emoji: "🍕",
+    title: "Comida y Diversión",
+    text: "La iglesia primitiva se reunía a diario y comía junta con alegría (Hechos 2:46). Solo estamos siendo bíblicos con los snacks. Juegos y torneos incluidos.",
   },
   {
     emoji: "🎸",
     title: "Adoración a Todo Volumen",
-    text: "Adoración que se siente diferente — dirigida por gente que ama la misma música que tú. Trae tu voz (o solo asiente con la cabeza, también vale).",
+    text: "«Alabadle con címbalos resonantes» — lo dijo el Salmo 150, no nosotros. Adoración dirigida por gente que ama la misma música que tú. Canta fuerte o asiente con la cabeza; ambas cuentan.",
   },
   {
     emoji: "🤝",
     title: "Tu Gente",
-    text: "Un grupo que nota cuando no estás. Amigos de verdad, líderes que recuerdan tu nombre y cero ambiente de grupitos.",
+    text: "Hierro con hierro se afila (Proverbios 27:17). David tenía a Jonatán, Pablo a Timoteo — nadie vive la fe solo. Amigos de verdad, líderes que saben tu nombre, sin grupitos.",
   },
 ];
 
@@ -51,8 +51,8 @@ export default function StudentsEs() {
             <span className="text-gold-500">ESTUDIANTIL.</span>
           </h1>
           <p className="animate-fade-up delay-200 mt-6 max-w-xl text-xl leading-relaxed text-sea-50/90">
-            Fe. Amigos. Música fuerte. Snacks gratis. Domingos a las 11:15 AM —
-            cae por aquí.
+            Fe, amigos y comida — la iglesia primitiva descubrió esa
+            combinación en Hechos 2. Domingos a las 11:15 AM.
           </p>
           <div className="animate-fade-up delay-300 mt-8 flex flex-wrap gap-4">
             <Link
@@ -67,7 +67,7 @@ export default function StudentsEs() {
               rel="noopener noreferrer"
               className="rounded-full border-2 border-white/40 px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-white/10"
             >
-              Escríbenos por DM
+              Salúdanos en Instagram
             </a>
           </div>
         </div>
@@ -109,12 +109,12 @@ export default function StudentsEs() {
             Dale Play
           </p>
           <h2 className="mt-3 font-display text-4xl font-bold text-white">
-            Adoración para tu playlist. 🎧
+            Haz un ruido alegre.
           </h2>
           <p className="mt-3 max-w-2xl text-sea-50/80">
-            La música que nos gusta — Hillsong Young &amp; Free y Elevation
-            Rhythm, siempre los últimos lanzamientos. Ponla a todo volumen
-            camino a la escuela.
+            El Salmo 100 dice que cantemos con júbilo — nunca dijo nada de
+            bajarle el volumen. Hillsong Young &amp; Free y Elevation Rhythm,
+            siempre sus últimos lanzamientos.
           </p>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             <div>
@@ -174,11 +174,11 @@ export default function StudentsEs() {
           </div>
           <div className="flex flex-col justify-center rounded-3xl bg-gradient-to-br from-sea-700 to-sea-900 p-9 text-center">
             <p className="font-display text-3xl font-bold text-white">
-              ¿Primera vez? Solo ven. 😎
+              ¿Primera vez? Solo ven.
             </p>
             <p className="mt-3 text-sea-50/85">
-              Domingos · 11:15 AM · 3971 Via Del Rey. Busca el salón más
-              ruidoso.
+              Los pescadores dejaron sus redes con menos aviso (Mateo 4:20).
+              Domingos · 11:15 AM · 3971 Via Del Rey.
             </p>
             <Link
               href="/es/im-new"

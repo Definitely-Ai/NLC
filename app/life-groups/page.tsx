@@ -12,27 +12,39 @@ const groups = [
   {
     title: "NLC Kids",
     who: "Babies – 5th grade",
-    text: "Age-appropriate Bible teaching, worship, and fun in a safe, secure environment with loving, screened volunteers.",
+    emoji: "🌱",
+    tint: "bg-sage-100",
+    text: "Jesus said \"let the little children come to me\" — we just add goldfish crackers and craft glitter. Bible stories at their level, songs with motions, and screened volunteers who genuinely love your kids.",
   },
   {
     title: "Student Life",
     who: "Middle & High School",
-    text: "Students digging into Scripture together, asking honest questions, and building friendships that point to Christ.",
+    emoji: "🔥",
+    tint: "bg-gold-100",
+    text: "Real questions, loud worship, and food — the Acts 2 formula. Students dig into Scripture, ask the hard stuff, and build friendships that point to Christ.",
+    href: "/students",
+    linkLabel: "Visit the Student Life page →",
   },
   {
     title: "Women's Ministry",
     who: "Women of all ages",
-    text: "Bible study, prayer, and genuine friendship — women walking with God and with each other through every season.",
+    emoji: "☕",
+    tint: "bg-sea-100",
+    text: "Mary and Elizabeth got it: some things you can only walk through together. Bible study, honest prayer, and friendship for every season — coffee always included.",
   },
   {
     title: "Men's Ministry",
     who: "Men of all ages",
-    text: "Iron sharpens iron. Men gathering around the Word and honest conversation, becoming the men God calls them to be.",
+    emoji: "🔨",
+    tint: "bg-sand-100",
+    text: "Iron sharpens iron (Proverbs 27:17) — and so does breakfast. Men around the Word and honest conversation, becoming who God calls them to be. Yes, there's bacon.",
   },
   {
     title: "Adult Bible Study",
     who: "Adults & couples",
-    text: "Verse-by-verse study and discussion where the Sunday sermon becomes a conversation — and rows become relationships.",
+    emoji: "📖",
+    tint: "bg-sage-100",
+    text: "The Bereans examined the Scriptures daily to see if it was true (Acts 17:11) — we aim for at least Sundays. Verse-by-verse study where the sermon becomes a conversation and rows become relationships.",
   },
 ];
 
@@ -50,15 +62,26 @@ export default function LifeGroups() {
           {groups.map((g) => (
             <div
               key={g.title}
-              className="rounded-2xl border border-sea-100 bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
+              className={`rounded-2xl p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10 ${g.tint}`}
             >
-              <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
-                {g.who}
-              </p>
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-semibold tracking-widest text-gold-700 uppercase">
+                  {g.who}
+                </p>
+                <span className="text-2xl">{g.emoji}</span>
+              </div>
               <p className="mt-2 font-display text-2xl font-semibold text-sea-900">
                 {g.title}
               </p>
-              <p className="mt-3 leading-relaxed text-sea-800/70">{g.text}</p>
+              <p className="mt-3 leading-relaxed text-sea-800/75">{g.text}</p>
+              {g.href && (
+                <Link
+                  href={g.href}
+                  className="mt-4 inline-block font-semibold text-gold-700 hover:text-gold-600"
+                >
+                  {g.linkLabel}
+                </Link>
+              )}
             </div>
           ))}
           <div className="flex flex-col justify-center rounded-2xl bg-sea-900 p-7">
