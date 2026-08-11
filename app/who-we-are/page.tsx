@@ -1,34 +1,41 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import PageHero from "../components/PageHero";
+import { createPageMetadata } from "../lib/metadata";
+import amandaPhoto from "../../public/team/amanda.jpg";
+import christinePhoto from "../../public/team/christine.jpg";
+import jamesPhoto from "../../public/team/james.jpg";
+import rickPhoto from "../../public/team/rick.jpg";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Who We Are",
   description:
     "Meet the pastors and team of New Life Church Bonita Springs, and learn about our mission to make disciples of Jesus Christ in Bonita and beyond.",
-};
+  path: "/who-we-are",
+  locale: "en",
+});
 
 const pastors = [
   {
     name: "James Julian",
     role: "Senior Pastor",
-    photo: "/team/james.jpg",
+    photo: jamesPhoto,
     bio: "Born in Greeneville, Tennessee, Pastor James studied at Gardner-Webb University and New Orleans Baptist Theological Seminary. Before coming to New Life in 2018, he served churches in North Carolina, Louisiana, and Tennessee for over a decade. He and his wife Haley have two daughters, Joy and Natalie.",
   },
   {
     name: "Rick Futch",
     role: "Associate Pastor · Worship & Next Gen",
-    photo: "/team/rick.jpg",
+    photo: rickPhoto,
     bio: "Called to vocational ministry while at the University of Miami, Rick brings years of experience in youth, worship, and missions across Florida, Texas, and Tennessee. He also serves with The Forerunner Group as a worship leader and missions mobilizer. Rick lives in Estero with his wife Emily and their three children.",
   },
 ];
 
 const team = [
-  { name: "Amanda", role: "Pastoral Ministry Team", photo: "/team/amanda.jpg" },
+  { name: "Amanda", role: "Pastoral Ministry Team", photo: amandaPhoto },
   {
     name: "Christine",
     role: "Office Administrator · Bonita Springs Academy Director",
-    photo: "/team/christine.jpg",
+    photo: christinePhoto,
   },
 ];
 
@@ -71,16 +78,17 @@ export default function WhoWeAre() {
               className="rounded-3xl border border-sea-100 bg-white p-8 shadow-sm"
             >
               <div className="flex items-center gap-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={p.photo}
                   alt={p.name}
+                  placeholder="blur"
+                  sizes="80px"
                   className="h-20 w-20 rounded-full border-2 border-gold-500 object-cover object-top"
                 />
                 <div>
-                  <p className="font-display text-2xl font-semibold text-sea-900">
+                  <h3 className="font-display text-2xl font-semibold text-sea-900">
                     {p.name}
-                  </p>
+                  </h3>
                   <p className="text-sm font-medium text-gold-600">{p.role}</p>
                 </div>
               </div>
@@ -98,17 +106,18 @@ export default function WhoWeAre() {
               key={p.name}
               className="flex items-center gap-4 rounded-2xl border border-sea-100 bg-white p-6 shadow-sm"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={p.photo}
                 alt={p.name}
+                placeholder="blur"
+                sizes="64px"
                 className="h-16 w-16 shrink-0 rounded-full border-2 border-sage-500 object-cover object-top"
               />
               <div>
-                <p className="font-display text-xl font-semibold text-sea-900">
+                <h3 className="font-display text-xl font-semibold text-sea-900">
                   {p.name}
-                </p>
-                <p className="text-sm text-sea-800/70">{p.role}</p>
+                </h3>
+                <p className="text-sm text-sea-800/75">{p.role}</p>
               </div>
             </div>
           ))}
@@ -126,10 +135,10 @@ export default function WhoWeAre() {
                 key={v.title}
                 className="rounded-2xl border border-sea-100 bg-white p-7 shadow-sm"
               >
-                <p className="font-display text-xl font-semibold text-sea-800">
+                <h3 className="font-display text-xl font-semibold text-sea-800">
                   {v.title}
-                </p>
-                <p className="mt-2 leading-relaxed text-sea-800/70">{v.text}</p>
+                </h3>
+                <p className="mt-2 leading-relaxed text-sea-800/75">{v.text}</p>
               </div>
             ))}
           </div>

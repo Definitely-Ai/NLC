@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
 import PageHero from "../../components/PageHero";
+import { createPageMetadata } from "../../lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Contacto",
   description:
     "Contacta a New Life Church Bonita Springs — 3971 Via Del Rey, Bonita Springs, FL 34134. Llama al (239) 992-2952 o escribe a pastor@nlcbonita.com.",
-};
+  path: "/es/contact",
+  locale: "es",
+});
 
 export default function ContactEs() {
   return (
@@ -50,7 +52,7 @@ export default function ContactEs() {
                 <p className="mt-1.5 font-display text-xl font-semibold text-sea-900">
                   {c.value}
                 </p>
-                <p className="mt-1.5 text-sm text-sea-800/70">{c.note}</p>
+                <p className="mt-1.5 text-sm text-sea-800/75">{c.note}</p>
               </a>
             ))}
           </div>

@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 import PageHero from "../../components/PageHero";
+import { createPageMetadata } from "../../lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Servicios y Sermones",
   description:
     "Mira los sermones de New Life Church Bonita Springs en YouTube y Vimeo. Enseñanza bíblica fiel, versículo por versículo, cada domingo a las 10:00 AM.",
-};
+  path: "/es/sermons",
+  locale: "es",
+});
 
 export default function SermonsEs() {
   return (
@@ -63,7 +66,7 @@ export default function SermonsEs() {
             <p className="mt-6 font-display text-2xl font-semibold text-sea-900">
               Ver en YouTube
             </p>
-            <p className="mt-2 leading-relaxed text-sea-800/70">
+            <p className="mt-2 leading-relaxed text-sea-800/75">
               Nuestra biblioteca completa de sermones y series en{" "}
               <span className="font-semibold">@NLCBonita</span> — suscríbete para
               no perderte ningún mensaje.
@@ -87,7 +90,7 @@ export default function SermonsEs() {
             <p className="mt-6 font-display text-2xl font-semibold text-sea-900">
               Ver en Vimeo
             </p>
-            <p className="mt-2 leading-relaxed text-sea-800/70">
+            <p className="mt-2 leading-relaxed text-sea-800/75">
               ¿Prefieres Vimeo? Nuestras series de enseñanza también están
               archivadas allí — la misma enseñanza fiel, sin anuncios.
             </p>
@@ -171,9 +174,15 @@ export default function SermonsEs() {
               <p className="font-display text-4xl font-semibold text-sea-800">
                 Domingos · 10:00 AM
               </p>
-              <p className="mt-2 text-sea-800/70">
+              <p className="mt-2 text-sea-800/75">
                 3971 Via Del Rey, Bonita Springs, FL
               </p>
+              <Link
+                href="/es/im-new"
+                className="mt-5 inline-flex rounded-full bg-sea-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-sea-800"
+              >
+                Planifica tu Visita
+              </Link>
             </div>
           </div>
         </div>

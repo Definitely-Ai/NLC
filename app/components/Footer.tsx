@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 const social = [
@@ -64,8 +65,14 @@ export default function Footer() {
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center justify-center rounded-xl bg-white p-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo-mark.png" alt="" className="h-10 w-auto" />
+                <Image
+                  src="/brand/nlc-symbol.svg"
+                  alt=""
+                  width={32}
+                  height={40}
+                  unoptimized
+                  className="h-10 w-auto"
+                />
               </span>
               <span className="leading-tight">
                 <span className="block font-display text-xl font-semibold text-sand-50">
@@ -135,7 +142,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-sea-800 pt-6 text-xs text-sand-100/50 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-sea-800 pt-6 text-xs text-sand-100/60 sm:flex-row">
           <p>
             © {new Date().getFullYear()} New Life Church of Bonita Springs ·{" "}
             {es ? "Sitio web donado con" : "Website donated with"}{" "}

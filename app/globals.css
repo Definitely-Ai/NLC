@@ -29,8 +29,8 @@
   --color-gold-400: #ddb967;
   --color-gold-500: #d5ab55;
   /* Darker gold steps keep small gold text readable on sand and white. */
-  --color-gold-600: #85621d;
-  --color-gold-700: #765414;
+  --color-gold-600: #765817;
+  --color-gold-700: #684a10;
   /* legacy aliases (coral-* classes now render logo gold) */
   --color-coral-400: #ddb967;
   --color-coral-500: #d5ab55;
@@ -106,8 +106,8 @@ body {
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(16px); }
+  to { transform: translateY(0); }
 }
 
 .animate-fade-up {

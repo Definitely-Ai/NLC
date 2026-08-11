@@ -1,30 +1,37 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import BrandIcon, { type BrandIconName } from "../../components/BrandIcon";
+import { createPageMetadata } from "../../lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Vida Estudiantil",
   description:
     "Vida Estudiantil en New Life Church Bonita Springs — jóvenes de secundaria y preparatoria creciendo en fe, amistad y diversión. Domingos a las 11:15 AM, con música de adoración que querrás en repetición.",
-};
+  path: "/es/students",
+  locale: "es",
+});
 
-const vibes = [
+const vibes: Array<{
+  icon: BrandIconName;
+  title: string;
+  text: string;
+}> = [
   {
-    emoji: "🔥",
+    icon: "students",
     title: "Preguntas Reales, Respuestas Reales",
     text: "Job hizo preguntas difíciles. Tomás dudó en la cara de Jesús. David escribió salmos enteros quejándose. Tus preguntas son bienvenidas aquí — abrimos la Biblia y las tratamos de verdad.",
   },
   {
-    emoji: "🍕",
+    icon: "kids",
     title: "Comida y Diversión",
     text: "La iglesia primitiva se reunía a diario y comía junta con alegría (Hechos 2:46). Solo estamos siendo bíblicos con los snacks. Juegos y torneos incluidos.",
   },
   {
-    emoji: "🎸",
+    icon: "worship",
     title: "Adoración a Todo Volumen",
     text: "«Alabadle con címbalos resonantes» — lo dijo el Salmo 150, no nosotros. Adoración dirigida por gente que ama la misma música que tú. Canta fuerte o asiente con la cabeza; ambas cuentan.",
   },
   {
-    emoji: "🤝",
+    icon: "groups",
     title: "Tu Gente",
     text: "Hierro con hierro se afila (Proverbios 27:17). David tenía a Jonatán, Pablo a Timoteo — nadie vive la fe solo. Amigos de verdad, líderes que saben tu nombre, sin grupitos.",
   },
@@ -93,10 +100,12 @@ export default function StudentsEs() {
                 ["bg-sea-100", "bg-gold-100", "bg-sage-100", "bg-sand-100"][i]
               }`}
             >
-              <span className="text-4xl">{v.emoji}</span>
-              <p className="mt-4 font-display text-2xl font-bold text-sea-900">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-sea-200/70 bg-white/70">
+                <BrandIcon name={v.icon} size={29} />
+              </span>
+              <h3 className="mt-4 font-display text-2xl font-bold text-sea-900">
                 {v.title}
-              </p>
+              </h3>
               <p className="mt-2 leading-relaxed text-sea-800/75">{v.text}</p>
             </div>
           ))}

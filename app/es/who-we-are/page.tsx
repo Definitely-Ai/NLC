@@ -1,34 +1,41 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import PageHero from "../../components/PageHero";
+import { createPageMetadata } from "../../lib/metadata";
+import amandaPhoto from "../../../public/team/amanda.jpg";
+import christinePhoto from "../../../public/team/christine.jpg";
+import jamesPhoto from "../../../public/team/james.jpg";
+import rickPhoto from "../../../public/team/rick.jpg";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Quiénes Somos",
   description:
     "Conoce a los pastores y al equipo de New Life Church Bonita Springs, y nuestra misión de hacer discípulos de Jesucristo en Bonita y más allá.",
-};
+  path: "/es/who-we-are",
+  locale: "es",
+});
 
 const pastors = [
   {
     name: "James Julian",
     role: "Pastor Principal",
-    photo: "/team/james.jpg",
+    photo: jamesPhoto,
     bio: "Nacido en Greeneville, Tennessee, el Pastor James estudió en Gardner-Webb University y en el Seminario Teológico Bautista de Nueva Orleans. Antes de llegar a New Life en 2018, sirvió en iglesias de Carolina del Norte, Luisiana y Tennessee por más de una década. Él y su esposa Haley tienen dos hijas, Joy y Natalie.",
   },
   {
     name: "Rick Futch",
     role: "Pastor Asociado · Adoración y Nueva Generación",
-    photo: "/team/rick.jpg",
+    photo: rickPhoto,
     bio: "Llamado al ministerio vocacional mientras estudiaba en la Universidad de Miami, Rick aporta años de experiencia en jóvenes, adoración y misiones en Florida, Texas y Tennessee. También sirve con The Forerunner Group como líder de adoración y movilizador de misiones. Rick vive en Estero con su esposa Emily y sus tres hijos.",
   },
 ];
 
 const team = [
-  { name: "Amanda", role: "Equipo de Ministerio Pastoral", photo: "/team/amanda.jpg" },
+  { name: "Amanda", role: "Equipo de Ministerio Pastoral", photo: amandaPhoto },
   {
     name: "Christine",
     role: "Administradora de Oficina · Directora de Bonita Springs Academy",
-    photo: "/team/christine.jpg",
+    photo: christinePhoto,
   },
 ];
 
@@ -71,12 +78,17 @@ export default function WhoWeAreEs() {
               className="rounded-3xl border border-sea-100 bg-white p-8 shadow-sm"
             >
               <div className="flex items-center gap-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.photo} alt={p.name} className="h-20 w-20 rounded-full border-2 border-gold-500 object-cover object-top" />
+                <Image
+                  src={p.photo}
+                  alt={p.name}
+                  placeholder="blur"
+                  sizes="80px"
+                  className="h-20 w-20 rounded-full border-2 border-gold-500 object-cover object-top"
+                />
                 <div>
-                  <p className="font-display text-2xl font-semibold text-sea-900">
+                  <h3 className="font-display text-2xl font-semibold text-sea-900">
                     {p.name}
-                  </p>
+                  </h3>
                   <p className="text-sm font-medium text-gold-600">{p.role}</p>
                 </div>
               </div>
@@ -94,13 +106,18 @@ export default function WhoWeAreEs() {
               key={p.name}
               className="flex items-center gap-4 rounded-2xl border border-sea-100 bg-white p-6 shadow-sm"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.photo} alt={p.name} className="h-16 w-16 shrink-0 rounded-full border-2 border-sage-500 object-cover object-top" />
+              <Image
+                src={p.photo}
+                alt={p.name}
+                placeholder="blur"
+                sizes="64px"
+                className="h-16 w-16 shrink-0 rounded-full border-2 border-sage-500 object-cover object-top"
+              />
               <div>
-                <p className="font-display text-xl font-semibold text-sea-900">
+                <h3 className="font-display text-xl font-semibold text-sea-900">
                   {p.name}
-                </p>
-                <p className="text-sm text-sea-800/70">{p.role}</p>
+                </h3>
+                <p className="text-sm text-sea-800/75">{p.role}</p>
               </div>
             </div>
           ))}
@@ -118,10 +135,10 @@ export default function WhoWeAreEs() {
                 key={v.title}
                 className="rounded-2xl border border-sea-100 bg-white p-7 shadow-sm"
               >
-                <p className="font-display text-xl font-semibold text-sea-800">
+                <h3 className="font-display text-xl font-semibold text-sea-800">
                   {v.title}
-                </p>
-                <p className="mt-2 leading-relaxed text-sea-800/70">{v.text}</p>
+                </h3>
+                <p className="mt-2 leading-relaxed text-sea-800/75">{v.text}</p>
               </div>
             ))}
           </div>

@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
 import PageHero from "../components/PageHero";
+import { createPageMetadata } from "../lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Giving",
   description:
     "Giving at New Life Church Bonita Springs is an act of worship. Give in person on Sundays or by mail — every gift fuels ministry in Bonita and beyond.",
-};
+  path: "/give",
+  locale: "en",
+});
 
 export default function Give() {
   return (
@@ -76,12 +78,12 @@ export default function Give() {
           ].map(([t, d]) => (
             <div key={t} className="rounded-2xl bg-sea-50 p-7">
               <p className="font-display text-xl font-semibold text-sea-800">{t}</p>
-              <p className="mt-2 leading-relaxed text-sea-800/70">{d}</p>
+              <p className="mt-2 leading-relaxed text-sea-800/75">{d}</p>
             </div>
           ))}
         </div>
 
-        <p className="mt-12 text-center text-sea-800/70">
+        <p className="mt-12 text-center text-sea-800/75">
           Questions about giving? Call the office at{" "}
           <a href="tel:+12399922952" className="font-semibold text-gold-600 hover:text-gold-500">
             (239) 992-2952

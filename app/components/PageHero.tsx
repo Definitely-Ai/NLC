@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function PageHero({
   kicker,
   title,
@@ -16,11 +18,13 @@ export default function PageHero({
             "radial-gradient(50rem 28rem at 90% -10%, #619277 0%, transparent 60%), radial-gradient(40rem 24rem at -5% 115%, #d5ab55 0%, transparent 55%), linear-gradient(135deg, #1d4e56 0%, #2a6168 55%, #3a7a7e 100%)",
         }}
       />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/logo-mark.png"
+      <Image
+        src="/brand/nlc-symbol.svg"
         alt=""
         aria-hidden="true"
+        width={288}
+        height={360}
+        unoptimized
         className="absolute right-[-3rem] bottom-[-4rem] hidden w-72 rotate-6 opacity-10 brightness-0 invert lg:block"
       />
       <div className="relative mx-auto max-w-6xl px-5">

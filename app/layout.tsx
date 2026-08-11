@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
@@ -7,13 +7,47 @@ import Footer from "./components/Footer";
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
-  axes: ["opsz", "SOFT", "WONK"],
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
 });
+
+const churchJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Church",
+  "@id": "https://nlc-rust.vercel.app/#church",
+  name: "New Life Church of Bonita Springs",
+  url: "https://nlc-rust.vercel.app",
+  description:
+    "New Life Church exists to make disciples of Jesus Christ in Bonita and beyond.",
+  logo: "https://nlc-rust.vercel.app/icon.svg",
+  image: "https://nlc-rust.vercel.app/opengraph-image",
+  telephone: "+1-239-992-2952",
+  email: "pastor@nlcbonita.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "3971 Via Del Rey",
+    addressLocality: "Bonita Springs",
+    addressRegion: "FL",
+    postalCode: "34134",
+    addressCountry: "US",
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"],
+      opens: "09:00",
+      closes: "16:00",
+    },
+  ],
+  sameAs: [
+    "https://www.facebook.com/nlcbonita",
+    "https://www.instagram.com/nlcbonita",
+    "https://www.youtube.com/@NLCBonita",
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nlc-rust.vercel.app"),
@@ -32,6 +66,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0E3D45",
+  colorScheme: "light",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -40,6 +79,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${fraunces.variable} ${inter.variable} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(churchJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <Header />
         <main id="main-content" tabIndex={-1}>
           {children}

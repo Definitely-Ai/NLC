@@ -1,5 +1,16 @@
 import Link from "next/link";
+import Image from "next/image";
 import BrandIcon, { type BrandIconName } from "./components/BrandIcon";
+import { createPageMetadata } from "./lib/metadata";
+import jamesPhoto from "../public/team/james.jpg";
+
+export const metadata = createPageMetadata({
+  title: "New Life Church | Bonita Springs, FL",
+  description:
+    "We Love Bonita. New Life Church exists to make disciples of Jesus Christ in Bonita and beyond. Join us Sundays — Worship at 10:00 AM, Life Groups at 11:15 AM.",
+  path: "/",
+  locale: "en",
+});
 
 const ministries: Array<{
   title: string;
@@ -50,11 +61,13 @@ export default function Home() {
               "radial-gradient(60rem 36rem at 88% -12%, #a7c7b0 0%, transparent 60%), radial-gradient(48rem 30rem at -8% 115%, #ecd9a9 0%, transparent 58%), radial-gradient(70rem 44rem at 50% 120%, #c2dad6 0%, transparent 55%), linear-gradient(180deg, #e0edea 0%, #f4f1e9 100%)",
           }}
         />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/logo-mark.png"
+        <Image
+          src="/brand/nlc-symbol.svg"
           alt=""
           aria-hidden="true"
+          width={416}
+          height={520}
+          unoptimized
           className="animate-float absolute right-[-4rem] top-1/2 hidden w-[26rem] -translate-y-1/2 opacity-[0.14] lg:block"
         />
 
@@ -97,7 +110,7 @@ export default function Home() {
               </p>
             </div>
             <div className="hidden h-10 w-px bg-sea-100 sm:block" />
-            <p className="text-sm text-sea-800/70">
+            <p className="text-sm text-sea-800/75">
               3971 Via Del Rey, Bonita Springs, FL
             </p>
           </div>
@@ -178,7 +191,7 @@ export default function Home() {
                 <p className="font-display text-2xl font-semibold text-sea-800">
                   {t}
                 </p>
-                <p className="mt-1.5 text-sea-800/70">{d}</p>
+                <p className="mt-1.5 text-sea-800/75">{d}</p>
               </div>
             ))}
           </div>
@@ -208,11 +221,11 @@ export default function Home() {
                 <p className="mt-5 font-display text-xl font-semibold text-sea-900">
                   {m.title}
                 </p>
-                <p className="mt-2 leading-relaxed text-sea-800/70">{m.text}</p>
+                <p className="mt-2 leading-relaxed text-sea-800/75">{m.text}</p>
               </div>
             ))}
           </div>
-          <p className="mt-10 text-sea-800/70">
+          <p className="mt-10 text-sea-800/75">
             We also gladly partner with{" "}
             <span className="font-semibold text-sea-900">
               Bonita Springs Academy
@@ -234,8 +247,13 @@ export default function Home() {
             you belong to. Come as you are. We&apos;ll save you a seat.&rdquo;
           </p>
           <div className="mt-7 flex items-center justify-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/team/james.jpg" alt="Pastor James Julian" className="h-14 w-14 rounded-full border-2 border-gold-500 object-cover object-top" />
+            <Image
+              src={jamesPhoto}
+              alt="Pastor James Julian"
+              placeholder="blur"
+              sizes="56px"
+              className="h-14 w-14 rounded-full border-2 border-gold-500 object-cover object-top"
+            />
             <p className="font-display text-sage-300 italic">
               Pastor James Julian · Senior Pastor
             </p>

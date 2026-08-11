@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
 import PageHero from "../../components/PageHero";
+import { createPageMetadata } from "../../lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Ofrendar",
   description:
     "Ofrendar en New Life Church Bonita Springs es un acto de adoración. Da en persona los domingos o por correo — cada ofrenda impulsa el ministerio en Bonita y más allá.",
-};
+  path: "/es/give",
+  locale: "es",
+});
 
 export default function GiveEs() {
   return (
@@ -76,12 +78,12 @@ export default function GiveEs() {
           ].map(([t, d]) => (
             <div key={t} className="rounded-2xl bg-sea-50 p-7">
               <p className="font-display text-xl font-semibold text-sea-800">{t}</p>
-              <p className="mt-2 leading-relaxed text-sea-800/70">{d}</p>
+              <p className="mt-2 leading-relaxed text-sea-800/75">{d}</p>
             </div>
           ))}
         </div>
 
-        <p className="mt-12 text-center text-sea-800/70">
+        <p className="mt-12 text-center text-sea-800/75">
           ¿Preguntas sobre las ofrendas? Llama a la oficina al{" "}
           <a href="tel:+12399922952" className="font-semibold text-gold-600 hover:text-gold-500">
             (239) 992-2952

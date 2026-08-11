@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "../../components/PageHero";
+import { createPageMetadata } from "../../lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Soy Nuevo",
   description:
     "¿Planificas tu primera visita a New Life Church Bonita Springs? Aquí está todo lo que necesitas saber — horarios, qué esperar, programas para niños y direcciones.",
-};
+  path: "/es/im-new",
+  locale: "es",
+});
 
 const faqs = [
   {
@@ -61,9 +63,19 @@ export default function ImNewEs() {
               <p className="mt-2 font-display text-xl font-semibold text-sea-900">
                 {title}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-sea-800/70">{text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-sea-800/75">{text}</p>
             </div>
           ))}
+        </div>
+        <div className="mt-8 text-center">
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=3971+Via+Del+Rey%2C+Bonita+Springs%2C+FL+34134"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex rounded-full border border-sea-300 px-6 py-3 font-semibold text-sea-800 transition-colors hover:border-gold-500 hover:text-gold-600"
+          >
+            Cómo Llegar
+          </a>
         </div>
 
         <h2 className="mt-20 font-display text-3xl font-semibold text-sea-900">
@@ -75,10 +87,10 @@ export default function ImNewEs() {
               key={f.q}
               className="rounded-2xl border border-sea-100 bg-white p-7 shadow-sm"
             >
-              <p className="font-display text-lg font-semibold text-sea-900">
+              <h3 className="font-display text-lg font-semibold text-sea-900">
                 {f.q}
-              </p>
-              <p className="mt-2 leading-relaxed text-sea-800/70">{f.a}</p>
+              </h3>
+              <p className="mt-2 leading-relaxed text-sea-800/75">{f.a}</p>
             </div>
           ))}
         </div>

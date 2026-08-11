@@ -1,30 +1,37 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import BrandIcon, { type BrandIconName } from "../components/BrandIcon";
+import { createPageMetadata } from "../lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Student Life",
   description:
     "Student Life at New Life Church Bonita Springs — middle and high schoolers growing in faith, friendship, and fun. Sundays at 11:15 AM, plus worship music you'll actually want on repeat.",
-};
+  path: "/students",
+  locale: "en",
+});
 
-const vibes = [
+const vibes: Array<{
+  icon: BrandIconName;
+  title: string;
+  text: string;
+}> = [
   {
-    emoji: "🔥",
+    icon: "students",
     title: "Real Questions, Real Answers",
     text: "Job asked hard questions. Thomas doubted to Jesus' face. David wrote entire psalms complaining. Your questions are welcome here — we open the Bible and actually deal with them.",
   },
   {
-    emoji: "🍕",
+    icon: "kids",
     title: "Food & Fun",
     text: "The early church met daily and ate together with glad hearts (Acts 2:46). We're just being biblical about the snacks. Games and tournaments included.",
   },
   {
-    emoji: "🎸",
+    icon: "worship",
     title: "Loud Worship",
     text: "\"Praise Him with loud clashing cymbals\" — Psalm 150 said it, not us. Worship led by people who love the same music you do. Sing loud or nod along; both count.",
   },
   {
-    emoji: "🤝",
+    icon: "groups",
     title: "Your People",
     text: "Iron sharpens iron (Proverbs 27:17). David had Jonathan, Paul had Timothy — nobody does faith alone. Real friends, leaders who know your name, no cliques.",
   },
@@ -95,10 +102,12 @@ export default function Students() {
                 ["bg-sea-100", "bg-gold-100", "bg-sage-100", "bg-sand-100"][i]
               }`}
             >
-              <span className="text-4xl">{v.emoji}</span>
-              <p className="mt-4 font-display text-2xl font-bold text-sea-900">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-sea-200/70 bg-white/70">
+                <BrandIcon name={v.icon} size={29} />
+              </span>
+              <h3 className="mt-4 font-display text-2xl font-bold text-sea-900">
                 {v.title}
-              </p>
+              </h3>
               <p className="mt-2 leading-relaxed text-sea-800/75">{v.text}</p>
             </div>
           ))}

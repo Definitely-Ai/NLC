@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 import PageHero from "../components/PageHero";
+import { createPageMetadata } from "../lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Services & Sermons",
   description:
     "Watch sermons from New Life Church Bonita Springs on YouTube and Vimeo. Faithful, verse-by-verse Bible teaching every Sunday at 10:00 AM.",
-};
+  path: "/sermons",
+  locale: "en",
+});
 
 export default function Sermons() {
   return (
@@ -64,7 +67,7 @@ export default function Sermons() {
             <p className="mt-6 font-display text-2xl font-semibold text-sea-900">
               Watch on YouTube
             </p>
-            <p className="mt-2 leading-relaxed text-sea-800/70">
+            <p className="mt-2 leading-relaxed text-sea-800/75">
               Our full library of sermons and teaching series at{" "}
               <span className="font-semibold">@NLCBonita</span> — subscribe so
               you never miss a message.
@@ -88,7 +91,7 @@ export default function Sermons() {
             <p className="mt-6 font-display text-2xl font-semibold text-sea-900">
               Watch on Vimeo
             </p>
-            <p className="mt-2 leading-relaxed text-sea-800/70">
+            <p className="mt-2 leading-relaxed text-sea-800/75">
               Prefer Vimeo? Our teaching series are archived there as well —
               same faithful teaching, ad-free viewing.
             </p>
@@ -173,9 +176,15 @@ export default function Sermons() {
               <p className="font-display text-4xl font-semibold text-sea-800">
                 Sundays · 10:00 AM
               </p>
-              <p className="mt-2 text-sea-800/70">
+              <p className="mt-2 text-sea-800/75">
                 3971 Via Del Rey, Bonita Springs, FL
               </p>
+              <Link
+                href="/im-new"
+                className="mt-5 inline-flex rounded-full bg-sea-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-sea-800"
+              >
+                Plan Your Visit
+              </Link>
             </div>
           </div>
         </div>

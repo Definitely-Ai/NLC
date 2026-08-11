@@ -1,25 +1,36 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import BrandIcon, { type BrandIconName } from "../components/BrandIcon";
 import PageHero from "../components/PageHero";
+import { createPageMetadata } from "../lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Life Groups",
   description:
     "Life Groups at New Life Church Bonita Springs meet Sundays at 11:15 AM — children, students, women, men, and adult Bible study groups for every age and stage.",
-};
+  path: "/life-groups",
+  locale: "en",
+});
 
-const groups = [
+const groups: Array<{
+  title: string;
+  who: string;
+  icon: BrandIconName;
+  tint: string;
+  text: string;
+  href?: string;
+  linkLabel?: string;
+}> = [
   {
     title: "NLC Kids",
     who: "Babies – 5th grade",
-    emoji: "🌱",
+    icon: "kids",
     tint: "bg-sage-100",
     text: "Jesus said \"let the little children come to me\" — we just add goldfish crackers and craft glitter. Bible stories at their level, songs with motions, and screened volunteers who genuinely love your kids.",
   },
   {
     title: "Student Life",
     who: "Middle & High School",
-    emoji: "🔥",
+    icon: "students",
     tint: "bg-gold-100",
     text: "Real questions, loud worship, and food — the Acts 2 formula. Students dig into Scripture, ask the hard stuff, and build friendships that point to Christ.",
     href: "/students",
@@ -28,21 +39,21 @@ const groups = [
   {
     title: "Women's Ministry",
     who: "Women of all ages",
-    emoji: "☕",
+    icon: "women",
     tint: "bg-sea-100",
     text: "Mary and Elizabeth got it: some things you can only walk through together. Bible study, honest prayer, and friendship for every season — coffee always included.",
   },
   {
     title: "Men's Ministry",
     who: "Men of all ages",
-    emoji: "🔨",
+    icon: "men",
     tint: "bg-sand-100",
     text: "Iron sharpens iron (Proverbs 27:17) — and so does breakfast. Men around the Word and honest conversation, becoming who God calls them to be. Yes, there's bacon.",
   },
   {
     title: "Adult Bible Study",
     who: "Adults & couples",
-    emoji: "📖",
+    icon: "groups",
     tint: "bg-sage-100",
     text: "The Bereans examined the Scriptures daily to see if it was true (Acts 17:11) — we aim for at least Sundays. Verse-by-verse study where the sermon becomes a conversation and rows become relationships.",
   },
@@ -68,11 +79,13 @@ export default function LifeGroups() {
                 <p className="text-xs font-semibold tracking-widest text-gold-700 uppercase">
                   {g.who}
                 </p>
-                <span className="text-2xl">{g.emoji}</span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-sea-200/70 bg-white/70">
+                  <BrandIcon name={g.icon} size={27} />
+                </span>
               </div>
-              <p className="mt-2 font-display text-2xl font-semibold text-sea-900">
+              <h2 className="mt-2 font-display text-2xl font-semibold text-sea-900">
                 {g.title}
-              </p>
+              </h2>
               <p className="mt-3 leading-relaxed text-sea-800/75">{g.text}</p>
               {g.href && (
                 <Link

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -22,6 +23,7 @@ const labels = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     skip: "Skip to main content",
+    switchLanguage: "Cambiar a español",
   },
   es: {
     nav: [
@@ -40,6 +42,7 @@ const labels = {
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
     skip: "Saltar al contenido principal",
+    switchLanguage: "Cambiar a inglés",
   },
 };
 
@@ -79,10 +82,12 @@ export default function Header() {
           onClick={() => setOpen(false)}
           className="flex items-center gap-3"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo-mark.png"
+          <Image
+            src="/brand/nlc-symbol.svg"
             alt=""
+            width={35}
+            height={44}
+            unoptimized
             className="h-11 w-auto"
           />
           <span className="leading-tight">
@@ -118,7 +123,7 @@ export default function Header() {
           </Link>
           <Link
             href={switchHref}
-            aria-label={es ? "Switch to English" : "Cambiar a español"}
+            aria-label={t.switchLanguage}
             className="rounded-full border border-sea-200 px-3 py-1.5 text-xs font-bold tracking-wide text-sea-700 transition-colors hover:border-gold-500 hover:text-gold-600"
           >
             {es ? "EN" : "ES"}
@@ -128,9 +133,9 @@ export default function Header() {
         <div className="flex items-center gap-3 lg:hidden">
           <Link
             href={switchHref}
-            aria-label={es ? "Switch to English" : "Cambiar a español"}
+            aria-label={t.switchLanguage}
             onClick={() => setOpen(false)}
-            className="rounded-full border border-sea-200 px-3 py-1.5 text-xs font-bold tracking-wide text-sea-700"
+            className="flex h-11 min-w-11 items-center justify-center rounded-full border border-sea-200 px-3 text-xs font-bold tracking-wide text-sea-700"
           >
             {es ? "EN" : "ES"}
           </Link>
