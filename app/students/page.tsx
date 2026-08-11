@@ -1,0 +1,195 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Student Life",
+  description:
+    "Student Life at New Life Church Bonita Springs — middle and high schoolers growing in faith, friendship, and fun. Sundays at 11:15 AM, plus worship music you'll actually want on repeat.",
+};
+
+const vibes = [
+  {
+    emoji: "🔥",
+    title: "Real Talk",
+    text: "No boring lectures. We dig into the Bible and talk about the stuff you're actually dealing with — school, friends, pressure, faith, doubts. Nothing's off the table.",
+  },
+  {
+    emoji: "🎮",
+    title: "Actually Fun",
+    text: "Games, snacks, competitions, and the occasional wildly unnecessary tournament. Church shouldn't feel like detention.",
+  },
+  {
+    emoji: "🎸",
+    title: "Loud Worship",
+    text: "Worship that hits different — led by people who love the same music you do. Bring your voice (or just nod along, that's fine too).",
+  },
+  {
+    emoji: "🤝",
+    title: "Your People",
+    text: "A crew that notices when you're not there. Real friends, leaders who remember your name, and zero cliques energy.",
+  },
+];
+
+export default function Students() {
+  return (
+    <>
+      {/* Hero */}
+      <section className="relative flex min-h-[70vh] items-center overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(50rem 30rem at 90% -10%, #d5ab55 0%, transparent 55%), radial-gradient(45rem 28rem at -5% 110%, #619277 0%, transparent 55%), linear-gradient(135deg, #0e3d45 0%, #1d4e56 60%, #2a6168 100%)",
+          }}
+        />
+        <div className="relative mx-auto w-full max-w-6xl px-5 pt-36 pb-20">
+          <p className="animate-fade-up text-sm font-bold tracking-[0.3em] text-gold-400 uppercase">
+            Middle School + High School
+          </p>
+          <h1 className="animate-fade-up delay-100 mt-4 font-display text-6xl leading-[0.95] font-bold text-white sm:text-8xl">
+            STUDENT
+            <br />
+            <span className="text-gold-500">LIFE.</span>
+          </h1>
+          <p className="animate-fade-up delay-200 mt-6 max-w-xl text-xl leading-relaxed text-sea-50/90">
+            Faith. Friends. Loud music. Free snacks. Sundays at 11:15 AM —
+            pull up.
+          </p>
+          <div className="animate-fade-up delay-300 mt-8 flex flex-wrap gap-4">
+            <Link
+              href="/im-new"
+              className="rounded-full bg-gold-500 px-8 py-4 text-lg font-bold text-sea-950 shadow-lg shadow-gold-500/30 transition-all hover:scale-105 hover:bg-gold-400"
+            >
+              Pull Up Sunday
+            </Link>
+            <a
+              href="https://www.instagram.com/nlcbonita"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border-2 border-white/40 px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-white/10"
+            >
+              DM Us
+            </a>
+          </div>
+        </div>
+        <svg
+          className="absolute bottom-[-1px] left-0 w-full text-sand-50"
+          viewBox="0 0 1440 50"
+          fill="currentColor"
+          preserveAspectRatio="none"
+        >
+          <path d="M0 30c120 14 300 22 480 17s360-20 540-22 300 12 420 19v6H0V30z" />
+        </svg>
+      </section>
+
+      {/* What it's like */}
+      <section className="mx-auto max-w-6xl px-5 py-20">
+        <h2 className="font-display text-4xl font-bold text-sea-900">
+          What it&apos;s actually like
+        </h2>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          {vibes.map((v, i) => (
+            <div
+              key={v.title}
+              className={`rounded-3xl p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg ${
+                ["bg-sea-100", "bg-gold-100", "bg-sage-100", "bg-sand-100"][i]
+              }`}
+            >
+              <span className="text-4xl">{v.emoji}</span>
+              <p className="mt-4 font-display text-2xl font-bold text-sea-900">
+                {v.title}
+              </p>
+              <p className="mt-2 leading-relaxed text-sea-800/75">{v.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Music */}
+      <section className="bg-sea-900 py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="text-xs font-bold tracking-[0.3em] text-gold-400 uppercase">
+            Press Play
+          </p>
+          <h2 className="mt-3 font-display text-4xl font-bold text-white">
+            Worship for your queue. 🎧
+          </h2>
+          <p className="mt-3 max-w-2xl text-sea-50/80">
+            The music we&apos;re into — Hillsong Young &amp; Free and Elevation
+            Rhythm, always the newest drops. Blast it on the way to school.
+          </p>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <div>
+              <p className="mb-3 font-display text-xl font-semibold text-gold-300">
+                Hillsong Young &amp; Free
+              </p>
+              <div className="aspect-video overflow-hidden rounded-2xl shadow-xl">
+                <iframe
+                  title="Hillsong Young & Free — latest music"
+                  src="https://www.youtube.com/embed/videoseries?list=UUaf7q8YEniBFuoIwxiLK5sw"
+                  className="h-full w-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div>
+              <p className="mb-3 font-display text-xl font-semibold text-gold-300">
+                Elevation Rhythm
+              </p>
+              <div className="aspect-video overflow-hidden rounded-2xl shadow-xl">
+                <iframe
+                  title="Elevation Rhythm — latest music"
+                  src="https://www.youtube.com/embed/videoseries?list=UUQkkUENA70kTn495yEj6TwQ"
+                  className="h-full w-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Parents + CTA */}
+      <section className="mx-auto max-w-6xl px-5 py-20">
+        <div className="grid gap-8 md:grid-cols-2">
+          <div className="rounded-3xl border border-sea-100 bg-white p-9 shadow-sm">
+            <p className="text-xs font-bold tracking-widest text-gold-600 uppercase">
+              For Parents
+            </p>
+            <h3 className="mt-2 font-display text-2xl font-bold text-sea-900">
+              Safe, screened, and Scripture-first.
+            </h3>
+            <p className="mt-3 leading-relaxed text-sea-800/75">
+              Student Life is led by Pastor Rick Futch and a team of
+              background-checked leaders who love your kids and take the Bible
+              seriously. Students meet Sundays at 11:15 AM during Life Groups.
+              Questions? Call us at{" "}
+              <a href="tel:+12399922952" className="font-semibold text-gold-600">
+                (239) 992-2952
+              </a>
+              .
+            </p>
+          </div>
+          <div className="flex flex-col justify-center rounded-3xl bg-gradient-to-br from-sea-700 to-sea-900 p-9 text-center">
+            <p className="font-display text-3xl font-bold text-white">
+              First time? Just show up. 😎
+            </p>
+            <p className="mt-3 text-sea-50/85">
+              Sundays · 11:15 AM · 3971 Via Del Rey. Look for the loudest room.
+            </p>
+            <Link
+              href="/im-new"
+              className="mx-auto mt-6 w-fit rounded-full bg-gold-500 px-8 py-3.5 font-bold text-sea-950 transition-all hover:scale-105 hover:bg-gold-400"
+            >
+              What to Expect
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

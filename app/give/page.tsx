@@ -17,7 +17,28 @@ export default function Give() {
       />
 
       <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="overflow-hidden rounded-3xl bg-sea-900 px-8 py-12 text-center sm:px-16">
+          <p className="text-xs font-semibold tracking-widest text-gold-300 uppercase">
+            The Easiest Way
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
+            Give online in seconds.
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sand-100/80">
+            Secure online giving through Realm — one-time or recurring, from
+            any device.
+          </p>
+          <a
+            href="https://onrealm.org/NewLifeChurchBonitaSprings/-/form/give/now"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-7 inline-block rounded-full bg-gold-500 px-10 py-4 font-display text-xl font-semibold text-sea-950 shadow-lg shadow-gold-500/30 transition-all hover:scale-105 hover:bg-gold-400"
+          >
+            Give Now →
+          </a>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           <div className="rounded-3xl border border-sea-100 bg-white p-9 shadow-sm">
             <p className="font-display text-2xl font-semibold text-sea-900">
               Give in person

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BrandIcon, { type BrandIconName } from "../components/BrandIcon";
 
 export const metadata: Metadata = {
   title: "Nueva Vida | Iglesia en Bonita Springs, FL",
@@ -7,36 +8,40 @@ export const metadata: Metadata = {
     "Amamos a Bonita. New Life Church existe para hacer discípulos de Jesucristo en Bonita y más allá. Domingos — Adoración 10:00 AM, Grupos de Vida 11:15 AM.",
 };
 
-const ministries = [
+const ministries: Array<{
+  title: string;
+  text: string;
+  icon: BrandIconName;
+}> = [
   {
     title: "NLC Kids",
     text: "Un lugar seguro y divertido donde los niños descubren a Jesús a su nivel — cada domingo durante la adoración y los Grupos de Vida.",
-    icon: "M12 3l2.1 4.6 5 .6-3.7 3.4 1 4.9L12 14l-4.4 2.5 1-4.9L4.9 8.2l5-.6L12 3z",
+    icon: "kids",
   },
   {
     title: "Vida Estudiantil",
     text: "Jóvenes de secundaria y preparatoria creciendo en fe y amistad, guiados por líderes que realmente se preocupan.",
-    icon: "M4 19V6a2 2 0 012-2h12a2 2 0 012 2v13M4 19h16M9 8h6M9 12h6",
+    icon: "students",
   },
   {
     title: "Ministerio de Mujeres",
     text: "Estudio bíblico, oración y comunidad genuina — mujeres animando a mujeres en cada etapa de la vida.",
-    icon: "M12 21C7 17 3 13.4 3 9.5A4.5 4.5 0 0112 7a4.5 4.5 0 019 2.5C21 13.4 17 17 12 21z",
+    icon: "women",
   },
   {
     title: "Ministerio de Hombres",
     text: "Hierro con hierro se afila. Hombres reunidos alrededor de la Palabra, el desayuno y la conversación honesta.",
-    icon: "M6 20v-2a6 6 0 0112 0v2M12 4a4 4 0 100 8 4 4 0 000-8z",
+    icon: "men",
   },
   {
     title: "Grupos de Vida para Adultos",
     text: "Domingos a las 11:15 AM — donde el sermón se convierte en conversación y las filas en relaciones.",
-    icon: "M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87M16 4a4 4 0 11-8 0M8 4a4 4 0 018 0",
+    icon: "groups",
   },
   {
     title: "Adoración y Música",
     text: "Adoración centrada en Cristo, dirigida por el Pastor Rick Futch y un equipo que ama señalar a Jesús.",
-    icon: "M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z",
+    icon: "worship",
   },
 ];
 
@@ -199,10 +204,8 @@ export default function HomeEs() {
                 key={m.title}
                 className="group rounded-2xl border border-sea-100 bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sea-100 text-sea-700 transition-colors group-hover:bg-gold-500 group-hover:text-sea-950">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d={m.icon} />
-                  </svg>
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-sea-100 bg-sand-50 shadow-sm transition-all group-hover:scale-105 group-hover:border-gold-300 group-hover:bg-gold-100">
+                  <BrandIcon name={m.icon} size={28} />
                 </div>
                 <p className="mt-5 font-display text-xl font-semibold text-sea-900">
                   {m.title}
@@ -244,6 +247,74 @@ export default function HomeEs() {
           >
             Conoce a Nuestros Pastores
           </Link>
+        </div>
+      </section>
+
+      <section className="bg-sea-100 py-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="grid items-center gap-10 lg:grid-cols-5">
+            <div className="lg:col-span-2">
+              <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
+                Sermones en Línea
+              </p>
+              <h2 className="mt-3 font-display text-4xl font-semibold text-sea-900">
+                ¿Te perdiste un domingo? Míralo aquí.
+              </h2>
+              <p className="mt-4 leading-relaxed text-sea-800/75">
+                Cada mensaje está en YouTube — enseñanza versículo por versículo
+                que puedes ver, compartir y repasar toda la semana.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href="/es/sermons"
+                  className="rounded-full bg-sea-700 px-6 py-3 font-semibold text-white transition-all hover:scale-105 hover:bg-sea-800"
+                >
+                  Todos los Sermones
+                </Link>
+                <a
+                  href="https://www.youtube.com/@NLCBonita?sub_confirmation=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-gold-500 px-6 py-3 font-semibold text-sea-950 transition-all hover:scale-105 hover:bg-gold-400"
+                >
+                  Suscríbete
+                </a>
+              </div>
+              <div className="mt-7 flex items-center gap-3">
+                <p className="text-sm font-semibold text-sea-800">Síguenos:</p>
+                {[
+                  ["Facebook", "https://www.facebook.com/nlcbonita", "M13.5 21v-7h2.5l.5-3h-3V9.1c0-.9.3-1.6 1.7-1.6H17V4.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4 1.5-4 4.1V11H8v3h2.5v7h3z"],
+                  ["Instagram", "https://www.instagram.com/nlcbonita", "M12 8.7a3.3 3.3 0 100 6.6 3.3 3.3 0 000-6.6zm4.2-1.1a.8.8 0 11-1.6 0 .8.8 0 011.6 0zM12 5c-1.9 0-2.1 0-2.8.1-2.5.1-3.9 1.5-4 4C5 9.8 5 10 5 12s0 2.2.1 2.9c.1 2.5 1.5 3.9 4 4 .7.1.9.1 2.9.1s2.2 0 2.9-.1c2.5-.1 3.9-1.5 4-4 .1-.7.1-.9.1-2.9s0-2.2-.1-2.9c-.1-2.5-1.5-3.9-4-4C14.2 5 14 5 12 5z"],
+                  ["YouTube", "https://www.youtube.com/@NLCBonita", "M21.6 8.2a2.4 2.4 0 00-1.7-1.7C18.4 6 12 6 12 6s-6.4 0-7.9.4a2.4 2.4 0 00-1.7 1.8C2 9.7 2 12.9 2 12.9s0 3.1.4 4.6a2.4 2.4 0 001.7 1.7c1.5.5 7.9.5 7.9.5s6.4 0 7.9-.4a2.4 2.4 0 001.7-1.7c.4-1.5.4-4.7.4-4.7s0-3.1-.4-4.7zM10 15.6V10.1l5.3 2.8-5.3 2.7z"],
+                ].map(([label, href, d]) => (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-sea-700 text-white transition-colors hover:bg-gold-500 hover:text-sea-950"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d={d} />
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="overflow-hidden rounded-3xl shadow-xl shadow-sea-900/20 lg:col-span-3">
+              <div className="aspect-video w-full">
+                <iframe
+                  title="New Life Church — sermones recientes"
+                  src="https://www.youtube.com/embed/videoseries?list=UUtWBqHJ4TH87p1_8zU_gz9w"
+                  className="h-full w-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
