@@ -1,13 +1,14 @@
 import type { BrandIconName } from "../components/BrandIcon";
+import type { FamilyMarkName } from "../components/FamilyMark";
 
 /**
- * Every Life Group at New Life, in both languages.
+ * Every Group Life at New Life, in both languages.
  *
- * Kids Life and Student Life are Life Groups too — they just meet in their own
+ * Kidz Life and Student Life are Group Life too — they just meet in their own
  * rooms. Keeping all of them in one file is what stops the EN and ES group
  * lists from drifting apart; preflight can only catch missing *pages*.
  *
- * A group can meet more than once a week (Kids Life and Student Life meet
+ * A group can meet more than once a week (Kidz Life and Student Life meet
  * Sunday morning AND Wednesday night), so `times` is a list.
  */
 
@@ -127,6 +128,11 @@ export type Group = {
    * cover, so no page is ever left with a broken image.
    */
   image?: string;
+  /**
+   * The group's Family Life mark, if it has one. Used as the cover when no
+   * flyer photo exists, and as the badge on its card and page.
+   */
+  mark?: FamilyMarkName;
   /** Which brand-art motif to draw on the cover. */
   art: ArtMotif;
   /** Cover colourway. */
@@ -152,8 +158,29 @@ export type ArtMotif =
 
 /** Everything that is identical between the two languages. */
 const shared = {
+  littleLife: {
+    slug: "little-life",
+    mark: "little",
+    audience: "kids",
+    stages: ["parents", "new"],
+    art: "kids",
+    artTone: "sage",
+    icon: "kids",
+    tint: "bg-sage-100",
+  },
+  parentLife: {
+    slug: "parent-life",
+    mark: "parent",
+    audience: "adults",
+    stages: ["parents", "couples", "new"],
+    art: "sunrise",
+    artTone: "night",
+    icon: "groups",
+    tint: "bg-sea-100",
+  },
   kidsLife: {
     slug: "kids-life",
+    mark: "kidz",
     audience: "kids",
     stages: ["parents", "new"],
     art: "kids",
@@ -169,6 +196,8 @@ const shared = {
   },
   studentLife: {
     slug: "student-life",
+    mark: "student",
+    image: "/groups/student-life.jpg",
     audience: "students",
     stages: ["teens", "parents", "new"],
     art: "students",
@@ -188,6 +217,7 @@ const shared = {
   },
   yac: {
     slug: "yac",
+    image: "/groups/yac.jpg",
     audience: "youngAdults",
     stages: ["youngPro", "new"],
     art: "mountains",
@@ -204,6 +234,7 @@ const shared = {
   },
   tenQuestions: {
     slug: "10-questions",
+    image: "/groups/10-questions.jpg",
     audience: "adults",
     stages: ["new", "couples"],
     art: "question",
@@ -213,6 +244,7 @@ const shared = {
   },
   settled: {
     slug: "settled",
+    image: "/groups/settled.jpg",
     audience: "adults",
     stages: ["new", "couples"],
     art: "anchor",
@@ -222,6 +254,7 @@ const shared = {
   },
   forgiving: {
     slug: "forgiving-what-you-cant-forget",
+    image: "/groups/forgiving-what-you-cant-forget.jpg",
     audience: "adults",
     stages: ["women", "couples"],
     art: "sunrise",
@@ -251,8 +284,30 @@ const shared = {
 
 export const groupsEn: Group[] = [
   {
+    ...shared.littleLife,
+    name: "Little Life",
+    tagline: "He gathers the lambs in his arms.",
+    who: "Infants – Pre-K",
+    times: [
+      { day: "ask", label: "Ask us about Sunday care for your little one" },
+    ],
+    text: "The youngest end of Family Life — a calm, clean, well-staffed room for the ones who are not quite ready for Kidz Life.",
+    about: [
+      "Isaiah says God gathers the lambs in his arms and carries them close to his heart. That is roughly the job description here: hold them, feed them, keep them safe, and hand them back to you happy.",
+      "Little Life is the room below Kidz Life — infants through Pre-K, with screened volunteers who will learn your child's name and yours. Parents are welcome to stay the first time; most stop needing to by week two.",
+      "The same ages are served through the week by Bonita Springs Academy, the church's own preschool on this campus.",
+    ],
+    expect: [
+      "Check in at the kids desk — a leader will walk you to the room.",
+      "Every volunteer is background-checked, every time.",
+      "Bring the bag. Bottles, wipes, the specific blanket — no explanation needed.",
+      "We will come and find you if you are needed. You will not miss anything important.",
+    ],
+    highlights: ["Screened volunteers", "Infants – Pre-K"],
+  },
+  {
     ...shared.kidsLife,
-    name: "Kids Life",
+    name: "Kidz Life",
     tagline: "Let the little children come to me.",
     who: "K – 5th grade",
     times: [
@@ -265,7 +320,7 @@ export const groupsEn: Group[] = [
     ],
     text: "Bible stories at their level, songs with motions, and screened volunteers who genuinely love your kids. Sunday mornings, plus Kidz Klub on Wednesday nights.",
     about: [
-      'Jesus said "let the little children come to me" — we just add goldfish crackers and craft glitter. Kids Life is where K through 5th graders meet the God of the Bible in words they can actually hold onto, with leaders who learn their names in week one.',
+      'Jesus said "let the little children come to me" — we just add goldfish crackers and craft glitter. Kidz Life is where K through 5th graders meet the God of the Bible in words they can actually hold onto, with leaders who learn their names in week one.',
       "Sunday mornings run alongside the adult groups, so the whole family is in the building at the same hour. Wednesday nights are Kidz Klub — two hours of games, worship and teaching that they will talk about the whole way home.",
       "Trunk-or-Treat, the Thanksgiving dinner and the Christmas party all land on Wednesday nights too, and families are encouraged to come together for those.",
     ],
@@ -290,7 +345,7 @@ export const groupsEn: Group[] = [
     text: "Real questions, loud worship, and food — the Acts 2 formula. Middle and high schoolers, Sunday mornings and Wednesday nights, led by people who take both the Bible and teenagers seriously.",
     about: [
       "Job asked hard questions. Thomas doubted to Jesus' face. David wrote entire psalms complaining. Your questions are welcome here — we open the Bible and actually deal with them.",
-      "Student Life meets twice a week: Sunday mornings with the rest of the Life Groups, and again Wednesday nights. Add mission trips, a winter retreat, and Sunday Night Thang, and there is always something next on the calendar.",
+      "Student Life meets twice a week: Sunday mornings with the rest of the Group Life, and again Wednesday nights. Add mission trips, a winter retreat, and Sunday Night Thang, and there is always something next on the calendar.",
     ],
     expect: [
       "Come as you are — flip-flops are fine.",
@@ -329,6 +384,25 @@ export const groupsEn: Group[] = [
       "Show up once with no commitment. That is genuinely the whole ask.",
     ],
     verse: "1 Thessalonians 5:11",
+  },
+  {
+    ...shared.parentLife,
+    name: "Parent Life",
+    tagline: "Train up a child.",
+    who: "Parents",
+    times: [{ day: "ask", label: "Ask us for the next start date" }],
+    text: "Parenting is discipleship nobody gets to opt into. Parent Life is the room where parents work it out together instead of alone in the car.",
+    about: [
+      "Proverbs tells parents to train up a child in the way he should go. It does not include the part about what to do when he will not go, which is the part most of us actually need.",
+      "Parent Life gathers parents at every stage — toddlers, middle school, the ones who have left home and the ones you wish would — around Scripture and honest conversation about what following Christ looks like inside a house with other people in it.",
+      "Nobody is here because they have it handled. Bring the week you actually had.",
+    ],
+    expect: [
+      "What is said about your kids in this room stays in this room.",
+      "No one will hold up their family as the example. That is not what this is.",
+      "Come alone or come as a couple — both are normal here.",
+      "You can listen for as many weeks as you like before you say a word.",
+    ],
   },
   {
     ...shared.tenQuestions,
@@ -441,8 +515,30 @@ export const groupsEn: Group[] = [
 
 export const groupsEs: Group[] = [
   {
+    ...shared.littleLife,
+    name: "Little Life",
+    tagline: "Recoge los corderos en sus brazos.",
+    who: "Bebés – Pre-K",
+    times: [
+      { day: "ask", label: "Pregúntanos por el cuidado dominical para tu pequeño" },
+    ],
+    text: "El extremo más pequeño de Family Life — un salón tranquilo, limpio y bien atendido para los que todavía no llegan a Kidz Life.",
+    about: [
+      "Isaías dice que Dios recoge los corderos en sus brazos y los lleva junto a su pecho. Esa es más o menos la descripción del trabajo aquí: cargarlos, alimentarlos, cuidarlos y devolvértelos contentos.",
+      "Little Life es el salón antes de Kidz Life — de bebés a Pre-K, con voluntarios verificados que aprenderán el nombre de tu hijo y el tuyo. Los papás pueden quedarse la primera vez; casi todos dejan de necesitarlo para la segunda semana.",
+      "Las mismas edades se atienden entre semana en Bonita Springs Academy, el preescolar de la iglesia en este mismo campus.",
+    ],
+    expect: [
+      "Regístrate en el mostrador de niños — un líder te llevará al salón.",
+      "Cada voluntario pasa por verificación de antecedentes, siempre.",
+      "Trae la pañalera. Biberones, toallitas, la cobija específica — no hace falta explicar nada.",
+      "Te buscamos si te necesitamos. No te vas a perder nada importante.",
+    ],
+    highlights: ["Voluntarios verificados", "Bebés – Pre-K"],
+  },
+  {
     ...shared.kidsLife,
-    name: "Kids Life",
+    name: "Kidz Life",
     tagline: "Dejad que los niños vengan a mí.",
     who: "K – 5.º grado",
     times: [
@@ -455,7 +551,7 @@ export const groupsEs: Group[] = [
     ],
     text: "Historias bíblicas a su nivel, canciones con movimientos y voluntarios verificados que de verdad aman a tus hijos. Los domingos por la mañana, y Kidz Klub los miércoles por la noche.",
     about: [
-      'Jesús dijo "dejad que los niños vengan a mí" — nosotros solo añadimos galletas y purpurina. Kids Life es donde los niños de K a 5.º grado conocen al Dios de la Biblia en palabras que de verdad pueden sostener, con líderes que aprenden sus nombres la primera semana.',
+      'Jesús dijo "dejad que los niños vengan a mí" — nosotros solo añadimos galletas y purpurina. Kidz Life es donde los niños de K a 5.º grado conocen al Dios de la Biblia en palabras que de verdad pueden sostener, con líderes que aprenden sus nombres la primera semana.',
       "Los domingos por la mañana coinciden con los grupos de adultos, así que toda la familia está en el edificio a la misma hora. Los miércoles por la noche es Kidz Klub — dos horas de juegos, adoración y enseñanza de las que hablarán todo el camino a casa.",
       "El Trunk-or-Treat, la cena de Acción de Gracias y la fiesta de Navidad también caen en miércoles, y animamos a las familias a venir juntas.",
     ],
@@ -480,7 +576,7 @@ export const groupsEs: Group[] = [
     text: "Preguntas reales, adoración a todo volumen y comida — la fórmula de Hechos 2. Jóvenes de secundaria y preparatoria, domingos por la mañana y miércoles por la noche.",
     about: [
       "Job hizo preguntas difíciles. Tomás dudó frente a Jesús. David escribió salmos enteros quejándose. Tus preguntas son bienvenidas aquí — abrimos la Biblia y de verdad las enfrentamos.",
-      "Student Life se reúne dos veces por semana: los domingos por la mañana con los demás Grupos de Vida, y otra vez los miércoles por la noche. Súmale viajes misioneros, un retiro de invierno y el Sunday Night Thang, y siempre hay algo próximo en el calendario.",
+      "Student Life se reúne dos veces por semana: los domingos por la mañana con los demás Group Life, y otra vez los miércoles por la noche. Súmale viajes misioneros, un retiro de invierno y el Sunday Night Thang, y siempre hay algo próximo en el calendario.",
     ],
     expect: [
       "Ven como estés — las chanclas están bien.",
@@ -519,6 +615,25 @@ export const groupsEs: Group[] = [
       "Ven una vez sin ningún compromiso. Eso es todo lo que pedimos.",
     ],
     verse: "1 Tesalonicenses 5:11",
+  },
+  {
+    ...shared.parentLife,
+    name: "Parent Life",
+    tagline: "Instruye al niño en su camino.",
+    who: "Padres",
+    times: [{ day: "ask", label: "Pregúntanos por la próxima fecha de inicio" }],
+    text: "Criar hijos es discipulado al que nadie se apuntó. Parent Life es el salón donde los padres lo resuelven juntos en vez de solos en el carro.",
+    about: [
+      "Proverbios les dice a los padres que instruyan al niño en su camino. No incluye la parte de qué hacer cuando el niño no quiere ir, que es justo la parte que casi todos necesitamos.",
+      "Parent Life reúne a padres de todas las etapas — de niños pequeños, de secundaria, de los que ya se fueron de casa y de los que ojalá se fueran — alrededor de la Escritura y de conversaciones honestas sobre cómo se ve seguir a Cristo dentro de una casa con más gente adentro.",
+      "Nadie está aquí porque lo tenga resuelto. Trae la semana que de verdad tuviste.",
+    ],
+    expect: [
+      "Lo que se dice de tus hijos en este salón se queda en este salón.",
+      "Nadie va a presentar a su familia como el ejemplo. De eso no se trata.",
+      "Ven solo o ven en pareja — las dos cosas son normales aquí.",
+      "Puedes escuchar las semanas que quieras antes de decir una palabra.",
+    ],
   },
   {
     ...shared.tenQuestions,

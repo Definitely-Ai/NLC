@@ -93,7 +93,7 @@ export default function StudentsEs() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(50rem 30rem at 90% -10%, #d5ab55 0%, transparent 55%), radial-gradient(45rem 28rem at -5% 110%, #619277 0%, transparent 55%), linear-gradient(135deg, #0e3d45 0%, #1d4e56 60%, #2a6168 100%)",
+              "radial-gradient(50rem 30rem at 90% -10%, #faca78 0%, transparent 55%), radial-gradient(45rem 28rem at -5% 110%, #52AF82 0%, transparent 55%), linear-gradient(135deg, #093d47 0%, #0d6470 60%, #0f818a 100%)",
           }}
         />
         <div className="relative mx-auto w-full max-w-6xl px-5 pt-36 pb-20">
@@ -356,7 +356,7 @@ export default function StudentsEs() {
               Vida Estudiantil está dirigida por el Pastor Rick Futch y un
               equipo de líderes con antecedentes verificados que aman a sus
               hijos y toman la Biblia en serio. Los estudiantes se reúnen los
-              domingos de 9:45 a 10:30 AM durante los Grupos de Vida, y otra vez los miércoles a las 6. ¿Preguntas?
+              domingos de 9:45 a 10:30 AM durante Group Life, y otra vez los miércoles a las 6. ¿Preguntas?
               Llámanos al{" "}
               <a href="tel:+12399922952" className="font-semibold text-gold-600">
                 (239) 992-2952

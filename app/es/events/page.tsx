@@ -44,8 +44,8 @@ const labels: CalendarLabels = {
   weeklyTitle: "Cada semana, sin falta",
   weeklyItems: [
     { when: "Miércoles · 6:00 – 6:30 PM", what: "Cena familiar en el gimnasio" },
-    { when: "Miércoles · 6:00 PM", what: "Grupos de Vida, Student Life y Kidz Klub hasta las 8:00" },
-    { when: "Domingos · 9:45 AM", what: "Grupos de Vida, y adoración a las 11:00" },
+    { when: "Miércoles · 6:00 PM", what: "Group Life, Student Life y Kidz Klub hasta las 8:00" },
+    { when: "Domingos · 9:45 AM", what: "Group Life, y adoración a las 11:00" },
   ],
 };
 
@@ -58,7 +58,7 @@ const t = {
   ask: "Haz una Pregunta",
   askText: "¿No ves lo que buscas, o necesitas detalles de un evento? Llámanos o escríbenos — te respondemos.",
   plan: "Planifica tu Visita",
-  groups: "Ver los Grupos de Vida",
+  groups: "Ver Group Life",
 };
 
 export default function EventsEs() {

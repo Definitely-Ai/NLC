@@ -33,7 +33,7 @@ const labels = {
         children: [
           {
             href: "/life-groups",
-            label: "All Life Groups",
+            label: "All Groups",
             hint: "Find yours in two questions",
           },
           ...groupMenu("en"),
@@ -65,7 +65,7 @@ const labels = {
         children: [
           {
             href: "/es/life-groups",
-            label: "Todos los Grupos de Vida",
+            label: "Todos los Grupos",
             hint: "Encuentra el tuyo en dos preguntas",
           },
           ...groupMenu("es"),

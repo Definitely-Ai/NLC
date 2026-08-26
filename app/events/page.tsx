@@ -44,8 +44,8 @@ const labels: CalendarLabels = {
   weeklyTitle: "Every week, without fail",
   weeklyItems: [
     { when: "Wednesdays · 6:00 – 6:30 PM", what: "Family-friendly dinner in the gym" },
-    { when: "Wednesdays · 6:00 PM", what: "Life Groups, Student Life and Kidz Klub until 8:00" },
-    { when: "Sundays · 9:45 AM", what: "Life Groups, then worship at 11:00" },
+    { when: "Wednesdays · 6:00 PM", what: "Group Life, Student Life and Kidz Klub until 8:00" },
+    { when: "Sundays · 9:45 AM", what: "Group Life, then worship at 11:00" },
   ],
 };
 
@@ -58,7 +58,7 @@ const t = {
   ask: "Ask a Question",
   askText: "Don't see what you're looking for, or need details on an event? Call or write — we answer.",
   plan: "Plan Your Visit",
-  groups: "Browse Life Groups",
+  groups: "Browse Group Life",
 };
 
 export default function Events() {

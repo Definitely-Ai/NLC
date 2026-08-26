@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
   <title id="title">New Life Church maskable app icon</title>
   <desc id="desc">A safe-area version of the sage leaves and gold cross symbol</desc>
-  <rect width="64" height="64" fill="#0E3D45"/>
+  <rect width="64" height="64" fill="#093D47"/>
   <g transform="translate(6 6) scale(.8125)">
-    <path d="M14.5 29.5c-.8-6.1 2.9-10.8 9-12.3 2.2 5.8-.3 11.1-6.4 14.1l-2.6-1.8Z" fill="#8CB29A"/>
-    <path d="M25.1 22.7c-1.4-6.2 1.9-11.5 7.8-13.7 2.9 5.7 1 11.4-4.7 15.1l-3.1-1.4Z" fill="#619277"/>
-    <path d="M20.1 38.4c-.8-6.1 2.9-10.8 9-12.3 2.2 5.8-.3 11.1-6.4 14.1l-2.6-1.8Z" fill="#76A487"/>
-    <path d="M26.5 43c-4.4-6.3-6.2-12.8-5.4-19.4" fill="none" stroke="#FCFCFB" stroke-width="2.8" stroke-linecap="round"/>
-    <path d="M13 51c6.1-7.3 14.6-10.4 25.5-9.1V52H13Z" fill="#FCFCFB"/>
-    <g fill="none" stroke="#D5AB55" stroke-width="4.6" stroke-linecap="square">
+    <path d="M14.5 29.5c-.8-6.1 2.9-10.8 9-12.3 2.2 5.8-.3 11.1-6.4 14.1l-2.6-1.8Z" fill="#9BD5B7"/>
+    <path d="M25.1 22.7c-1.4-6.2 1.9-11.5 7.8-13.7 2.9 5.7 1 11.4-4.7 15.1l-3.1-1.4Z" fill="#52AF82"/>
+    <path d="M20.1 38.4c-.8-6.1 2.9-10.8 9-12.3 2.2 5.8-.3 11.1-6.4 14.1l-2.6-1.8Z" fill="#74C29B"/>
+    <path d="M26.5 43c-4.4-6.3-6.2-12.8-5.4-19.4" fill="none" stroke="#FDFCFA" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M13 51c6.1-7.3 14.6-10.4 25.5-9.1V52H13Z" fill="#FDFCFA"/>
+    <g fill="none" stroke="#FACA78" stroke-width="4.6" stroke-linecap="square">
       <path d="M40.5 25v27"/>
       <path d="M31.5 36.5h18"/>
     </g>

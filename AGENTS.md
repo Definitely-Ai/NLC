@@ -46,15 +46,43 @@ components are shared and hold both languages in their `labels` objects; update 
   database, no environment variables. Keep it that way unless the user asks otherwise.
 - Shared components live in `app/components/`: `Header.tsx` (nav + EN/ES toggle),
   `Footer.tsx`, `PageHero.tsx` (interior page banner).
-- Design tokens are CSS variables in `app/globals.css` under `@theme`. The palette comes
-  from the church's logo: teal `sea-*` (#0e3d45 core), sage `sage-*` (#619277),
-  gold `gold-*` (#d5ab55), warm neutrals `sand-*`. `coral-*` is a legacy alias for gold —
-  don't use it in new code.
+- Design tokens are CSS variables in `app/globals.css` under `@theme`. The palette is the
+  church's **Family Life** brand proof ("FamilyLife — Final Logo proofs and Colors"):
+  Warm Black #093D47 (`sea-900`), Light Sea Green #11A3A9 (`sea-500`), Shiny Shamrock
+  #52AF82 (`sage-500`), Topaz #FACA78 (`gold-500`), Sapphire Blue #0067A5
+  (`sapphire-500`), Light Gray #D3D3D3 (`mist-300`), plus warm neutrals `sand-*`.
+  Each brand hex sits on the step marked `BRAND` in globals.css — **never change those
+  five values without a new proof from the church.** `gold-600/700` are deliberately dark
+  ambers, not Topaz: they carry small text on light backgrounds. `coral-*` is a legacy
+  alias for gold — don't use it in new code.
+- **Ministry names come from the Family Life system, not from what feels natural in a
+  sentence.** The correct names are **Family Life** (the umbrella), **Parent Life**,
+  **Little Life**, **Kidz Life**, **Student Life** and **Group Life**. Earlier copy said
+  "Kids Life" and "Life Groups"; the owner confirmed those were wrong. They are proper
+  nouns — they stay in English on the Spanish pages, exactly like Kidz Klub and YAC.
+- Each mark has a fixed badge, initials and colour in `app/components/FamilyMark.tsx`
+  (Family = Warm Black square; Parent = Warm Black; Little = Shamrock; Kidz = Light Sea
+  Green; Student = Topaz; Group = Sapphire — all circles). Home-page ministry cards show
+  the mark and carry its colour as a top rule; a group that sets `mark` in `groups.ts`
+  uses it as its cover when it has no flyer photo.
+- **The `/life-groups` route keeps its URL even though the ministry is now Group Life** —
+  the church's printed flyers send people to `nlcbonita.com/lifegroups`. Rename the
+  display name, never that path.
+- ⚠ **Little Life and Parent Life have unconfirmed details.** They were added because the
+  brand proof gives them marks, but the church has not supplied ages, meeting times or
+  descriptions. Their `times` deliberately say "ask us" rather than assert an hour. Get
+  the real details before anyone leans on those two pages.
 - **Gotcha:** Tailwind does not generate a `font-display` utility (name collides with the
   CSS property). The `.font-display` class is defined manually in `globals.css` — that's
   the serif (Fraunces) heading font. Don't remove it.
 - Images are plain `<img>` tags (each needs the eslint-disable comment you'll see nearby).
   Team photos in `public/team/`, logo files `public/logo.png` + `public/logo-mark.png`.
+- Life Group cover photos live in `public/groups/<slug>.jpg`, cropped 3:2 from the
+  *artwork behind the text* on the church's printed flyers — never the flyer itself, whose
+  type is illegible at card size. `GroupCover` uses the photo when the group sets `image`
+  and falls back to on-brand illustration otherwise. Any drawn motif must be explicitly
+  Christian: the owner rejected the generic ♀/♂ symbols that used to sit on Women's and
+  Men's Ministry.
 
 ## Live-data embeds (do not hardcode replacements)
 

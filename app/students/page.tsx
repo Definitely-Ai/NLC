@@ -94,7 +94,7 @@ export default function Students() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(50rem 30rem at 90% -10%, #d5ab55 0%, transparent 55%), radial-gradient(45rem 28rem at -5% 110%, #619277 0%, transparent 55%), linear-gradient(135deg, #0e3d45 0%, #1d4e56 60%, #2a6168 100%)",
+              "radial-gradient(50rem 30rem at 90% -10%, #faca78 0%, transparent 55%), radial-gradient(45rem 28rem at -5% 110%, #52AF82 0%, transparent 55%), linear-gradient(135deg, #093d47 0%, #0d6470 60%, #0f818a 100%)",
           }}
         />
         <div className="relative mx-auto w-full max-w-6xl px-5 pt-36 pb-20">
@@ -359,7 +359,7 @@ export default function Students() {
             <p className="mt-3 leading-relaxed text-sea-800/75">
               Student Life is led by Pastor Rick Futch and a team of
               background-checked leaders who love your kids and take the Bible
-              seriously. Students meet Sundays 9:45–10:30 AM during Life Groups, and again Wednesday nights at 6.
+              seriously. Students meet Sundays 9:45–10:30 AM during Group Life, and again Wednesday nights at 6.
               Questions? Call us at{" "}
               <a href="tel:+12399922952" className="font-semibold text-gold-600">
                 (239) 992-2952

@@ -107,7 +107,7 @@ export const eventsEn: ChurchEvent[] = [
   },
   {
     id: "womens-naples-zoo",
-    title: "Women's Life Group · Naples Zoo",
+    title: "Women's Group Life · Naples Zoo",
     start: "2026-10-24",
     time: "Around 9:00 AM",
     where: "Naples Zoo",

@@ -152,7 +152,7 @@ export default function GroupFinder({
               href={groupHref(g, locale)}
               className="group flex flex-col overflow-hidden rounded-2xl border border-sea-100 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
             >
-              <div className="h-32 w-full overflow-hidden">
+              <div className="aspect-[3/2] w-full overflow-hidden">
                 <GroupCover group={g} />
               </div>
 

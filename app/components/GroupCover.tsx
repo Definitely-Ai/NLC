@@ -1,20 +1,21 @@
+import FamilyMark, { familyMarks } from "./FamilyMark";
 import type { ArtMotif, Group } from "../lib/groups";
 
 /**
- * Cover art for a Life Group.
+ * Cover art for a Group Life group.
  *
- * The church's printed flyers are the eventual artwork here. Until those image
- * files are committed to /public, each group draws an on-brand illustration
- * that echoes its flyer, so a card or a group page is never a grey box. Set
- * `image` on the group in app/lib/groups.ts and the photo takes over.
+ * Three tiers, in order: a group with flyer artwork in /public/groups shows the
+ * photograph from behind the flyer's text (set `image`); a Family Life ministry
+ * without one shows its brand mark on its own colour (set `mark`); anything
+ * else draws an on-brand illustration. A cover is never a grey box.
  */
 
 const tones = {
-  sea: { from: "#0e3d45", to: "#2a6168", ink: "#e0edea", accent: "#d5ab55" },
-  sage: { from: "#3e6b52", to: "#619277", ink: "#e3eee6", accent: "#f6ecd6" },
-  gold: { from: "#684a10", to: "#a8801f", ink: "#f6ecd6", accent: "#e2c377" },
-  night: { from: "#082a30", to: "#14444c", ink: "#c2dad6", accent: "#d5ab55" },
-  dawn: { from: "#7a5a4a", to: "#c9a08c", ink: "#fcfcfb", accent: "#f4f1e9" },
+  sea: { from: "#093d47", to: "#0f818a", ink: "#dcf2f3", accent: "#faca78" },
+  sage: { from: "#2e7a55", to: "#52AF82", ink: "#e4f5ec", accent: "#fef4e3" },
+  gold: { from: "#6e4a0c", to: "#c98b1e", ink: "#fef4e3", accent: "#fcdca3" },
+  night: { from: "#062a31", to: "#0b4c57", ink: "#b3e5e7", accent: "#faca78" },
+  dawn: { from: "#7a5a4a", to: "#c9a08c", ink: "#fdfcfa", accent: "#f6f2ea" },
 } as const;
 
 function Motif({ motif, accent, ink }: { motif: ArtMotif; accent: string; ink: string }) {
@@ -78,19 +79,36 @@ function Motif({ motif, accent, ink }: { motif: ArtMotif; accent: string; ink: s
         </g>
       );
     case "women":
+      // An open Bible under morning light — Bible study is the centre of this room.
       return (
         <g>
-          <circle cx="200" cy="96" r="34" stroke={accent} strokeWidth="6" fill="none" />
-          <path d="M200 130v52M180 158h40" stroke={accent} strokeWidth="6" strokeLinecap="round" />
-          <path d="M80 170c34-12 60-4 90-14M230 156c30 10 56 2 90 14" {...soft} />
+          <path d="M200 130c-18-14-44-21-70-19v64c26-2 52 5 70 19z" fill={ink} opacity="0.3" />
+          <path d="M200 130c18-14 44-21 70-19v64c-26-2-52 5-70 19z" fill={ink} opacity="0.2" />
+          <path
+            d="M200 130c-18-14-44-21-70-19v64c26-2 52 5 70 19 18-14 44-21 70-19v-64c-26-2-52 5-70 19z"
+            stroke={accent}
+            strokeWidth="5"
+            fill="none"
+            strokeLinejoin="round"
+          />
+          <path d="M200 130v64" stroke={accent} strokeWidth="4" strokeLinecap="round" />
+          <path d="M200 46v30M162 58l13 26M238 58l-13 26M132 82l22 18M268 82l-22 18" stroke={accent} strokeWidth="4" strokeLinecap="round" opacity="0.7" />
+          <path d="M60 186c40-12 80 6 120-3s80-14 160 7" {...soft} opacity={0.3} />
         </g>
       );
     case "men":
+      // The shield of faith, Ephesians 6:16 — iron sharpening iron needs armour.
       return (
         <g>
-          <circle cx="188" cy="112" r="34" stroke={accent} strokeWidth="6" fill="none" />
-          <path d="M216 84l40-40M232 44h24v24" stroke={accent} strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M80 176c34-12 60-4 90-14M230 162c30 10 56 2 90 14" {...soft} />
+          <path
+            d="M200 40l72 24v56c0 40-30 68-72 82-42-14-72-42-72-82V64z"
+            stroke={accent}
+            strokeWidth="6"
+            fill="none"
+            strokeLinejoin="round"
+          />
+          <path d="M200 70v92M172 104h56" stroke={accent} strokeWidth="8" strokeLinecap="round" />
+          <path d="M60 176c34-12 60-4 90-14M250 162c30 10 56 2 90 14" {...soft} />
         </g>
       );
   }
@@ -119,12 +137,27 @@ export default function GroupCover({
     );
   }
 
+  if (group.mark) {
+    const mark = familyMarks[group.mark];
+    return (
+      <div
+        role="img"
+        aria-label={group.name}
+        className={`flex h-full w-full items-center justify-center ${mark.accent} ${className}`}
+      >
+        <span className="flex h-[42%] min-h-16 aspect-square items-center justify-center rounded-full bg-sand-50/15 ring-2 ring-sand-50/30">
+          <FamilyMark name={group.mark} size={56} className="bg-transparent!" />
+        </span>
+      </div>
+    );
+  }
+
   const tone = tones[group.artTone];
   const gid = `gc-${group.slug}`;
 
   return (
     <svg
-      viewBox="0 0 400 200"
+      viewBox="0 0 400 267"
       role="img"
       aria-label={group.name}
       preserveAspectRatio="xMidYMid slice"
@@ -136,8 +169,10 @@ export default function GroupCover({
           <stop offset="100%" stopColor={tone.to} />
         </linearGradient>
       </defs>
-      <rect width="400" height="200" fill={`url(#${gid})`} />
-      <Motif motif={group.art} accent={tone.accent} ink={tone.ink} />
+      <rect width="400" height="267" fill={`url(#${gid})`} />
+      <g transform="translate(0 33)">
+        <Motif motif={group.art} accent={tone.accent} ink={tone.ink} />
+      </g>
     </svg>
   );
 }

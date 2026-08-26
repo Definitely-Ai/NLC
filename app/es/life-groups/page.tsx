@@ -13,9 +13,9 @@ import {
 } from "../../lib/groups";
 
 export const metadata = createPageMetadata({
-  title: "Grupos de Vida",
+  title: "Group Life",
   description:
-    "Encuentra tu Grupo de Vida en New Life Church Bonita Springs. Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM — Kids Life, Student Life, YAC para jóvenes profesionales y estudios bíblicos para adultos.",
+    "Encuentra tu Group Life en New Life Church Bonita Springs. Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM — Kidz Life, Student Life, YAC para jóvenes profesionales y estudios bíblicos para adultos.",
   path: "/es/life-groups",
   locale: "es",
 });
@@ -53,14 +53,14 @@ const times = [
   {
     when: "Domingos por la mañana",
     time: "9:45 – 10:30 AM",
-    text: "Cada edad tiene su salón a la misma hora — Kids Life (K–5.º), Student Life (6.º–12.º), YAC para jóvenes profesionales y estudios para adultos. La adoración sigue a las 11:00 AM, así que puedes hacer ambas cosas en un solo viaje.",
+    text: "Cada edad tiene su salón a la misma hora — Kidz Life (K–5.º), Student Life (6.º–12.º), YAC para jóvenes profesionales y estudios para adultos. La adoración sigue a las 11:00 AM, así que puedes hacer ambas cosas en un solo viaje.",
     icon: "calendar" as const,
     tint: "bg-sage-100",
   },
   {
     when: "Miércoles por la noche",
     time: "6:00 PM",
-    text: "Kids Life se reúne como Kidz Klub (K–5.º) hasta las 8:00 PM, Student Life (6.º–12.º) se reúne a las 6, y los estudios de adultos corren junto a ellos. Ven directo del trabajo — nadie está revisando cómo vienes vestido.",
+    text: "Kidz Life se reúne como Kidz Klub (K–5.º) hasta las 8:00 PM, Student Life (6.º–12.º) se reúne a las 6, y los estudios de adultos corren junto a ellos. Ven directo del trabajo — nadie está revisando cómo vienes vestido.",
     icon: "clock" as const,
     tint: "bg-gold-100",
   },
@@ -74,9 +74,9 @@ export default function LifeGroupsEs() {
   return (
     <>
       <PageHero
-        kicker="Grupos de Vida"
+        kicker="Group Life"
         title="Encuentra a tu gente."
-        subtitle="Los círculos son mejores que las filas. Cada grupo de abajo es un Grupo de Vida — incluidos los de niños y estudiantes — y cada uno tiene su propia página para que sepas exactamente a qué llegas."
+        subtitle="Los círculos son mejores que las filas. Cada grupo de abajo es parte de Group Life — incluidos los de niños y estudiantes — y cada uno tiene su propia página para que sepas exactamente a qué llegas."
       />
 
       <section className="mx-auto max-w-6xl px-5 pt-16">

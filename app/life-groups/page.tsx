@@ -11,9 +11,9 @@ import {
 } from "../lib/groups";
 
 export const metadata = createPageMetadata({
-  title: "Life Groups",
+  title: "Group Life",
   description:
-    "Find your Life Group at New Life Church Bonita Springs. Sundays 9:45–10:30 AM and Wednesdays at 6 PM — Kids Life, Student Life, YAC for young professionals, and adult Bible studies.",
+    "Find your Group Life at New Life Church Bonita Springs. Sundays 9:45–10:30 AM and Wednesdays at 6 PM — Kidz Life, Student Life, YAC for young professionals, and adult Bible studies.",
   path: "/life-groups",
   locale: "en",
 });
@@ -50,14 +50,14 @@ const times = [
   {
     when: "Sunday mornings",
     time: "9:45 – 10:30 AM",
-    text: "Every age has a room at the same hour — Kids Life (K–5th), Student Life (6th–12th), YAC for young professionals, and adult studies. Worship follows at 11:00 AM, so you can do both in one trip.",
+    text: "Every age has a room at the same hour — Kidz Life (K–5th), Student Life (6th–12th), YAC for young professionals, and adult studies. Worship follows at 11:00 AM, so you can do both in one trip.",
     icon: "calendar" as const,
     tint: "bg-sage-100",
   },
   {
     when: "Wednesday nights",
     time: "6:00 PM",
-    text: "Kids Life meets as Kidz Klub (K–5th) until 8:00 PM, Student Life (6th–12th) meets at 6, and the adult studies run alongside them. Come straight from work — nobody is checking what you are wearing.",
+    text: "Kidz Life meets as Kidz Klub (K–5th) until 8:00 PM, Student Life (6th–12th) meets at 6, and the adult studies run alongside them. Come straight from work — nobody is checking what you are wearing.",
     icon: "clock" as const,
     tint: "bg-gold-100",
   },
@@ -71,9 +71,9 @@ export default function LifeGroups() {
   return (
     <>
       <PageHero
-        kicker="Life Groups"
+        kicker="Group Life"
         title="Find your people."
-        subtitle="Circles are better than rows. Every group below is a Life Group — including the ones for kids and students — and each one has its own page so you know exactly what you are walking into."
+        subtitle="Circles are better than rows. Every group below is Group Life — including the ones for kids and students — and each one has its own page so you know exactly what you are walking into."
       />
 
       <section className="mx-auto max-w-6xl px-5 pt-16">

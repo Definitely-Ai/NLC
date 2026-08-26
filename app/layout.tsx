@@ -56,18 +56,18 @@ export const metadata: Metadata = {
     template: "%s | New Life Church Bonita Springs",
   },
   description:
-    "We Love Bonita. New Life Church exists to make disciples of Jesus Christ in Bonita and beyond. Join us Sundays — Life Groups at 9:45 AM, Worship at 11:00 AM. 3971 Via Del Rey, Bonita Springs, FL.",
+    "We Love Bonita. New Life Church exists to make disciples of Jesus Christ in Bonita and beyond. Join us Sundays — Group Life at 9:45 AM, Worship at 11:00 AM. 3971 Via Del Rey, Bonita Springs, FL.",
   openGraph: {
     title: "New Life Church | Bonita Springs, FL",
     description:
-      "We Love Bonita. Join us Sundays — Life Groups at 9:45 AM, Worship at 11:00 AM.",
+      "We Love Bonita. Join us Sundays — Group Life at 9:45 AM, Worship at 11:00 AM.",
     locale: "en_US",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0E3D45",
+  themeColor: "#093D47",
   colorScheme: "light",
 };
 

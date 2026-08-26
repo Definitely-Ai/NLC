@@ -15,7 +15,7 @@ export default function PageHero({
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(50rem 28rem at 90% -10%, #619277 0%, transparent 60%), radial-gradient(40rem 24rem at -5% 115%, #d5ab55 0%, transparent 55%), linear-gradient(135deg, #1d4e56 0%, #2a6168 55%, #3a7a7e 100%)",
+            "radial-gradient(50rem 28rem at 90% -10%, #52AF82 0%, transparent 60%), radial-gradient(40rem 24rem at -5% 115%, #faca78 0%, transparent 55%), linear-gradient(135deg, #0d6470 0%, #0f818a 55%, #11a3a9 100%)",
         }}
       />
       <Image

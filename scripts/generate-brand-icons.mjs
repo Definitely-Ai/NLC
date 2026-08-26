@@ -119,18 +119,18 @@ const cards = previewItems
     const center = x + cardWidth / 2;
 
     return `
-      <rect x="${x}" y="${y}" width="${cardWidth}" height="${cardHeight}" rx="24" fill="#FFFFFF" stroke="#E0EDEA" stroke-width="2"/>
-      <text x="${center}" y="${y + 145}" text-anchor="middle" fill="#0E3D45" font-family="Georgia, serif" font-size="24" font-weight="700">${label}</text>
-      <text x="${center}" y="${y + 173}" text-anchor="middle" fill="#4E7D63" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">${category.toUpperCase()}</text>`;
+      <rect x="${x}" y="${y}" width="${cardWidth}" height="${cardHeight}" rx="24" fill="#FFFFFF" stroke="#DCF2F3" stroke-width="2"/>
+      <text x="${center}" y="${y + 145}" text-anchor="middle" fill="#093D47" font-family="Georgia, serif" font-size="24" font-weight="700">${label}</text>
+      <text x="${center}" y="${y + 173}" text-anchor="middle" fill="#3F9569" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">${category.toUpperCase()}</text>`;
   })
   .join("");
 
 const previewBase = Buffer.from(`
   <svg xmlns="http://www.w3.org/2000/svg" width="${previewWidth}" height="${previewHeight}" viewBox="0 0 ${previewWidth} ${previewHeight}">
-    <rect width="${previewWidth}" height="${previewHeight}" fill="#FCFCFB"/>
-    <path d="M50 42v68h2" stroke="#D5AB55" stroke-width="5" stroke-linecap="square"/>
-    <text x="78" y="78" fill="#0E3D45" font-family="Georgia, serif" font-size="42" font-weight="700">NLC icon system</text>
-    <text x="80" y="110" fill="#4E7D63" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">LEAF · CROSS · GROWTH</text>
+    <rect width="${previewWidth}" height="${previewHeight}" fill="#FDFCFA"/>
+    <path d="M50 42v68h2" stroke="#FACA78" stroke-width="5" stroke-linecap="square"/>
+    <text x="78" y="78" fill="#093D47" font-family="Georgia, serif" font-size="42" font-weight="700">NLC icon system</text>
+    <text x="80" y="110" fill="#3F9569" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">LEAF · CROSS · GROWTH</text>
     ${cards}
   </svg>`);
 

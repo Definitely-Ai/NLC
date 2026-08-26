@@ -1,51 +1,82 @@
 import Link from "next/link";
 import Image from "next/image";
 import BrandIcon, { type BrandIconName } from "../components/BrandIcon";
+import FamilyMark, { type FamilyMarkName } from "../components/FamilyMark";
 import { createPageMetadata } from "../lib/metadata";
 import jamesPhoto from "../../public/team/james.jpg";
 
 export const metadata = createPageMetadata({
   title: "Nueva Vida | Iglesia en Bonita Springs, FL",
   description:
-    "Amamos a Bonita. New Life Church existe para hacer discípulos de Jesucristo en Bonita y más allá. Domingos — Grupos de Vida 9:45 AM, Adoración 11:00 AM.",
+    "Amamos a Bonita. New Life Church existe para hacer discípulos de Jesucristo en Bonita y más allá. Domingos — Group Life 9:45 AM, Adoración 11:00 AM.",
   path: "/es",
   locale: "es",
 });
 
+/**
+ * Los ministerios, en orden Family Life. Los cinco que llevan una marca Family
+ * Life la muestran en lugar del icono; el resto conserva su icono de marca y
+ * toma un color de apoyo de la misma paleta.
+ */
 const ministries: Array<{
   title: string;
   text: string;
   icon: BrandIconName;
+  accent: string;
+  mark?: FamilyMarkName;
 }> = [
   {
-    title: "Kids Life",
+    title: "Little Life",
+    text: "De bebés a Pre-K. Un salón tranquilo, limpio y bien atendido, con voluntarios verificados que aprenderán el nombre de tu hijo y el tuyo.",
+    icon: "kids",
+    accent: "bg-sage-500",
+    mark: "little",
+  },
+  {
+    title: "Kidz Life",
     text: "K–5.º grado. Un lugar seguro y divertido donde los niños descubren a Jesús a su nivel — domingos a las 9:45 AM, y Kidz Klub los miércoles por la noche.",
     icon: "kids",
+    accent: "bg-sea-500",
+    mark: "kidz",
   },
   {
     title: "Student Life",
-    text: "6.º–12.º grado. Jóvenes de secundaria y preparatoria creciendo en fe y amistad, guiados por líderes que realmente se preocupan.",
+    text: "6.º–12.º grado. Adolescentes creciendo en fe y amistad, con líderes a quienes de verdad les importa.",
     icon: "students",
+    accent: "bg-gold-500",
+    mark: "student",
+  },
+  {
+    title: "Group Life",
+    text: "Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM — donde el sermón se vuelve conversación y las filas se vuelven relaciones.",
+    icon: "groups",
+    accent: "bg-sapphire-500",
+    mark: "group",
+  },
+  {
+    title: "Parent Life",
+    text: "Criar hijos es discipulado al que nadie se apuntó. Padres de todas las etapas, resolviéndolo juntos alrededor de la Escritura.",
+    icon: "groups",
+    accent: "bg-sea-900",
+    mark: "parent",
   },
   {
     title: "Ministerio de Mujeres",
-    text: "Estudio bíblico, oración y comunidad genuina — mujeres animando a mujeres en cada etapa de la vida.",
+    text: "Estudio bíblico, oración y comunidad real — mujeres animando a mujeres en cada etapa de la vida.",
     icon: "women",
+    accent: "bg-sage-600",
   },
   {
     title: "Ministerio de Hombres",
-    text: "Hierro con hierro se afila. Hombres reunidos alrededor de la Palabra, el desayuno y la conversación honesta.",
+    text: "Hierro afilando hierro. Hombres reuniéndose alrededor de la Palabra, el desayuno y la conversación honesta.",
     icon: "men",
-  },
-  {
-    title: "Grupos de Vida para Adultos",
-    text: "Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM — donde el sermón se convierte en conversación y las filas en relaciones.",
-    icon: "groups",
+    accent: "bg-sea-700",
   },
   {
     title: "Adoración y Música",
     text: "Adoración centrada en Cristo, dirigida por el Pastor Rick Futch y un equipo que ama señalar a Jesús.",
     icon: "worship",
+    accent: "bg-sea-600",
   },
 ];
 
@@ -57,7 +88,7 @@ export default function HomeEs() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(60rem 36rem at 88% -12%, #a7c7b0 0%, transparent 60%), radial-gradient(48rem 30rem at -8% 115%, #ecd9a9 0%, transparent 58%), radial-gradient(70rem 44rem at 50% 120%, #c2dad6 0%, transparent 55%), linear-gradient(180deg, #e0edea 0%, #f4f1e9 100%)",
+              "radial-gradient(56rem 34rem at 88% -6%, #3ebac0 0%, transparent 58%), radial-gradient(46rem 30rem at -6% 106%, #faca78 0%, transparent 56%), radial-gradient(52rem 34rem at 54% 116%, #74c29b 0%, transparent 55%), linear-gradient(158deg, #f0fafa 0%, #b3e5e7 52%, #f6f2ea 100%)",
           }}
         />
         <Image
@@ -104,7 +135,7 @@ export default function HomeEs() {
                 Domingos
               </p>
               <p className="mt-0.5 font-display text-xl text-sea-900">
-                Grupos de Vida 9:45 AM · Adoración 11:00 AM
+                Group Life 9:45 AM · Adoración 11:00 AM
               </p>
             </div>
             <div className="hidden h-10 w-px bg-sea-100 sm:block" />
@@ -161,7 +192,7 @@ export default function HomeEs() {
             </p>
             <p className="mt-5 leading-relaxed text-sea-800/80">
               Todo lo que hacemos fluye de esa misión. Ya sea la adoración
-              dominical, un Grupo de Vida alrededor de una mesa, o servir a
+              dominical, una mesa de Group Life, o servir a
               nuestros vecinos por todo Bonita Springs — estamos aquí para
               ayudar a las personas a conocer a Jesús y crecer para ser como Él.
             </p>
@@ -208,15 +239,26 @@ export default function HomeEs() {
             {ministries.map((m) => (
               <div
                 key={m.title}
-                className="group rounded-2xl border border-sea-100 bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
+                className="group overflow-hidden rounded-2xl border border-sea-100 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-sea-100 bg-sand-50 shadow-sm transition-all group-hover:scale-105 group-hover:border-gold-300 group-hover:bg-gold-100">
-                  <BrandIcon name={m.icon} size={28} />
-                </div>
+                <div className={`h-1.5 w-full ${m.accent}`} />
+                <div className="p-7">
+                {m.mark ? (
+                  <FamilyMark
+                    name={m.mark}
+                    size={48}
+                    className="shadow-sm transition-transform group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-sea-100 bg-sand-50 shadow-sm transition-all group-hover:scale-105 group-hover:border-gold-300 group-hover:bg-gold-100">
+                    <BrandIcon name={m.icon} size={28} />
+                  </div>
+                )}
                 <p className="mt-5 font-display text-xl font-semibold text-sea-900">
                   {m.title}
                 </p>
                 <p className="mt-2 leading-relaxed text-sea-800/75">{m.text}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -362,7 +404,7 @@ export default function HomeEs() {
             </h2>
             <ul className="mt-6 space-y-4">
               {[
-                ["9:45 AM", "Grupos de Vida — café en mano, Biblia abierta, conversación real. Termina a las 10:30."],
+                ["9:45 AM", "Group Life — café en mano, Biblia abierta, conversación real. Termina a las 10:30."],
                 ["11:00 AM", "Adoración — cantos, oración y enseñanza bíblica (unos 75 minutos)."],
                 ["Ven tal como eres", "De sandalias o de gala — encajarás de cualquier manera."],
               ].map(([t, d]) => (

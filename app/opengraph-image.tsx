@@ -24,8 +24,8 @@ export default function OpenGraphImage() {
           height: "100%",
           overflow: "hidden",
           background:
-            "radial-gradient(circle at 90% 10%, #619277 0%, #1D4E56 34%, #0E3D45 70%)",
-          color: "#FCFCFB",
+            "radial-gradient(circle at 90% 10%, #52AF82 0%, #0D6470 34%, #093D47 70%)",
+          color: "#FDFCFA",
           padding: "68px 76px",
         }}
       >
@@ -37,7 +37,7 @@ export default function OpenGraphImage() {
             display: "flex",
             width: 18,
             height: "100%",
-            background: "#D5AB55",
+            background: "#FACA78",
           }}
         />
         <div
@@ -52,7 +52,7 @@ export default function OpenGraphImage() {
             <div
               style={{
                 display: "flex",
-                color: "#E2C377",
+                color: "#FCDCA3",
                 fontSize: 24,
                 fontWeight: 700,
                 letterSpacing: 6,
@@ -72,7 +72,7 @@ export default function OpenGraphImage() {
               }}
             >
               We Love Bonita
-              <span style={{ color: "#D5AB55" }}>.</span>
+              <span style={{ color: "#FACA78" }}>.</span>
             </div>
             <div
               style={{
@@ -80,7 +80,7 @@ export default function OpenGraphImage() {
                 flexDirection: "column",
                 marginTop: 28,
                 maxWidth: 690,
-                color: "#E0EDEA",
+                color: "#DCF2F3",
                 fontSize: 30,
                 lineHeight: 1.35,
               }}
@@ -94,7 +94,7 @@ export default function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               gap: 18,
-              color: "#FCFCFB",
+              color: "#FDFCFA",
               fontSize: 24,
               fontWeight: 600,
             }}
@@ -105,7 +105,7 @@ export default function OpenGraphImage() {
                 display: "flex",
                 width: 9,
                 height: 9,
-                background: "#D5AB55",
+                background: "#FACA78",
                 transform: "rotate(45deg)",
               }}
             />
