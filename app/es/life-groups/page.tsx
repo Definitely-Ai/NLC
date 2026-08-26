@@ -16,41 +16,46 @@ export const metadata = createPageMetadata({
 });
 
 const finderLabels: GroupFinderLabels = {
-  filterWho: "¿Para quién es?",
-  filterWhen: "¿Cuándo puedes venir?",
-  all: "Todos",
-  audiences: {
-    kids: "Niños · K–5.º",
-    students: "Estudiantes · 6.º–12.º",
-    youngAdults: "Jóvenes profesionales",
-    adults: "Adultos",
+  stageQuestion: "¿Quién viene?",
+  stageHint: "Elige lo que más se parezca a ti. Puedes cambiarlo — nada de esto es un compromiso.",
+  whenQuestion: "¿Cuándo puedes venir?",
+  anyone: "Muéstrame todo",
+  anytime: "Cualquier día",
+  stages: {
+    new: "Soy completamente nuevo",
+    parents: "Tengo hijos",
+    teens: "Estoy en 6.º–12.º",
+    youngPro: "Soy joven profesional",
+    couples: "Adulto casado o soltero",
+    women: "Mujeres",
+    men: "Hombres",
   },
   meetings: {
     sunday: "Domingos por la mañana",
     wednesday: "Miércoles por la noche",
     ask: "Pregúntanos",
   },
-  countOne: "1 grupo coincide.",
-  countMany: "{n} grupos coinciden.",
+  countOne: "1 grupo para ti.",
+  countMany: "{n} grupos para ti.",
   empty:
     "Todavía no hay grupos con esa combinación — pero sigue habiendo un lugar para ti.",
   reset: "Ver todos los grupos",
   meetsIn: "Se reúne en",
-  textLabel: "Escribe a",
+  seeGroup: "Ver este grupo",
 };
 
 const times = [
   {
     when: "Domingos por la mañana",
     time: "9:45 – 10:30 AM",
-    text: "Cada edad tiene su salón, todos a la misma hora — niños, estudiantes, jóvenes profesionales y adultos. La adoración sigue a las 11:00 AM, así que puedes hacer ambas cosas en un solo viaje.",
+    text: "Cada edad tiene su salón a la misma hora — Kids Life (K–5.º), Student Life (6.º–12.º), YAC para jóvenes profesionales y estudios para adultos. La adoración sigue a las 11:00 AM, así que puedes hacer ambas cosas en un solo viaje.",
     icon: "calendar" as const,
     tint: "bg-sage-100",
   },
   {
     when: "Miércoles por la noche",
     time: "6:00 PM",
-    text: "Estudios entre semana para adultos y Kidz Klub para K–5.º hasta las 8:00 PM. Ven directo del trabajo — nadie está revisando cómo vienes vestido.",
+    text: "Kids Life se reúne como Kidz Klub (K–5.º) hasta las 8:00 PM, Student Life (6.º–12.º) se reúne a las 6, y los estudios de adultos corren junto a ellos. Ven directo del trabajo — nadie está revisando cómo vienes vestido.",
     icon: "clock" as const,
     tint: "bg-gold-100",
   },
@@ -62,7 +67,7 @@ export default function LifeGroupsEs() {
       <PageHero
         kicker="Grupos de Vida"
         title="Encuentra a tu gente."
-        subtitle="Los círculos son mejores que las filas. Cada grupo de abajo es un Grupo de Vida — incluidos los de niños y estudiantes — y la mayoría se reúnen los domingos de 9:45 a 10:30 AM o los miércoles a las 6 PM."
+        subtitle="Los círculos son mejores que las filas. Cada grupo de abajo es un Grupo de Vida — incluidos los de niños y estudiantes — y cada uno tiene su propia página para que sepas exactamente a qué llegas."
       />
 
       <section className="mx-auto max-w-6xl px-5 pt-16">
@@ -90,14 +95,14 @@ export default function LifeGroupsEs() {
 
       <section className="mx-auto max-w-6xl px-5 py-16">
         <h2 className="font-display text-3xl font-semibold text-sea-900">
-          Elige un grupo.
+          Vamos a reducirlo.
         </h2>
         <p className="mt-2 max-w-2xl leading-relaxed text-sea-800/75">
-          Filtra por quién eres y cuándo puedes llegar. Ninguno de estos es un
-          círculo cerrado — los visitantes son justamente el punto.
+          Dos preguntas y tendrás una lista corta. Ninguno de estos es un círculo
+          cerrado — los visitantes son justamente el punto.
         </p>
         <div className="mt-8">
-          <GroupFinder groups={groupsEs} labels={finderLabels} />
+          <GroupFinder groups={groupsEs} labels={finderLabels} locale="es" />
         </div>
 
         <div className="mt-10 grid gap-5 rounded-3xl bg-sea-900 p-8 sm:grid-cols-[1.6fr_1fr] sm:items-center sm:p-10">

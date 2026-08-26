@@ -5,7 +5,7 @@ import { createPageMetadata } from "../lib/metadata";
 export const metadata = createPageMetadata({
   title: "Student Life",
   description:
-    "Student Life at New Life Church Bonita Springs — middle and high schoolers growing in faith, friendship, and fun. Sundays at 9:45 AM, plus worship music you'll actually want on repeat.",
+    "Student Life at New Life Church Bonita Springs — middle and high schoolers growing in faith, friendship, and fun. Sundays 9:45–10:30 AM and Wednesdays at 6 PM, plus worship music you'll actually want on repeat.",
   path: "/students",
   locale: "en",
 });
@@ -108,7 +108,7 @@ export default function Students() {
           </h1>
           <p className="animate-fade-up delay-200 mt-6 max-w-xl text-xl leading-relaxed text-sea-50/90">
             Faith, friends, and food — the early church figured that combo out
-            in Acts 2. Sundays 9:45–10:30 AM.
+            in Acts 2. Sundays 9:45–10:30 AM and Wednesdays at 6 PM.
           </p>
           <div className="animate-fade-up delay-300 mt-8 flex flex-wrap gap-4">
             <Link
@@ -313,7 +313,7 @@ export default function Students() {
             <p className="mt-3 leading-relaxed text-sea-800/75">
               Student Life is led by Pastor Rick Futch and a team of
               background-checked leaders who love your kids and take the Bible
-              seriously. Students meet Sundays 9:45–10:30 AM during Life Groups.
+              seriously. Students meet Sundays 9:45–10:30 AM during Life Groups, and again Wednesday nights at 6.
               Questions? Call us at{" "}
               <a href="tel:+12399922952" className="font-semibold text-gold-600">
                 (239) 992-2952
@@ -327,7 +327,7 @@ export default function Students() {
             </p>
             <p className="mt-3 text-sea-50/85">
               The fishermen dropped their nets with less notice (Matthew 4:20).
-              Sundays · 9:45–10:30 AM · 3971 Via Del Rey.
+              Sundays · 9:45–10:30 AM · Wednesdays · 6:00 PM · 3971 Via Del Rey.
             </p>
             <Link
               href="/im-new"

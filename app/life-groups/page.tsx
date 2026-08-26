@@ -14,40 +14,45 @@ export const metadata = createPageMetadata({
 });
 
 const finderLabels: GroupFinderLabels = {
-  filterWho: "Who is it for?",
-  filterWhen: "When can you come?",
-  all: "Everyone",
-  audiences: {
-    kids: "Kids · K–5th",
-    students: "Students · 6th–12th",
-    youngAdults: "Young professionals",
-    adults: "Adults",
+  stageQuestion: "Who's coming?",
+  stageHint: "Pick whichever sounds most like you. You can change it — nothing here is a commitment.",
+  whenQuestion: "When can you come?",
+  anyone: "Show me everything",
+  anytime: "Either night",
+  stages: {
+    new: "I'm brand new",
+    parents: "I have kids",
+    teens: "I'm in 6th–12th",
+    youngPro: "I'm a young professional",
+    couples: "Married or single adult",
+    women: "Women",
+    men: "Men",
   },
   meetings: {
     sunday: "Sunday mornings",
     wednesday: "Wednesday nights",
     ask: "Ask us",
   },
-  countOne: "1 group matches.",
-  countMany: "{n} groups match.",
+  countOne: "1 group for you.",
+  countMany: "{n} groups for you.",
   empty: "No groups match that combination yet — but there is still a seat for you.",
   reset: "Show all groups",
   meetsIn: "Meets in",
-  textLabel: "Text",
+  seeGroup: "See this group",
 };
 
 const times = [
   {
     when: "Sunday mornings",
     time: "9:45 – 10:30 AM",
-    text: "Every age has a room, all at the same hour — kids, students, young professionals, and adults. Worship follows at 11:00 AM, so you can do both in one trip.",
+    text: "Every age has a room at the same hour — Kids Life (K–5th), Student Life (6th–12th), YAC for young professionals, and adult studies. Worship follows at 11:00 AM, so you can do both in one trip.",
     icon: "calendar" as const,
     tint: "bg-sage-100",
   },
   {
     when: "Wednesday nights",
     time: "6:00 PM",
-    text: "Midweek studies for adults, and Kidz Klub for K–5th until 8:00 PM. Come straight from work — nobody is checking what you are wearing.",
+    text: "Kids Life meets as Kidz Klub (K–5th) until 8:00 PM, Student Life (6th–12th) meets at 6, and the adult studies run alongside them. Come straight from work — nobody is checking what you are wearing.",
     icon: "clock" as const,
     tint: "bg-gold-100",
   },
@@ -59,7 +64,7 @@ export default function LifeGroups() {
       <PageHero
         kicker="Life Groups"
         title="Find your people."
-        subtitle="Circles are better than rows. Every group below is a Life Group — including the ones for kids and students — and most meet Sundays from 9:45 to 10:30 AM or Wednesday nights at 6."
+        subtitle="Circles are better than rows. Every group below is a Life Group — including the ones for kids and students — and each one has its own page so you know exactly what you are walking into."
       />
 
       <section className="mx-auto max-w-6xl px-5 pt-16">
@@ -87,14 +92,14 @@ export default function LifeGroups() {
 
       <section className="mx-auto max-w-6xl px-5 py-16">
         <h2 className="font-display text-3xl font-semibold text-sea-900">
-          Pick a group.
+          Let&apos;s narrow it down.
         </h2>
         <p className="mt-2 max-w-2xl leading-relaxed text-sea-800/75">
-          Filter by who you are and when you can make it. Nothing here is a
+          Two questions and you&apos;ll have a short list. Nothing here is a
           closed circle — visitors are the point.
         </p>
         <div className="mt-8">
-          <GroupFinder groups={groupsEn} labels={finderLabels} />
+          <GroupFinder groups={groupsEn} labels={finderLabels} locale="en" />
         </div>
 
         <div className="mt-10 grid gap-5 rounded-3xl bg-sea-900 p-8 sm:grid-cols-[1.6fr_1fr] sm:items-center sm:p-10">
