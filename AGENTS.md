@@ -72,11 +72,16 @@ These stay current with zero maintenance — never replace them with a pinned vi
 - Phone: (239) 992-2952 · Email: communications@nlcbonita.com
 - Sundays: Life Groups 9:45–10:30 AM, then Worship 11:00 AM — in that order, everywhere.
   Groups come *before* the service; never write "right after worship".
-- Wednesdays: Life Groups 6:00 PM · Kidz Klub (K–5th) 6:00–8:00 PM
+- Wednesdays: **family-friendly dinner in the gym 6:00–6:30 PM** (state this everywhere
+  Wednesday nights appear), then Life Groups 6:00 PM · Student Life (6th–12th) 6:00 PM ·
+  Kidz Klub (K–5th) 6:00–8:00 PM. Wednesday is never kids-only.
+- Bus ministry: the church buses K–12 students across Bonita on Wednesday nights —
+  call (239) 992-2952 for pickup. Mention it wherever kids/students Wednesdays appear.
 - Office: Mon–Thu 9 AM–4 PM
 - Online giving: https://onrealm.org/NewLifeChurchBonitaSprings/-/form/give/now
 - Socials: facebook.com/nlcbonita · instagram.com/nlcbonita · youtube.com/@NLCBonita
-  Students have their own: instagram.com/nlc_bonita_students
+  Students have their own: instagram.com/nlc_bonita_students ·
+  facebook.com/NLCBStudents · Kids: facebook.com/newlifekidsbonita
 - Footer credit "Website donated with ♥ by aidreambuilders.com" must remain.
 - Pastors: James Julian (Senior), Rick Futch (Associate, Worship & Next Gen).
   Team: Amanda (Office Administrator · Pastoral Ministry Team), Christine (Bonita
@@ -86,6 +91,19 @@ These stay current with zero maintenance — never replace them with a pinned vi
 - Schools: Bonita Springs Academy (infants 6 weeks – VPK, a ministry of the church,
   bonitaspringsacademy.com) and Grace Classical Academy (K–8th, wearegca.com). The age
   split is the point — BSA is a preschool, GCA is not.
+
+- "Find Your Group" sign-up form: https://forms.gle/niy27TnyfFqcC8iZ6 (the URL the printed
+  flyers point to). Linked from the groups hub and every group page.
+- YAC meets in The Gym — 9:30 AM coffee, donuts and pastries, 9:45 AM Bible study.
+
+## Where events live
+
+Dated events are defined once in `app/lib/events.ts` as `eventsEn` / `eventsEs` (same `id`
+in both) and rendered by the `EventsCalendar` client component on `/events`. Dates are plain
+ISO strings; "today" is computed in the browser, never at build time, so a static build never
+goes stale. The standing weekly rhythm (Wednesday dinner, groups, Sunday) lives in the page
+labels, and `wednesdayDinner` / `busMinistry` / `groupSignupForm` in `app/lib/groups.ts` are
+the single source for those three facts everywhere they appear.
 
 ## Where group content lives
 

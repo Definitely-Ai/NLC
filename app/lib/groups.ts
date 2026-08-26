@@ -11,6 +11,65 @@ import type { BrandIconName } from "../components/BrandIcon";
  * Sunday morning AND Wednesday night), so `times` is a list.
  */
 
+/**
+ * Every Wednesday night starts with a family-friendly dinner in the gym before
+ * the groups break out. Stated once here and rendered everywhere Wednesdays
+ * appear, so it can never be true on one page and missing on another.
+ */
+export const wednesdayDinner = {
+  en: {
+    title: "Dinner first — every Wednesday",
+    time: "6:00 – 6:30 PM",
+    where: "The Gym",
+    text: "A family-friendly dinner in the gym before groups break out. Everyone eats, nobody cooks.",
+    short: "Family-friendly dinner in the gym, 6:00 – 6:30 PM.",
+  },
+  es: {
+    title: "Primero la cena — todos los miércoles",
+    time: "6:00 – 6:30 PM",
+    where: "El Gimnasio",
+    text: "Una cena familiar en el gimnasio antes de que los grupos se separen. Todos comen, nadie cocina.",
+    short: "Cena familiar en el gimnasio, de 6:00 a 6:30 PM.",
+  },
+} as const;
+
+/**
+ * The "find your group" sign-up form the printed flyers point people to.
+ * One constant so the link can never rot on one page and not another.
+ */
+export const groupSignupForm = {
+  href: "https://forms.gle/niy27TnyfFqcC8iZ6",
+  en: {
+    cta: "Sign Up for a Group",
+    title: "Ready to pick one?",
+    text: "Fill out the Find Your Group form and we'll get you connected to the right room — it takes about a minute.",
+  },
+  es: {
+    cta: "Inscríbete en un Grupo",
+    title: "¿Listo para elegir uno?",
+    text: "Llena el formulario Encuentra tu Grupo y te conectamos con el salón correcto — toma como un minuto.",
+  },
+} as const;
+
+/**
+ * The church runs a bus for K–12 students in Bonita on Wednesday nights.
+ * Stated once, shown anywhere Wednesday nights or kids/students appear.
+ */
+export const busMinistry = {
+  en: {
+    title: "Need a ride? We run a bus.",
+    text: "New Life is proud to offer a bus ministry for K–12 students across Bonita on Wednesday nights. If getting here is the only thing standing in the way, it does not have to be.",
+    cta: "Call the church at (239) 992-2952 for pickup details.",
+    short: "Wednesday bus pickup for K–12 across Bonita — call (239) 992-2952.",
+  },
+  es: {
+    title: "¿Necesitas transporte? Tenemos autobús.",
+    text: "New Life se enorgullece de ofrecer un ministerio de autobús para estudiantes de K a 12.º en todo Bonita los miércoles por la noche. Si llegar hasta aquí es lo único que estorba, no tiene por qué serlo.",
+    cta: "Llama a la iglesia al (239) 992-2952 para los detalles de recogida.",
+    short: "Autobús los miércoles para K–12.º en todo Bonita — llama al (239) 992-2952.",
+  },
+} as const;
+
 /** Broad age band. Drives the "who is it for" filter. */
 export type Audience = "kids" | "students" | "youngAdults" | "adults";
 
@@ -101,6 +160,12 @@ const shared = {
     artTone: "sage",
     icon: "kids",
     tint: "bg-sage-100",
+    socials: [
+      {
+        label: "New Life Kids on Facebook",
+        href: "https://www.facebook.com/newlifekidsbonita",
+      },
+    ],
   },
   studentLife: {
     slug: "student-life",
@@ -110,6 +175,16 @@ const shared = {
     artTone: "gold",
     icon: "students",
     tint: "bg-gold-100",
+    socials: [
+      {
+        label: "@nlc_bonita_students",
+        href: "https://www.instagram.com/nlc_bonita_students/",
+      },
+      {
+        label: "NLCB Students on Facebook",
+        href: "https://www.facebook.com/NLCBStudents",
+      },
+    ],
   },
   yac: {
     slug: "yac",
@@ -198,6 +273,8 @@ export const groupsEn: Group[] = [
       "Check in at the kids desk — a leader will walk you to the right room.",
       "Every volunteer is background-checked, every time.",
       "You will be able to find us fast; we would rather over-explain than have you wander.",
+      "Wednesday nights start with dinner in the gym at 6:00, so you are not cooking after work.",
+      "Need a ride? Our bus picks up K–12 across Bonita on Wednesdays — call (239) 992-2952.",
     ],
     highlights: ["Screened volunteers", "Kidz Klub Wednesdays", "K – 5th"],
   },
@@ -217,8 +294,9 @@ export const groupsEn: Group[] = [
     ],
     expect: [
       "Come as you are — flip-flops are fine.",
-      "There will be food. There is always food.",
+      "There will be food. There is always food — Wednesdays start with dinner in the gym at 6:00.",
       "No cliques, and leaders who know your name by the second week.",
+      "Need a ride? The church bus picks up K–12 across Bonita on Wednesdays — call (239) 992-2952.",
     ],
     highlights: ["Mission trips", "Winter retreat", "Sunday Night Thang"],
     href: "/students",
@@ -229,16 +307,25 @@ export const groupsEn: Group[] = [
     tagline: "Don't do life alone.",
     who: "Young professionals",
     times: [
-      { day: "sunday", label: "Sundays · 9:45 – 10:30 AM", where: "The Gym" },
+      {
+        day: "sunday",
+        label: "Sundays · 9:30 AM coffee, 9:45 study",
+        where: "The Gym",
+        note: "Coffee, donuts and pastries from 9:30",
+      },
     ],
     text: "College, first job, new city, new marriage — the young-professional years move fast and were never meant to be walked alone.",
     about: [
-      "The young-professional years are the ones nobody warns you about: the job that eats your week, the friendships that scatter after graduation, the questions about faith that get harder rather than easier.",
-      "YAC is a room full of people in exactly that season, in the Word together on Sunday mornings. No performance required, and no one is going to ask why you are not married yet.",
+      "The young-professional years are the ones nobody warns you about: the job that eats your week, the friendships that scatter after graduation, the church you keep meaning to try. It is the easiest season in life to quietly drift — not because you decided to, but because nothing on your calendar stops you.",
+      "YAC exists to be the thing on your calendar. A room full of people in exactly that season, in the Word together on Sunday mornings, who will notice when you are not there.",
+      "Doors open at 9:30 in The Gym with coffee, donuts and pastries — that half hour before the study is not filler, it is most of the point. The Bible study starts at 9:45.",
+      "And it does not stop on Sunday: sunset at Bonita Beach with ice cream after, bowling and laser tag at HeadPinz, Topgolf, dinner and a drive through the Christmas lights. Friendship gets built somewhere other than a row of chairs.",
     ],
     expect: [
-      "Meet in The Gym — signs will point you there.",
-      "Text Olivia or Natalie beforehand and someone will be watching for you.",
+      "Doors open at 9:30 in The Gym for coffee, donuts and pastries — the study starts at 9:45.",
+      "Walk in alone and you will not stay alone; someone will come find you.",
+      "Text Olivia or Natalie beforehand and they will be watching for you at the door.",
+      "No Bible knowledge required, and nobody is going to put you on the spot to pray out loud.",
       "Show up once with no commitment. That is genuinely the whole ask.",
     ],
     verse: "1 Thessalonians 5:11",
@@ -251,12 +338,15 @@ export const groupsEn: Group[] = [
     times: [{ day: "sunday", label: "Sundays · 9:45 – 10:30 AM" }],
     text: "A ten-week study based on the book by Elmer Towns. The questions you have quietly wondered about, asked out loud and answered from Scripture.",
     about: [
-      "Everyone carries a few questions they have never quite said out loud. This ten-week study, based on Elmer Towns' book, takes ten of the biggest ones and works through what the Bible actually says.",
-      "Find clarity. Grow in faith. Live with confidence — that is the whole aim. Begins in September and runs ten weeks.",
+      "Most of us carry a few questions we have never quite said out loud — the ones that feel too basic to ask after this many years in church, or too big to bring up in a hallway conversation.",
+      "This ten-week study, based on Elmer Towns' book, takes ten of the biggest ones and works through what the Bible actually says. Not what we wish it said, and not a tidy answer that dissolves the moment you leave the room.",
+      "If you have been a Christian for thirty years or thirty days, the questions are the same ones. Find clarity. Grow in faith. Live with confidence. Begins in September and runs ten weeks.",
     ],
     expect: [
       "Bring a Bible if you have one; there are spares if you don't.",
-      "Questions are the point, not an interruption.",
+      "Questions are the point, not an interruption — including the ones you are embarrassed to ask.",
+      "Nobody is graded, and nobody has to read aloud.",
+      "Missed a week? Come anyway. Each one stands on its own.",
     ],
     highlights: [
       "10 weeks",
@@ -272,12 +362,15 @@ export const groupsEn: Group[] = [
     times: [{ day: "wednesday", label: "Wednesdays · 6:00 PM" }],
     text: 'A ten-week journey through 1 John, built around one honest question: "How can I know my faith is real?"',
     about: [
-      '"How can I know my faith is real?" is not a question to be embarrassed by — it is the reason John wrote his first letter in the first place.',
-      "Ten weeks, verse by verse through 1 John, for anyone who would rather be settled than be guessing.",
+      '"How can I know my faith is real?" is not a question to be embarrassed by. It is the reason John wrote his first letter in the first place — he says so outright at the end of it.',
+      "Some people arrive at this study after a long stretch of going through the motions. Some arrive after a hard year that shook loose things they thought were nailed down. Both belong here.",
+      "Ten weeks, verse by verse through 1 John, for anyone who would rather be settled than be guessing. Wednesdays at 6, right after dinner in the gym.",
     ],
     expect: [
-      "Wednesdays at 6 — come straight from work.",
+      "Dinner in the gym first at 6:00 — eat with us, then we break out.",
+      "Come straight from work; nobody is checking what you are wearing.",
       "Ten weeks, but nobody is counting your attendance.",
+      "You can sit and listen for as many weeks as you want before you say a word.",
     ],
     verse: "1 John 5:13",
     highlights: ["10 weeks", "Verse by verse through 1 John"],
@@ -290,12 +383,15 @@ export const groupsEn: Group[] = [
     times: [{ day: "wednesday", label: "Wednesdays · 6:00 PM" }],
     text: "A study through Lysa TerKeurst's book on moving on, making peace with painful memories, and building a life that is beautiful again.",
     about: [
-      "Some things you cannot simply decide to forget. This study walks through Lysa TerKeurst's book on what it looks like to move on anyway — to make peace with painful memories and build a life that is beautiful again.",
-      "It is an honest room. Nobody will flinch at the hard parts, and nobody will rush you through them.",
+      "Some things you cannot simply decide to forget. The advice to \"just forgive and move on\" tends to come from people who have not had to do it, and it leaves you carrying the weight plus the guilt of still carrying it.",
+      "This study walks through Lysa TerKeurst's book on what it actually looks like to move on — to make peace with painful memories, to stop rehearsing the conversation, and to build a life that is beautiful again on the other side.",
+      "It is an honest room. Nobody will flinch at the hard parts, nobody will rush you through them, and what is said here is not repeated anywhere else.",
     ],
     expect: [
-      "Wednesdays at 6, alongside the other midweek studies.",
-      "Share as much or as little as you want to.",
+      "Dinner in the gym at 6:00 first, then we break out.",
+      "Share as much or as little as you want to — listening is a full and honest way to participate.",
+      "What is said in the room stays in the room.",
+      "You do not have to be \"over it\" to come. That is rather the point.",
     ],
     highlights: [
       "Healing from the past",
@@ -310,10 +406,17 @@ export const groupsEn: Group[] = [
     times: [{ day: "ask", label: "Ask us for the next start date" }],
     text: "Bible study, honest prayer, and friendship for every season — coffee always included.",
     about: [
-      "Mary and Elizabeth got it: some things you can only walk through together. The women of New Life gather for Bible study, honest prayer and the kind of friendship that outlasts a season.",
+      "Mary went to Elizabeth's house first. Before the shepherds, before the wise men, before anyone else believed her — she found the one woman who would understand, and stayed three months. Some things you can only walk through with someone who has been there.",
+      "The women of New Life gather for Bible study, honest prayer, and the kind of friendship that outlasts a season. Newly married, thirty years in, raising toddlers, raising nobody, brand new to Bonita or here your whole life — the door is the same width for all of it.",
+      "It is not only Bible study, either. The group gets out of the building: an early morning at the Naples Zoo in October is next on the calendar.",
       "Studies start through the year rather than running continuously — ask us and we will tell you what is next and when.",
     ],
-    expect: ["Coffee. Obviously.", "Bring a friend, or come and make some."],
+    expect: [
+      "Coffee. Obviously.",
+      "Come alone — you will not leave alone.",
+      "No one will ask you to volunteer for anything on your first visit.",
+      "Bring the season you are actually in, not the one you think you should be in.",
+    ],
   },
   {
     ...shared.men,
@@ -322,10 +425,17 @@ export const groupsEn: Group[] = [
     times: [{ day: "ask", label: "Ask us for the next start date" }],
     text: "Iron sharpens iron (Proverbs 27:17) — and so does breakfast. Men around the Word and honest conversation.",
     about: [
-      "Iron sharpens iron (Proverbs 27:17) — and so does breakfast. Men of New Life gather around the Word and around honest conversation about what it actually looks like to follow Christ this week.",
+      "Most men will tell you they are fine. Proverbs 27:17 says iron sharpens iron, which is a way of saying that nobody gets sharper alone — and that the sharpening involves some friction.",
+      "The men of New Life gather around the Word and around honest conversation about what following Christ actually looks like this week: at work, at home, with your kids, with your temper, with your phone. Nobody is performing, because everyone in the room already knows better.",
+      "If \"small group\" is a phrase that makes you want to stay home, start with the breakfast. Bring a friend and say nothing the whole time if you want. It counts.",
       "Studies and breakfasts start through the year rather than running continuously — ask us what is next.",
     ],
-    expect: ["Yes, there's bacon.", "No one is going to make you pray out loud."],
+    expect: [
+      "Yes, there's bacon.",
+      "No one is going to make you pray out loud.",
+      "You will not be asked to share anything you did not choose to share.",
+      "Come once and decide after. Nobody will chase you.",
+    ],
   },
 ];
 
@@ -353,6 +463,8 @@ export const groupsEs: Group[] = [
       "Regístrate en el mostrador de niños — un líder te llevará al salón correcto.",
       "Cada voluntario pasa por verificación de antecedentes, siempre.",
       "Nos vas a encontrar rápido; preferimos explicar de más a que andes perdido.",
+      "Los miércoles empiezan con la cena en el gimnasio a las 6:00, así que no cocinas después del trabajo.",
+      "¿Necesitas transporte? Nuestro autobús recoge de K a 12.º en todo Bonita los miércoles — llama al (239) 992-2952.",
     ],
     highlights: ["Voluntarios verificados", "Kidz Klub los miércoles", "K – 5.º"],
   },
@@ -372,8 +484,9 @@ export const groupsEs: Group[] = [
     ],
     expect: [
       "Ven como estés — las chanclas están bien.",
-      "Habrá comida. Siempre hay comida.",
+      "Habrá comida. Siempre hay comida — los miércoles empiezan con la cena en el gimnasio a las 6:00.",
       "Sin grupitos cerrados, y líderes que sabrán tu nombre en la segunda semana.",
+      "¿Necesitas transporte? El autobús de la iglesia recoge de K a 12.º en todo Bonita los miércoles — llama al (239) 992-2952.",
     ],
     highlights: ["Viajes misioneros", "Retiro de invierno", "Sunday Night Thang"],
     href: "/es/students",
@@ -384,16 +497,25 @@ export const groupsEs: Group[] = [
     tagline: "No hagas la vida solo.",
     who: "Jóvenes profesionales",
     times: [
-      { day: "sunday", label: "Domingos · 9:45 – 10:30 AM", where: "El Gimnasio" },
+      {
+        day: "sunday",
+        label: "Domingos · café a las 9:30, estudio a las 9:45",
+        where: "El Gimnasio",
+        note: "Café, donas y pan dulce desde las 9:30",
+      },
     ],
     text: "La universidad, el primer trabajo, una ciudad nueva, un matrimonio nuevo — los años de joven profesional van rápido y nunca fueron hechos para caminarse solo.",
     about: [
-      "Los años de joven profesional son de los que nadie te advierte: el trabajo que se come la semana, las amistades que se dispersan después de graduarse, las preguntas sobre la fe que se vuelven más difíciles en lugar de más fáciles.",
-      "YAC es una sala llena de gente exactamente en esa etapa, juntos en la Palabra los domingos por la mañana. No hay que aparentar nada, y nadie te va a preguntar por qué todavía no te casas.",
+      "Los años de joven profesional son de los que nadie te advierte: el trabajo que se come la semana, las amistades que se dispersan después de graduarse, la iglesia que siempre piensas probar. Es la etapa más fácil de la vida para alejarse sin darse cuenta — no porque lo hayas decidido, sino porque nada en tu calendario te detiene.",
+      "YAC existe para ser eso en tu calendario. Una sala llena de gente exactamente en esa etapa, juntos en la Palabra los domingos por la mañana, que se dan cuenta cuando no estás.",
+      "Las puertas abren a las 9:30 en El Gimnasio con café, donas y pan dulce — esa media hora antes del estudio no es relleno, es casi todo el punto. El estudio bíblico empieza a las 9:45.",
+      "Y no se acaba el domingo: el atardecer en Bonita Beach con helado después, boliche y laser tag en HeadPinz, Topgolf, cena y un paseo entre las luces de Navidad. La amistad se construye en algún lugar que no es una fila de sillas.",
     ],
     expect: [
-      "Nos reunimos en El Gimnasio — hay letreros que te llevan.",
-      "Escríbele antes a Olivia o a Natalie y alguien estará esperándote.",
+      "Las puertas abren a las 9:30 en El Gimnasio con café, donas y pan dulce — el estudio empieza a las 9:45.",
+      "Entra solo y no te quedarás solo; alguien va a ir a buscarte.",
+      "Escríbele antes a Olivia o a Natalie y te estarán esperando en la puerta.",
+      "No hace falta saber de la Biblia, y nadie te va a poner en aprietos para orar en voz alta.",
       "Ven una vez sin ningún compromiso. Eso es todo lo que pedimos.",
     ],
     verse: "1 Tesalonicenses 5:11",
@@ -406,12 +528,15 @@ export const groupsEs: Group[] = [
     times: [{ day: "sunday", label: "Domingos · 9:45 – 10:30 AM" }],
     text: "Un estudio de diez semanas basado en el libro de Elmer Towns. Las preguntas que te has hecho en silencio, dichas en voz alta y respondidas desde la Escritura.",
     about: [
-      "Todos cargamos algunas preguntas que nunca hemos dicho en voz alta. Este estudio de diez semanas, basado en el libro de Elmer Towns, toma diez de las más grandes y trabaja lo que la Biblia realmente dice.",
-      "Encuentra claridad. Crece en fe. Vive con confianza — esa es toda la meta. Comienza en septiembre y dura diez semanas.",
+      "Casi todos cargamos algunas preguntas que nunca hemos dicho en voz alta — las que parecen demasiado básicas para preguntarlas después de tantos años en la iglesia, o demasiado grandes para sacarlas en una plática de pasillo.",
+      "Este estudio de diez semanas, basado en el libro de Elmer Towns, toma diez de las más grandes y trabaja lo que la Biblia realmente dice. No lo que quisiéramos que dijera, ni una respuesta bonita que se deshace apenas sales del salón.",
+      "Si llevas treinta años como cristiano o treinta días, las preguntas son las mismas. Encuentra claridad. Crece en fe. Vive con confianza. Comienza en septiembre y dura diez semanas.",
     ],
     expect: [
       "Trae una Biblia si tienes; hay de sobra si no.",
-      "Las preguntas son el punto, no una interrupción.",
+      "Las preguntas son el punto, no una interrupción — incluidas las que te da pena hacer.",
+      "Nadie te califica y nadie tiene que leer en voz alta.",
+      "¿Te perdiste una semana? Ven igual. Cada sesión se sostiene sola.",
     ],
     highlights: [
       "10 semanas",
@@ -427,12 +552,15 @@ export const groupsEs: Group[] = [
     times: [{ day: "wednesday", label: "Miércoles · 6:00 PM" }],
     text: 'Un recorrido de diez semanas por 1 Juan, alrededor de una pregunta honesta: "¿Cómo puedo saber que mi fe es real?"',
     about: [
-      '"¿Cómo puedo saber que mi fe es real?" no es una pregunta de la cual avergonzarse — es la razón por la que Juan escribió su primera carta.',
-      "Diez semanas, versículo por versículo en 1 Juan, para cualquiera que prefiera estar seguro en vez de estar adivinando.",
+      '"¿Cómo puedo saber que mi fe es real?" no es una pregunta de la cual avergonzarse. Es la razón por la que Juan escribió su primera carta — lo dice él mismo al final de ella.',
+      "Algunos llegan a este estudio después de una larga temporada de solo cumplir. Otros llegan después de un año difícil que sacudió cosas que creían bien clavadas. Los dos pertenecen aquí.",
+      "Diez semanas, versículo por versículo en 1 Juan, para cualquiera que prefiera estar seguro en vez de estar adivinando. Miércoles a las 6, justo después de la cena en el gimnasio.",
     ],
     expect: [
-      "Miércoles a las 6 — ven directo del trabajo.",
+      "Primero la cena en el gimnasio a las 6:00 — come con nosotros y después nos separamos.",
+      "Ven directo del trabajo; nadie está revisando cómo vienes vestido.",
       "Diez semanas, pero nadie está contando tus asistencias.",
+      "Puedes sentarte a escuchar todas las semanas que quieras antes de decir una palabra.",
     ],
     verse: "1 Juan 5:13",
     highlights: ["10 semanas", "Versículo por versículo en 1 Juan"],
@@ -445,12 +573,15 @@ export const groupsEs: Group[] = [
     times: [{ day: "wednesday", label: "Miércoles · 6:00 PM" }],
     text: "Un estudio del libro de Lysa TerKeurst sobre seguir adelante, hacer las paces con los recuerdos dolorosos y construir de nuevo una vida hermosa.",
     about: [
-      "Hay cosas que uno no puede simplemente decidir olvidar. Este estudio recorre el libro de Lysa TerKeurst sobre cómo seguir adelante de todos modos — hacer las paces con los recuerdos dolorosos y construir de nuevo una vida hermosa.",
-      "Es una sala honesta. Nadie se va a asustar ante lo difícil, y nadie te va a apurar.",
+      'Hay cosas que uno no puede simplemente decidir olvidar. El consejo de "perdona y sigue adelante" suele venir de gente que no ha tenido que hacerlo, y te deja cargando el peso más la culpa de seguir cargándolo.',
+      "Este estudio recorre el libro de Lysa TerKeurst sobre lo que de verdad significa seguir adelante — hacer las paces con los recuerdos dolorosos, dejar de ensayar la conversación y construir del otro lado una vida hermosa otra vez.",
+      "Es una sala honesta. Nadie se va a asustar ante lo difícil, nadie te va a apurar, y lo que se dice aquí no se repite en ningún otro lado.",
     ],
     expect: [
-      "Miércoles a las 6, junto con los demás estudios de entre semana.",
-      "Comparte tanto o tan poco como quieras.",
+      "Primero la cena en el gimnasio a las 6:00 y después nos separamos.",
+      "Comparte tanto o tan poco como quieras — escuchar también es participar de verdad.",
+      "Lo que se dice en la sala se queda en la sala.",
+      'No tienes que haberlo "superado" para venir. Justamente de eso se trata.',
     ],
     highlights: [
       "Sanidad del pasado",
@@ -465,10 +596,17 @@ export const groupsEs: Group[] = [
     times: [{ day: "ask", label: "Pregúntanos por la próxima fecha de inicio" }],
     text: "Estudio bíblico, oración honesta y amistad para cada temporada — el café siempre incluido.",
     about: [
-      "María y Elisabet lo entendieron: hay cosas que solo se caminan acompañadas. Las mujeres de New Life se reúnen para estudio bíblico, oración honesta y el tipo de amistad que sobrevive a una temporada.",
+      "María fue primero a casa de Elisabet. Antes de los pastores, antes de los magos, antes de que nadie más le creyera — buscó a la única mujer que iba a entenderla, y se quedó tres meses. Hay cosas que solo se caminan con alguien que ya pasó por ahí.",
+      "Las mujeres de New Life se reúnen para estudio bíblico, oración honesta y el tipo de amistad que sobrevive a una temporada. Recién casada, treinta años de matrimonio, criando niños pequeños, sin criar a nadie, nueva en Bonita o de aquí de toda la vida — la puerta es igual de ancha para todas.",
+      "Y no es solo estudio bíblico: el grupo también sale. Una mañana temprano en el zoológico de Naples en octubre es lo próximo en el calendario.",
       "Los estudios comienzan a lo largo del año en vez de correr sin parar — pregúntanos y te decimos cuál sigue y cuándo.",
     ],
-    expect: ["Café. Obviamente.", "Trae una amiga, o ven y haz nuevas."],
+    expect: [
+      "Café. Obviamente.",
+      "Ven sola — no te vas a ir sola.",
+      "Nadie te va a pedir que te ofrezcas para nada en tu primera visita.",
+      "Trae la temporada en la que de verdad estás, no la que crees que deberías estar.",
+    ],
   },
   {
     ...shared.men,
@@ -477,10 +615,17 @@ export const groupsEs: Group[] = [
     times: [{ day: "ask", label: "Pregúntanos por la próxima fecha de inicio" }],
     text: "El hierro afila al hierro (Proverbios 27:17) — y el desayuno también. Hombres alrededor de la Palabra y de la conversación honesta.",
     about: [
-      "El hierro afila al hierro (Proverbios 27:17) — y el desayuno también. Los hombres de New Life se reúnen alrededor de la Palabra y de conversaciones honestas sobre lo que de verdad significa seguir a Cristo esta semana.",
+      "Casi todos los hombres te dirán que están bien. Proverbios 27:17 dice que el hierro afila al hierro, que es una forma de decir que nadie se afila solo — y que afilarse implica algo de fricción.",
+      "Los hombres de New Life se reúnen alrededor de la Palabra y de conversaciones honestas sobre lo que seguir a Cristo significa de verdad esta semana: en el trabajo, en la casa, con tus hijos, con tu carácter, con tu teléfono. Nadie está actuando, porque todos en la sala ya se conocen demasiado bien.",
+      'Si "grupo pequeño" es una frase que te dan ganas de quedarte en casa, empieza por el desayuno. Trae a un amigo y no digas nada en toda la mañana si quieres. Igual cuenta.',
       "Los estudios y desayunos comienzan a lo largo del año en vez de correr sin parar — pregúntanos qué sigue.",
     ],
-    expect: ["Sí, hay tocino.", "Nadie te va a obligar a orar en voz alta."],
+    expect: [
+      "Sí, hay tocino.",
+      "Nadie te va a obligar a orar en voz alta.",
+      "No se te va a pedir que compartas nada que no hayas decidido compartir.",
+      "Ven una vez y decide después. Nadie te va a perseguir.",
+    ],
   },
 ];
 

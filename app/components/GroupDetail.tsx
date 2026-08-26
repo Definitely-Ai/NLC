@@ -1,7 +1,7 @@
 import Link from "next/link";
 import BrandIcon from "./BrandIcon";
 import GroupCover from "./GroupCover";
-import type { Group } from "../lib/groups";
+import { groupSignupForm, type Group } from "../lib/groups";
 
 export const groupDetailLabelsEn = {
   kicker: "Life Group",
@@ -19,6 +19,7 @@ export const groupDetailLabelsEn = {
     "Show up and ask anyone wearing a name tag — we'll walk you to the right room ourselves. Or send a note first and we'll have someone watching for you.",
   ask: "Ask a Question",
   plan: "Plan Your Visit",
+  signUp: "Sign Up for a Group",
   other: "Other groups",
 };
 
@@ -38,7 +39,6 @@ export default function GroupDetail({
 }) {
   const hubHref = locale === "es" ? "/es/life-groups" : "/life-groups";
   const contactHref = locale === "es" ? "/es/contact" : "/contact";
-  const planHref = locale === "es" ? "/es/im-new" : "/im-new";
 
   return (
     <>
@@ -256,18 +256,21 @@ export default function GroupDetail({
             <p className="mt-3 text-sand-100/80">{t.ctaText}</p>
           </div>
           <div className="flex flex-wrap gap-3 sm:justify-end">
+            <a
+              href={groupSignupForm.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-gold-500 px-6 py-3 font-semibold text-sea-950 transition-colors hover:bg-gold-400"
+            >
+              {t.signUp}
+            </a>
             <Link
               href={contactHref}
-              className="rounded-full bg-gold-500 px-6 py-3 font-semibold text-sea-950 transition-colors hover:bg-gold-400"
+              className="rounded-full border-2 border-white/40 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
             >
               {t.ask}
             </Link>
-            <Link
-              href={planHref}
-              className="rounded-full border-2 border-white/40 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              {t.plan}
-            </Link>
+
           </div>
         </div>
       </section>

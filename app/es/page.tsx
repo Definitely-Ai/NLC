@@ -228,6 +228,12 @@ export default function HomeEs() {
               Encuentra tu Grupo
             </Link>
             <Link
+              href="/es/events"
+              className="rounded-full border-2 border-sea-700/30 px-7 py-3.5 font-semibold text-sea-800 transition-colors hover:bg-white"
+            >
+              Ver lo que Viene
+            </Link>
+            <Link
               href="/es/schools"
               className="rounded-full border-2 border-sea-700/30 px-7 py-3.5 font-semibold text-sea-800 transition-colors hover:bg-white"
             >
