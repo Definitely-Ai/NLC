@@ -233,6 +233,12 @@ export default function Home() {
               Find Your Group
             </Link>
             <Link
+              href="/events"
+              className="rounded-full border-2 border-sea-700/30 px-7 py-3.5 font-semibold text-sea-800 transition-colors hover:bg-white"
+            >
+              See What&apos;s Coming Up
+            </Link>
+            <Link
               href="/schools"
               className="rounded-full border-2 border-sea-700/30 px-7 py-3.5 font-semibold text-sea-800 transition-colors hover:bg-white"
             >

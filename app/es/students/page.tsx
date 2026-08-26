@@ -124,6 +124,14 @@ export default function StudentsEs() {
             >
               Salúdanos en Instagram
             </a>
+            <a
+              href="https://www.facebook.com/NLCBStudents"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border-2 border-white/40 px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-white/10"
+            >
+              Síguenos en Facebook
+            </a>
           </div>
         </div>
         <svg
@@ -134,6 +142,44 @@ export default function StudentsEs() {
         >
           <path d="M0 30c120 14 300 22 480 17s360-20 540-22 300 12 420 19v6H0V30z" />
         </svg>
+      </section>
+
+
+      {/* Miércoles: primero la cena, y autobús si lo necesitas */}
+      <section className="mx-auto max-w-6xl px-5 pb-4">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="rounded-2xl bg-gold-100 p-7">
+            <p className="text-xs font-bold tracking-widest text-gold-700 uppercase">
+              Miércoles · 6:00 – 6:30 PM · El Gimnasio
+            </p>
+            <p className="mt-2 font-display text-xl font-semibold text-sea-900">
+              Primero la cena — todos los miércoles
+            </p>
+            <p className="mt-2 leading-relaxed text-sea-800/80">
+              Una cena familiar en el gimnasio antes de que los grupos se
+              separen. Los estudiantes comen a las 6 y luego pasan a Student Life.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-sea-900 p-7">
+            <p className="text-xs font-bold tracking-widest text-gold-300 uppercase">
+              Miércoles · K–12.º
+            </p>
+            <p className="mt-2 font-display text-xl font-semibold text-sand-50">
+              ¿Necesitas transporte? Tenemos autobús.
+            </p>
+            <p className="mt-2 leading-relaxed text-sand-100/80">
+              New Life se enorgullece de ofrecer un ministerio de autobús para
+              estudiantes de K a 12.º en todo Bonita los miércoles por la noche.
+              Si llegar hasta aquí es lo único que estorba, no tiene por qué serlo.
+            </p>
+            <a
+              href="tel:+12399922952"
+              className="mt-4 inline-block font-semibold text-gold-300 hover:text-gold-200"
+            >
+              Llama a la iglesia al (239) 992-2952 para los detalles de recogida.
+            </a>
+          </div>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20">

@@ -3,7 +3,12 @@ import BrandIcon from "../components/BrandIcon";
 import GroupFinder, { type GroupFinderLabels } from "../components/GroupFinder";
 import PageHero from "../components/PageHero";
 import { createPageMetadata } from "../lib/metadata";
-import { groupsEn } from "../lib/groups";
+import {
+  busMinistry,
+  groupSignupForm,
+  groupsEn,
+  wednesdayDinner,
+} from "../lib/groups";
 
 export const metadata = createPageMetadata({
   title: "Life Groups",
@@ -58,6 +63,10 @@ const times = [
   },
 ];
 
+const dinner = wednesdayDinner.en;
+const bus = busMinistry.en;
+const signUp = groupSignupForm.en;
+
 export default function LifeGroups() {
   return (
     <>
@@ -90,6 +99,36 @@ export default function LifeGroups() {
         </div>
       </section>
 
+      {/* The Wednesday rhythm: dinner first, then a bus for anyone who needs one */}
+      <section className="mx-auto max-w-6xl px-5 pt-8">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="rounded-2xl bg-gold-100 p-7">
+            <p className="text-xs font-semibold tracking-widest text-gold-700 uppercase">
+              {dinner.time} · {dinner.where}
+            </p>
+            <p className="mt-2 font-display text-xl font-semibold text-sea-900">
+              {dinner.title}
+            </p>
+            <p className="mt-2 leading-relaxed text-sea-800/80">{dinner.text}</p>
+          </div>
+          <div className="rounded-2xl bg-sea-900 p-7">
+            <p className="text-xs font-semibold tracking-widest text-gold-300 uppercase">
+              Wednesdays · K–12th
+            </p>
+            <p className="mt-2 font-display text-xl font-semibold text-sand-50">
+              {bus.title}
+            </p>
+            <p className="mt-2 leading-relaxed text-sand-100/80">{bus.text}</p>
+            <a
+              href="tel:+12399922952"
+              className="mt-4 inline-block font-semibold text-gold-300 hover:text-gold-200"
+            >
+              {bus.cta}
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-5 py-16">
         <h2 className="font-display text-3xl font-semibold text-sea-900">
           Let&apos;s narrow it down.
@@ -108,23 +147,25 @@ export default function LifeGroups() {
               Not sure where you fit?
             </p>
             <p className="mt-3 text-sand-100/80">
-              Show up Sunday and ask anyone wearing a name tag — we&apos;ll walk
-              you to the right room ourselves. Or send a note first and we&apos;ll
-              have someone watching for you.
+              Fill out the Find Your Group form and we&apos;ll connect you to the
+              right room — it takes about a minute. Or just show up Sunday and ask
+              anyone wearing a name tag; we&apos;ll walk you there ourselves.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 sm:justify-end">
-            <Link
-              href="/contact"
+            <a
+              href={groupSignupForm.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-gold-500 px-6 py-3 font-semibold text-sea-950 transition-colors hover:bg-gold-400"
             >
-              Ask a Question
-            </Link>
+              {signUp.cta}
+            </a>
             <Link
-              href="/im-new"
+              href="/contact"
               className="rounded-full border-2 border-white/40 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
             >
-              Plan Your Visit
+              Ask a Question
             </Link>
           </div>
         </div>

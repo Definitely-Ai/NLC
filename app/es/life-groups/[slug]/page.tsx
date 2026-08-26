@@ -30,6 +30,7 @@ const labels: GroupDetailLabels = {
     "Ven y pregúntale a cualquiera con gafete — nosotros mismos te llevamos al salón correcto. O escríbenos antes y alguien estará esperándote.",
   ask: "Haz una Pregunta",
   plan: "Planifica tu Visita",
+  signUp: "Inscríbete en un Grupo",
   other: "Otros grupos",
 };
 

@@ -125,6 +125,14 @@ export default function Students() {
             >
               Say Hi on Instagram
             </a>
+            <a
+              href="https://www.facebook.com/NLCBStudents"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border-2 border-white/40 px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-white/10"
+            >
+              Follow on Facebook
+            </a>
           </div>
         </div>
         <svg
@@ -135,6 +143,44 @@ export default function Students() {
         >
           <path d="M0 30c120 14 300 22 480 17s360-20 540-22 300 12 420 19v6H0V30z" />
         </svg>
+      </section>
+
+
+      {/* Wednesday nights: dinner first, and a bus if you need one */}
+      <section className="mx-auto max-w-6xl px-5 pb-4">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="rounded-2xl bg-gold-100 p-7">
+            <p className="text-xs font-bold tracking-widest text-gold-700 uppercase">
+              Wednesdays · 6:00 – 6:30 PM · The Gym
+            </p>
+            <p className="mt-2 font-display text-xl font-semibold text-sea-900">
+              Dinner first — every Wednesday
+            </p>
+            <p className="mt-2 leading-relaxed text-sea-800/80">
+              A family-friendly dinner in the gym before groups break out.
+              Students eat at 6, then head to Student Life.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-sea-900 p-7">
+            <p className="text-xs font-bold tracking-widest text-gold-300 uppercase">
+              Wednesdays · K–12th
+            </p>
+            <p className="mt-2 font-display text-xl font-semibold text-sand-50">
+              Need a ride? We run a bus.
+            </p>
+            <p className="mt-2 leading-relaxed text-sand-100/80">
+              New Life is proud to offer a bus ministry for K–12 students across
+              Bonita on Wednesday nights. If getting here is the only thing
+              standing in the way, it does not have to be.
+            </p>
+            <a
+              href="tel:+12399922952"
+              className="mt-4 inline-block font-semibold text-gold-300 hover:text-gold-200"
+            >
+              Call the church at (239) 992-2952 for pickup details.
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* What it's like */}
