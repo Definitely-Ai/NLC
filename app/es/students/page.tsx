@@ -5,7 +5,7 @@ import { createPageMetadata } from "../../lib/metadata";
 export const metadata = createPageMetadata({
   title: "Vida Estudiantil",
   description:
-    "Vida Estudiantil en New Life Church Bonita Springs — jóvenes de secundaria y preparatoria creciendo en fe, amistad y diversión. Domingos a las 9:45 AM, con música de adoración que querrás en repetición.",
+    "Vida Estudiantil en New Life Church Bonita Springs — jóvenes de secundaria y preparatoria creciendo en fe, amistad y diversión. Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM, con música de adoración que querrás en repetición.",
   path: "/es/students",
   locale: "es",
 });
@@ -107,7 +107,7 @@ export default function StudentsEs() {
           </h1>
           <p className="animate-fade-up delay-200 mt-6 max-w-xl text-xl leading-relaxed text-sea-50/90">
             Fe, amigos y comida — la iglesia primitiva descubrió esa
-            combinación en Hechos 2. Domingos de 9:45 a 10:30 AM.
+            combinación en Hechos 2. Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM.
           </p>
           <div className="animate-fade-up delay-300 mt-8 flex flex-wrap gap-4">
             <Link
@@ -310,7 +310,7 @@ export default function StudentsEs() {
               Vida Estudiantil está dirigida por el Pastor Rick Futch y un
               equipo de líderes con antecedentes verificados que aman a sus
               hijos y toman la Biblia en serio. Los estudiantes se reúnen los
-              domingos de 9:45 a 10:30 AM durante los Grupos de Vida. ¿Preguntas?
+              domingos de 9:45 a 10:30 AM durante los Grupos de Vida, y otra vez los miércoles a las 6. ¿Preguntas?
               Llámanos al{" "}
               <a href="tel:+12399922952" className="font-semibold text-gold-600">
                 (239) 992-2952
@@ -324,7 +324,7 @@ export default function StudentsEs() {
             </p>
             <p className="mt-3 text-sea-50/85">
               Los pescadores dejaron sus redes con menos aviso (Mateo 4:20).
-              Domingos · 9:45–10:30 AM · 3971 Via Del Rey.
+              Domingos · 9:45–10:30 AM · Miércoles · 6:00 PM · 3971 Via Del Rey.
             </p>
             <Link
               href="/es/im-new"

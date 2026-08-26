@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { groupPageSlugs } from "./lib/groups";
 
 const siteUrl = "https://nlc-rust.vercel.app";
 
@@ -54,8 +55,16 @@ const routePairs = [
   },
 ] as const;
 
+/** Each Life Group's own page, in both languages. */
+const groupPairs = groupPageSlugs.map((slug) => ({
+  en: `/life-groups/${slug}`,
+  es: `/es/life-groups/${slug}`,
+  changeFrequency: "monthly" as const,
+  priority: 0.6,
+}));
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routePairs.flatMap(({ en, es, changeFrequency, priority }) => {
+  return [...routePairs, ...groupPairs].flatMap(({ en, es, changeFrequency, priority }) => {
     const englishUrl = `${siteUrl}${en || "/"}`;
     const spanishUrl = `${siteUrl}${es}`;
     const languages = {

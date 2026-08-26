@@ -3,23 +3,41 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import BrandIcon from "./BrandIcon";
-import type { Audience, Group, Meeting } from "../lib/groups";
+import GroupCover from "./GroupCover";
+import {
+  groupHref,
+  meetingDays,
+  type Group,
+  type LifeStage,
+  type Meeting,
+} from "../lib/groups";
 
 export type GroupFinderLabels = {
-  filterWho: string;
-  filterWhen: string;
-  all: string;
-  audiences: Record<Audience, string>;
+  stageQuestion: string;
+  stageHint: string;
+  whenQuestion: string;
+  anyone: string;
+  anytime: string;
+  stages: Record<LifeStage, string>;
   meetings: Record<Meeting, string>;
   countOne: string;
   countMany: string;
   empty: string;
   reset: string;
   meetsIn: string;
-  textLabel: string;
+  seeGroup: string;
 };
 
-const audienceOrder: Audience[] = ["kids", "students", "youngAdults", "adults"];
+/** Order the chips run in — broadest first, so nobody has to hunt. */
+const stageOrder: LifeStage[] = [
+  "new",
+  "parents",
+  "teens",
+  "youngPro",
+  "couples",
+  "women",
+  "men",
+];
 const meetingOrder: Meeting[] = ["sunday", "wednesday", "ask"];
 
 function Chip({
@@ -50,49 +68,52 @@ function Chip({
 export default function GroupFinder({
   groups,
   labels,
+  locale,
 }: {
   groups: Group[];
   labels: GroupFinderLabels;
+  locale: "en" | "es";
 }) {
-  const [who, setWho] = useState<Audience | "all">("all");
+  const [stage, setStage] = useState<LifeStage | "all">("all");
   const [when, setWhen] = useState<Meeting | "all">("all");
 
   const visible = useMemo(
     () =>
       groups.filter(
         (g) =>
-          (who === "all" || g.audience === who) &&
-          (when === "all" || g.meeting === when),
+          (stage === "all" || g.stages.includes(stage)) &&
+          (when === "all" || meetingDays(g).includes(when)),
       ),
-    [groups, who, when],
+    [groups, stage, when],
   );
 
   return (
     <div>
       <div className="rounded-3xl border border-sea-100 bg-white p-6 shadow-sm sm:p-8">
         <fieldset>
-          <legend className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
-            {labels.filterWho}
+          <legend className="font-display text-xl font-semibold text-sea-900">
+            {labels.stageQuestion}
           </legend>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Chip active={who === "all"} onClick={() => setWho("all")}>
-              {labels.all}
+          <p className="mt-1 text-sm text-sea-800/75">{labels.stageHint}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Chip active={stage === "all"} onClick={() => setStage("all")}>
+              {labels.anyone}
             </Chip>
-            {audienceOrder.map((a) => (
-              <Chip key={a} active={who === a} onClick={() => setWho(a)}>
-                {labels.audiences[a]}
+            {stageOrder.map((s) => (
+              <Chip key={s} active={stage === s} onClick={() => setStage(s)}>
+                {labels.stages[s]}
               </Chip>
             ))}
           </div>
         </fieldset>
 
-        <fieldset className="mt-6">
-          <legend className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
-            {labels.filterWhen}
+        <fieldset className="mt-7 border-t border-sea-100 pt-6">
+          <legend className="font-display text-xl font-semibold text-sea-900">
+            {labels.whenQuestion}
           </legend>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             <Chip active={when === "all"} onClick={() => setWhen("all")}>
-              {labels.all}
+              {labels.anytime}
             </Chip>
             {meetingOrder.map((m) => (
               <Chip key={m} active={when === m} onClick={() => setWhen(m)}>
@@ -115,7 +136,7 @@ export default function GroupFinder({
           <button
             type="button"
             onClick={() => {
-              setWho("all");
+              setStage("all");
               setWhen("all");
             }}
             className="mt-4 rounded-full bg-sea-800 px-6 py-2.5 font-semibold text-white transition-colors hover:bg-sea-700"
@@ -126,104 +147,70 @@ export default function GroupFinder({
       ) : (
         <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((g) => (
-            <article
+            <Link
               key={g.slug}
-              className={`flex flex-col rounded-2xl p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10 ${g.tint}`}
+              href={groupHref(g, locale)}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-sea-100 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
             >
-              <div className="flex items-start justify-between gap-3">
-                <p className="text-xs font-semibold tracking-widest text-gold-700 uppercase">
-                  {g.who}
-                </p>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sea-200/70 bg-white/70">
-                  <BrandIcon name={g.icon} size={27} />
-                </span>
+              <div className="h-32 w-full overflow-hidden">
+                <GroupCover group={g} />
               </div>
 
-              <h3 className="mt-2 font-display text-2xl leading-tight font-semibold text-sea-900">
-                {g.name}
-              </h3>
-              {g.tagline && (
-                <p className="mt-1 font-display text-sea-800/75 italic">
-                  {g.tagline}
-                </p>
-              )}
+              <div className={`flex flex-1 flex-col p-6 ${g.tint}`}>
+                <div className="flex items-start justify-between gap-3">
+                  <p className="text-xs font-semibold tracking-widest text-gold-700 uppercase">
+                    {g.who}
+                  </p>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sea-200/70 bg-white/70">
+                    <BrandIcon name={g.icon} size={22} />
+                  </span>
+                </div>
 
-              <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-sea-900">
-                <BrandIcon name="clock" size={17} />
-                {g.when}
-              </p>
-              {g.where && (
-                <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-sea-900">
-                  <BrandIcon name="location" size={17} />
-                  {labels.meetsIn} {g.where}
-                </p>
-              )}
+                <h3 className="mt-2 font-display text-xl leading-tight font-semibold text-sea-900">
+                  {g.name}
+                </h3>
+                {g.tagline && (
+                  <p className="mt-1 font-display text-sm text-sea-800/75 italic">
+                    {g.tagline}
+                  </p>
+                )}
 
-              <p className="mt-3 leading-relaxed text-sea-800/75">{g.text}</p>
-
-              {g.verse && (
-                <p className="mt-3 font-display text-sea-800/75 italic">
-                  {g.verse}
-                </p>
-              )}
-
-              {g.highlights && (
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {g.highlights.map((h) => (
+                <ul className="mt-3 space-y-1">
+                  {g.times.map((t) => (
                     <li
-                      key={h}
-                      className="rounded-full border border-sea-200/70 bg-white/70 px-3 py-1 text-xs font-semibold text-sea-800"
+                      key={t.label}
+                      className="flex items-start gap-2 text-sm font-semibold text-sea-900"
                     >
-                      {h}
+                      <span className="mt-0.5 shrink-0">
+                        <BrandIcon name="clock" size={16} />
+                      </span>
+                      <span>
+                        {t.label}
+                        {t.note && (
+                          <span className="font-normal text-sea-800/75">
+                            {" "}
+                            · {t.note}
+                          </span>
+                        )}
+                        {t.where && (
+                          <span className="block font-normal text-sea-800/75">
+                            {labels.meetsIn} {t.where}
+                          </span>
+                        )}
+                      </span>
                     </li>
                   ))}
                 </ul>
-              )}
 
-              <div className="mt-auto">
-                {g.contacts && (
-                  <p className="mt-5 text-sm text-sea-800/75">
-                    {labels.textLabel}{" "}
-                    {g.contacts.map((c, i) => (
-                      <span key={c.phone}>
-                        {i > 0 && " · "}
-                        <a
-                          href={`tel:+1${c.phone.replace(/\D/g, "")}`}
-                          className="font-semibold text-sea-900 underline decoration-gold-500 underline-offset-2 hover:text-gold-700"
-                        >
-                          {c.name} {c.phone}
-                        </a>
-                      </span>
-                    ))}
-                  </p>
-                )}
+                <p className="mt-3 text-sm leading-relaxed text-sea-800/75">
+                  {g.text}
+                </p>
 
-                {g.socials && (
-                  <p className="mt-2 flex flex-wrap gap-x-4 text-sm">
-                    {g.socials.map((s) => (
-                      <a
-                        key={s.href}
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold text-gold-700 hover:text-gold-600"
-                      >
-                        {s.label} →
-                      </a>
-                    ))}
-                  </p>
-                )}
-
-                {g.href && (
-                  <Link
-                    href={g.href}
-                    className="mt-4 inline-block font-semibold text-gold-700 hover:text-gold-600"
-                  >
-                    {g.linkLabel}
-                  </Link>
-                )}
+                <p className="mt-auto pt-4 text-sm font-semibold text-gold-700 group-hover:text-gold-600">
+                  {labels.seeGroup} →
+                </p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       )}
