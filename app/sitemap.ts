@@ -29,6 +29,12 @@ const routePairs = [
     priority: 0.8,
   },
   {
+    en: "/schools",
+    es: "/es/schools",
+    changeFrequency: "monthly",
+    priority: 0.7,
+  },
+  {
     en: "/sermons",
     es: "/es/sermons",
     changeFrequency: "weekly",

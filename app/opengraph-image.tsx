@@ -99,7 +99,7 @@ export default function OpenGraphImage() {
               fontWeight: 600,
             }}
           >
-            <span>Sunday Worship · 10:00 AM</span>
+            <span>Sunday Worship · 11:00 AM</span>
             <span
               style={{
                 display: "flex",

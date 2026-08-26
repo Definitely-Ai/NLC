@@ -92,8 +92,8 @@ for (const file of files) {
 const REQUIRED_FACTS = [
   ["3971 Via Del Rey", "street address"],
   ["(239) 992-2952", "phone number"],
-  ["10:00 AM", "worship time"],
-  ["11:15 AM", "Life Groups time"],
+  ["11:00 AM", "worship time"],
+  ["9:45 AM", "Life Groups time"],
   ["communications@nlcbonita.com", "email"],
   ["aidreambuilders.com", "site credit"],
 ];

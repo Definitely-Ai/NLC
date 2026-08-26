@@ -27,8 +27,8 @@ const labels = {
     mission:
       "Making disciples of Jesus Christ in Bonita and beyond — helping people love God wholeheartedly, learn His Word faithfully, and live for His glory every day.",
     sundays: "Sundays",
-    worship: "Worship — 10:00 AM",
-    groups: "Life Groups — 11:15 AM",
+    worship: "Worship — 11:00 AM",
+    groups: "Life Groups — 9:45 AM",
     office: "Office Hours",
     officeHours: "Mon–Thu, 9 AM – 4 PM",
     visit: "Visit Us",
@@ -41,8 +41,8 @@ const labels = {
     mission:
       "Haciendo discípulos de Jesucristo en Bonita y más allá — ayudando a las personas a amar a Dios de todo corazón, aprender Su Palabra fielmente y vivir para Su gloria cada día.",
     sundays: "Domingos",
-    worship: "Adoración — 10:00 AM",
-    groups: "Grupos de Vida — 11:15 AM",
+    worship: "Adoración — 11:00 AM",
+    groups: "Grupos de Vida — 9:45 AM",
     office: "Horario de Oficina",
     officeHours: "Lun–Jue, 9 AM – 4 PM",
     visit: "Visítanos",
@@ -103,8 +103,8 @@ export default function Footer() {
               {t.sundays}
             </p>
             <ul className="mt-3 space-y-2 text-sm text-sand-100/80">
-              <li>{t.worship}</li>
               <li>{t.groups}</li>
+              <li>{t.worship}</li>
             </ul>
             <p className="mt-6 text-xs font-semibold tracking-widest text-gold-300 uppercase">
               {t.office}

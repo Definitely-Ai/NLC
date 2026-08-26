@@ -50,7 +50,7 @@ export default function Give() {
               offering box is also available in the lobby.
             </p>
             <p className="mt-5 font-display text-lg text-sea-700">
-              Sundays · 10:00 AM
+              Sundays · 11:00 AM
             </p>
           </div>
           <div className="rounded-3xl border border-sea-100 bg-white p-9 shadow-sm">

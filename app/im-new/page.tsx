@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     q: "What are Life Groups?",
-    a: "After worship at 11:15 AM, we break into groups for coffee, conversation, and deeper Bible study. It's the best way to move from visiting to belonging.",
+    a: "Before worship, from 9:45 to 10:30 AM, we break into groups for coffee, conversation, and deeper Bible study — and we do it again Wednesday nights at 6. It's the best way to move from visiting to belonging.",
   },
 ];
 
@@ -49,8 +49,8 @@ export default function ImNew() {
       <section id="plan-your-visit" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20">
         <div className="grid gap-6 sm:grid-cols-3">
           {[
-            ["10:00 AM", "Worship Service", "Music, prayer, and Bible teaching — about 75 minutes together."],
-            ["11:15 AM", "Life Groups", "Grab a coffee and join a group for discussion and community."],
+            ["9:45 AM", "Life Groups", "Grab a coffee and join a group for discussion and community. Done by 10:30."],
+            ["11:00 AM", "Worship Service", "Music, prayer, and Bible teaching — about 75 minutes together."],
             ["Every Sunday", "3971 Via Del Rey", "Bonita Springs, FL 34134 — free parking, friendly greeters."],
           ].map(([time, title, text]) => (
             <div

@@ -1,61 +1,58 @@
 import Link from "next/link";
-import BrandIcon, { type BrandIconName } from "../../components/BrandIcon";
+import BrandIcon from "../../components/BrandIcon";
+import GroupFinder, {
+  type GroupFinderLabels,
+} from "../../components/GroupFinder";
 import PageHero from "../../components/PageHero";
 import { createPageMetadata } from "../../lib/metadata";
+import { groupsEs } from "../../lib/groups";
 
 export const metadata = createPageMetadata({
   title: "Grupos de Vida",
   description:
-    "Los Grupos de Vida en New Life Church Bonita Springs se reúnen los domingos a las 11:15 AM — grupos para niños, estudiantes, mujeres, hombres y adultos.",
+    "Encuentra tu Grupo de Vida en New Life Church Bonita Springs. Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM — Kids Life, Student Life, YAC para jóvenes profesionales y estudios bíblicos para adultos.",
   path: "/es/life-groups",
   locale: "es",
 });
 
-const groups: Array<{
-  title: string;
-  who: string;
-  icon: BrandIconName;
-  tint: string;
-  text: string;
-  href?: string;
-  linkLabel?: string;
-}> = [
+const finderLabels: GroupFinderLabels = {
+  filterWho: "¿Para quién es?",
+  filterWhen: "¿Cuándo puedes venir?",
+  all: "Todos",
+  audiences: {
+    kids: "Niños · K–5.º",
+    students: "Estudiantes · 6.º–12.º",
+    youngAdults: "Jóvenes profesionales",
+    adults: "Adultos",
+  },
+  meetings: {
+    sunday: "Domingos por la mañana",
+    wednesday: "Miércoles por la noche",
+    ask: "Pregúntanos",
+  },
+  countOne: "1 grupo coincide.",
+  countMany: "{n} grupos coinciden.",
+  empty:
+    "Todavía no hay grupos con esa combinación — pero sigue habiendo un lugar para ti.",
+  reset: "Ver todos los grupos",
+  meetsIn: "Se reúne en",
+  textLabel: "Escribe a",
+};
+
+const times = [
   {
-    title: "NLC Kids",
-    who: "Bebés – 5.º grado",
-    icon: "kids",
+    when: "Domingos por la mañana",
+    time: "9:45 – 10:30 AM",
+    text: "Cada edad tiene su salón, todos a la misma hora — niños, estudiantes, jóvenes profesionales y adultos. La adoración sigue a las 11:00 AM, así que puedes hacer ambas cosas en un solo viaje.",
+    icon: "calendar" as const,
     tint: "bg-sage-100",
-    text: "Jesús dijo «dejad a los niños venir a mí» — nosotros solo añadimos galletas y brillantina. Historias bíblicas a su nivel, canciones con movimientos y voluntarios verificados que aman de verdad a sus hijos.",
   },
   {
-    title: "Vida Estudiantil",
-    who: "Secundaria y Preparatoria",
-    icon: "students",
+    when: "Miércoles por la noche",
+    time: "6:00 PM",
+    text: "Estudios entre semana para adultos y Kidz Klub para K–5.º hasta las 8:00 PM. Ven directo del trabajo — nadie está revisando cómo vienes vestido.",
+    icon: "clock" as const,
     tint: "bg-gold-100",
-    text: "Preguntas reales, adoración fuerte y comida — la fórmula de Hechos 2. Estudiantes profundizando en las Escrituras y construyendo amistades que apuntan a Cristo.",
-    href: "/es/students",
-    linkLabel: "Visita la página de Vida Estudiantil →",
-  },
-  {
-    title: "Ministerio de Mujeres",
-    who: "Mujeres de todas las edades",
-    icon: "women",
-    tint: "bg-sea-100",
-    text: "María y Elisabet lo entendieron: hay cosas que solo se caminan acompañadas. Estudio bíblico, oración honesta y amistad para cada temporada — el café siempre incluido.",
-  },
-  {
-    title: "Ministerio de Hombres",
-    who: "Hombres de todas las edades",
-    icon: "men",
-    tint: "bg-sand-100",
-    text: "Hierro con hierro se afila (Proverbios 27:17) — y el desayuno también. Hombres alrededor de la Palabra y la conversación honesta. Sí, hay tocino.",
-  },
-  {
-    title: "Estudio Bíblico para Adultos",
-    who: "Adultos y parejas",
-    icon: "groups",
-    tint: "bg-sage-100",
-    text: "Los de Berea examinaban las Escrituras cada día para ver si era verdad (Hechos 17:11) — nosotros apuntamos por lo menos a los domingos. Estudio versículo por versículo donde el sermón se convierte en conversación.",
   },
 ];
 
@@ -64,52 +61,68 @@ export default function LifeGroupsEs() {
     <>
       <PageHero
         kicker="Grupos de Vida"
-        title="Los círculos son mejores que las filas."
-        subtitle="Domingos a las 11:15 AM, justo después de la adoración. Los Grupos de Vida son donde New Life deja de ser un lugar que visitas y se convierte en una familia a la que perteneces."
+        title="Encuentra a tu gente."
+        subtitle="Los círculos son mejores que las filas. Cada grupo de abajo es un Grupo de Vida — incluidos los de niños y estudiantes — y todos se reúnen los domingos de 9:45 a 10:30 AM o los miércoles a las 6 PM."
       />
 
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {groups.map((g) => (
-            <div
-              key={g.title}
-              className={`rounded-2xl p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10 ${g.tint}`}
-            >
-              <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold tracking-widest text-gold-700 uppercase">
-                  {g.who}
-                </p>
+      <section className="mx-auto max-w-6xl px-5 pt-16">
+        <div className="grid gap-5 sm:grid-cols-2">
+          {times.map((t) => (
+            <div key={t.when} className={`rounded-2xl p-7 shadow-sm ${t.tint}`}>
+              <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-sea-200/70 bg-white/70">
-                  <BrandIcon name={g.icon} size={27} />
+                  <BrandIcon name={t.icon} size={25} />
                 </span>
+                <div>
+                  <p className="font-display text-xl font-semibold text-sea-900">
+                    {t.when}
+                  </p>
+                  <p className="text-sm font-semibold tracking-wide text-gold-700">
+                    {t.time}
+                  </p>
+                </div>
               </div>
-              <h2 className="mt-2 font-display text-2xl font-semibold text-sea-900">
-                {g.title}
-              </h2>
-              <p className="mt-3 leading-relaxed text-sea-800/75">{g.text}</p>
-              {g.href && (
-                <Link
-                  href={g.href}
-                  className="mt-4 inline-block font-semibold text-gold-700 hover:text-gold-600"
-                >
-                  {g.linkLabel}
-                </Link>
-              )}
+              <p className="mt-4 leading-relaxed text-sea-800/75">{t.text}</p>
             </div>
           ))}
-          <div className="flex flex-col justify-center rounded-2xl bg-sea-900 p-7">
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <h2 className="font-display text-3xl font-semibold text-sea-900">
+          Elige un grupo.
+        </h2>
+        <p className="mt-2 max-w-2xl leading-relaxed text-sea-800/75">
+          Filtra por quién eres y cuándo puedes llegar. Ninguno de estos es un
+          círculo cerrado — los visitantes son justamente el punto.
+        </p>
+        <div className="mt-8">
+          <GroupFinder groups={groupsEs} labels={finderLabels} />
+        </div>
+
+        <div className="mt-10 grid gap-5 rounded-3xl bg-sea-900 p-8 sm:grid-cols-[1.6fr_1fr] sm:items-center sm:p-10">
+          <div>
             <p className="font-display text-2xl font-semibold text-sand-50">
               ¿No sabes dónde encajas?
             </p>
             <p className="mt-3 text-sand-100/80">
-              Solo ven el domingo y pregúntale a cualquiera con gafete — nosotros
-              mismos te acompañaremos al salón correcto.
+              Ven el domingo y pregúntale a cualquiera con gafete — nosotros
+              mismos te llevamos al salón correcto. O escríbenos antes y alguien
+              estará esperándote.
             </p>
+          </div>
+          <div className="flex flex-wrap gap-3 sm:justify-end">
             <Link
               href="/es/contact"
-              className="mt-5 inline-block w-fit rounded-full bg-gold-500 px-6 py-2.5 font-semibold text-sea-950 transition-colors hover:bg-gold-400"
+              className="rounded-full bg-gold-500 px-6 py-3 font-semibold text-sea-950 transition-colors hover:bg-gold-400"
             >
               Haz una Pregunta
+            </Link>
+            <Link
+              href="/es/im-new"
+              className="rounded-full border-2 border-white/40 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              Planifica tu Visita
             </Link>
           </div>
         </div>

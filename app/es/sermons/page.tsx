@@ -5,7 +5,7 @@ import { createPageMetadata } from "../../lib/metadata";
 export const metadata = createPageMetadata({
   title: "Servicios y Sermones",
   description:
-    "Mira los sermones de New Life Church Bonita Springs en YouTube y Vimeo. Enseñanza bíblica fiel, versículo por versículo, cada domingo a las 10:00 AM.",
+    "Mira los sermones de New Life Church Bonita Springs en YouTube. Enseñanza bíblica fiel, versículo por versículo, cada domingo a las 11:00 AM.",
   path: "/es/sermons",
   locale: "es",
 });
@@ -51,7 +51,7 @@ export default function SermonsEs() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-14">
           <a
             href="https://www.youtube.com/@NLCBonita"
             target="_blank"
@@ -73,29 +73,6 @@ export default function SermonsEs() {
             </p>
             <p className="mt-4 font-semibold text-gold-600 group-hover:text-gold-500">
               youtube.com/@NLCBonita →
-            </p>
-          </a>
-
-          <a
-            href="https://vimeo.com/nlcbonita"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group rounded-3xl border border-sea-100 bg-white p-9 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
-          >
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-500 text-white">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M22 7.4c-.1 2-1.5 4.6-4.2 8-2.8 3.6-5.2 5.3-7.2 5.3-1.2 0-2.2-1.1-3-3.3L6 11.5C5.4 9.3 4.7 8.2 4 8.2c-.1 0-.7.3-1.6 1L1.5 8c1-.9 2-1.8 3-2.7C5.8 4.1 6.8 3.5 7.5 3.4c1.5-.1 2.4.9 2.8 3.1.4 2.4.6 3.8.8 4.4.4 2 .9 3 1.4 3 .4 0 1-.6 1.8-1.9.8-1.2 1.2-2.2 1.3-2.8.1-1.1-.3-1.6-1.3-1.6-.5 0-1 .1-1.5.3 1-3.2 2.9-4.8 5.7-4.7 2 .1 3 1.4 2.9 4.2z" />
-              </svg>
-            </div>
-            <p className="mt-6 font-display text-2xl font-semibold text-sea-900">
-              Ver en Vimeo
-            </p>
-            <p className="mt-2 leading-relaxed text-sea-800/75">
-              ¿Prefieres Vimeo? Nuestras series de enseñanza también están
-              archivadas allí — la misma enseñanza fiel, sin anuncios.
-            </p>
-            <p className="mt-4 font-semibold text-gold-600 group-hover:text-gold-500">
-              vimeo.com/nlcbonita →
             </p>
           </a>
         </div>
@@ -167,12 +144,12 @@ export default function SermonsEs() {
               <p className="mt-4 leading-relaxed text-sea-800/75">
                 Los sermones en línea son una gran muestra de New Life — pero no
                 pueden darte un café, aprender tu nombre ni orar contigo.
-                Acompáñanos el domingo a las 10:00 AM.
+                Acompáñanos el domingo a las 11:00 AM.
               </p>
             </div>
             <div className="rounded-2xl border border-sea-100 bg-white p-7 text-center shadow-sm">
               <p className="font-display text-4xl font-semibold text-sea-800">
-                Domingos · 10:00 AM
+                Domingos · 11:00 AM
               </p>
               <p className="mt-2 text-sea-800/75">
                 3971 Via Del Rey, Bonita Springs, FL

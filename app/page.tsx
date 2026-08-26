@@ -7,7 +7,7 @@ import jamesPhoto from "../public/team/james.jpg";
 export const metadata = createPageMetadata({
   title: "New Life Church | Bonita Springs, FL",
   description:
-    "We Love Bonita. New Life Church exists to make disciples of Jesus Christ in Bonita and beyond. Join us Sundays — Worship at 10:00 AM, Life Groups at 11:15 AM.",
+    "We Love Bonita. New Life Church exists to make disciples of Jesus Christ in Bonita and beyond. Join us Sundays — Life Groups at 9:45 AM, Worship at 11:00 AM.",
   path: "/",
   locale: "en",
 });
@@ -39,7 +39,7 @@ const ministries: Array<{
   },
   {
     title: "Adult Life Groups",
-    text: "Sundays at 11:15 AM — where the sermon becomes a conversation and rows become relationships.",
+    text: "Sundays 9:45–10:30 AM and Wednesdays at 6 PM — where the sermon becomes a conversation and rows become relationships.",
     icon: "groups",
   },
   {
@@ -106,7 +106,7 @@ export default function Home() {
                 Sundays
               </p>
               <p className="mt-0.5 font-display text-xl text-sea-900">
-                Worship 10:00 AM · Life Groups 11:15 AM
+                Life Groups 9:45 AM · Worship 11:00 AM
               </p>
             </div>
             <div className="hidden h-10 w-px bg-sea-100 sm:block" />
@@ -124,7 +124,7 @@ export default function Home() {
             <span key={i} className="flex items-center">
               {[
                 "We Love Bonita",
-                "Sundays · 10:00 AM",
+                "Sundays · 11:00 AM",
                 "Come as you are",
                 "The coffee's ready",
                 "Kids love it here",
@@ -225,17 +225,25 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <p className="mt-10 text-sea-800/75">
-            We also gladly partner with{" "}
-            <span className="font-semibold text-sea-900">
-              Bonita Springs Academy
-            </span>{" "}
-            and{" "}
-            <span className="font-semibold text-sea-900">
-              Grace Classical Academy
-            </span>
-            .
-          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-3 text-sea-800/75">
+            <p>
+              Two Christian schools call this campus home —{" "}
+              <span className="font-semibold text-sea-900">
+                Bonita Springs Academy
+              </span>{" "}
+              (infants – VPK) and{" "}
+              <span className="font-semibold text-sea-900">
+                Grace Classical Academy
+              </span>{" "}
+              (K – 8th).
+            </p>
+            <Link
+              href="/schools"
+              className="font-semibold text-gold-700 hover:text-gold-600"
+            >
+              Meet the schools →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -348,8 +356,8 @@ export default function Home() {
             </h2>
             <ul className="mt-6 space-y-4">
               {[
-                ["10:00 AM", "Worship — singing, prayer, and Bible teaching (about 75 minutes)."],
-                ["11:15 AM", "Life Groups — coffee in hand, Bible open, real conversation."],
+                ["9:45 AM", "Life Groups — coffee in hand, Bible open, real conversation. Wraps at 10:30."],
+                ["11:00 AM", "Worship — singing, prayer, and Bible teaching (about 75 minutes)."],
                 ["Come as you are", "Flip-flops or Sunday best — you'll fit right in either way."],
               ].map(([t, d]) => (
                 <li key={t} className="flex gap-4">
