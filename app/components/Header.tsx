@@ -83,20 +83,19 @@ export default function Header() {
           className="flex items-center gap-3"
         >
           <Image
-            src="/brand/nlc-symbol.svg"
-            alt=""
-            width={35}
-            height={44}
-            unoptimized
-            className="h-11 w-auto"
+            src="/logo.png"
+            alt="New Life Church"
+            width={720}
+            height={346}
+            priority
+            className="h-11 w-auto sm:h-12"
           />
-          <span className="leading-tight">
-            <span className="block font-display text-lg font-semibold tracking-tight text-sea-900">
-              New Life Church
-            </span>
-            <span className="block text-[0.65rem] font-semibold tracking-[0.22em] text-sage-600 uppercase">
-              {t.tagline}
-            </span>
+          <span
+            aria-hidden="true"
+            className="hidden h-8 w-px bg-sea-900/15 sm:block"
+          />
+          <span className="hidden text-[0.65rem] font-semibold tracking-[0.22em] text-sage-600 uppercase sm:block">
+            {t.tagline}
           </span>
         </Link>
 

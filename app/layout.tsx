@@ -25,7 +25,7 @@ const churchJsonLd = {
   logo: "https://nlc-rust.vercel.app/icon.svg",
   image: "https://nlc-rust.vercel.app/opengraph-image",
   telephone: "+1-239-992-2952",
-  email: "pastor@nlcbonita.com",
+  email: "communications@nlcbonita.com",
   address: {
     "@type": "PostalAddress",
     streetAddress: "3971 Via Del Rey",

@@ -69,7 +69,7 @@ export default function StudentsEs() {
               Ven Este Domingo
             </Link>
             <a
-              href="https://www.instagram.com/nlcbonita"
+              href="https://www.instagram.com/nlc_bonita_students/"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full border-2 border-white/40 px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-white/10"

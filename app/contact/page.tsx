@@ -4,7 +4,7 @@ import { createPageMetadata } from "../lib/metadata";
 export const metadata = createPageMetadata({
   title: "Contact",
   description:
-    "Contact New Life Church Bonita Springs — 3971 Via Del Rey, Bonita Springs, FL 34134. Call (239) 992-2952 or email pastor@nlcbonita.com.",
+    "Contact New Life Church Bonita Springs — 3971 Via Del Rey, Bonita Springs, FL 34134. Call (239) 992-2952 or email communications@nlcbonita.com.",
   path: "/contact",
   locale: "en",
 });
@@ -30,8 +30,8 @@ export default function Contact() {
               },
               {
                 label: "Email us",
-                value: "pastor@nlcbonita.com",
-                href: "mailto:pastor@nlcbonita.com",
+                value: "communications@nlcbonita.com",
+                href: "mailto:communications@nlcbonita.com",
                 note: "We read every message and reply as soon as we can.",
               },
               {

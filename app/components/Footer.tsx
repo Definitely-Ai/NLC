@@ -64,23 +64,17 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
-              <span className="inline-flex items-center justify-center rounded-xl bg-white p-2">
+              <span className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-3">
                 <Image
-                  src="/brand/nlc-symbol.svg"
-                  alt=""
-                  width={32}
-                  height={40}
-                  unoptimized
-                  className="h-10 w-auto"
+                  src="/logo.png"
+                  alt="New Life Church"
+                  width={720}
+                  height={346}
+                  className="h-11 w-auto"
                 />
               </span>
-              <span className="leading-tight">
-                <span className="block font-display text-xl font-semibold text-sand-50">
-                  New Life Church
-                </span>
-                <span className="block font-display text-sage-300 italic">
-                  We Love Bonita.
-                </span>
+              <span className="font-display text-lg text-sage-300 italic">
+                We Love Bonita.
               </span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-sand-100/70">
@@ -134,8 +128,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:pastor@nlcbonita.com" className="hover:text-gold-300">
-                  pastor@nlcbonita.com
+                <a href="mailto:communications@nlcbonita.com" className="hover:text-gold-300">
+                  communications@nlcbonita.com
                 </a>
               </li>
             </ul>

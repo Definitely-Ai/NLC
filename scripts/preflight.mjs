@@ -94,7 +94,7 @@ const REQUIRED_FACTS = [
   ["(239) 992-2952", "phone number"],
   ["10:00 AM", "worship time"],
   ["11:15 AM", "Life Groups time"],
-  ["pastor@nlcbonita.com", "email"],
+  ["communications@nlcbonita.com", "email"],
   ["aidreambuilders.com", "site credit"],
 ];
 const footerSrc = readFileSync(join(APP, "components", "Footer.tsx"), "utf8");
