@@ -61,7 +61,7 @@ export default function Footer() {
   return (
     <footer lang={es ? "es" : "en"} className="bg-sea-900 text-sand-100">
       <div className="mx-auto max-w-6xl px-5 py-14">
-        <div className="grid gap-10 md:grid-cols-4">
+        <div className="grid gap-10 *:min-w-0 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-3">
@@ -128,7 +128,10 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:communications@nlcbonita.com" className="hover:text-gold-300">
+                <a
+                  href="mailto:communications@nlcbonita.com"
+                  className="break-words hover:text-gold-300"
+                >
                   communications@nlcbonita.com
                 </a>
               </li>

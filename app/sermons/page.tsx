@@ -57,7 +57,7 @@ export default function Sermons() {
             href="https://www.youtube.com/@NLCBonita"
             target="_blank"
             rel="noopener noreferrer"
-            className="group rounded-3xl border border-sea-100 bg-white p-9 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
+            className="group block rounded-3xl border border-sea-100 bg-white p-9 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
           >
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-600 text-white">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">

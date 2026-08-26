@@ -94,9 +94,9 @@ export default function Header() {
           />
           <span
             aria-hidden="true"
-            className="hidden h-8 w-px bg-sea-900/15 sm:block"
+            className="hidden h-8 w-px bg-sea-900/15 sm:max-xl:block"
           />
-          <span className="hidden text-[0.65rem] font-semibold tracking-[0.22em] text-sage-600 uppercase sm:block">
+          <span className="hidden text-[0.65rem] font-semibold tracking-[0.22em] text-sage-600 uppercase sm:max-xl:block">
             {t.tagline}
           </span>
         </Link>

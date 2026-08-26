@@ -5,7 +5,7 @@ import { createPageMetadata } from "../../lib/metadata";
 export const metadata = createPageMetadata({
   title: "Vida Estudiantil",
   description:
-    "Vida Estudiantil en New Life Church Bonita Springs — jóvenes de secundaria y preparatoria creciendo en fe, amistad y diversión. Domingos a las 9:45 AM y miércoles por la noche, con música de adoración que querrás en repetición.",
+    "Vida Estudiantil en New Life Church Bonita Springs — jóvenes de secundaria y preparatoria creciendo en fe, amistad y diversión. Domingos a las 9:45 AM, con música de adoración que querrás en repetición.",
   path: "/es/students",
   locale: "es",
 });
@@ -247,7 +247,7 @@ export default function StudentsEs() {
                       </p>
                       <p className="font-semibold text-sea-900">{item.label}</p>
                       {"detail" in item && item.detail && (
-                        <p className="text-sm text-sea-800/70">{item.detail}</p>
+                        <p className="text-sm text-sea-800/75">{item.detail}</p>
                       )}
                     </li>
                   ))}

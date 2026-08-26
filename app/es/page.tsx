@@ -18,13 +18,13 @@ const ministries: Array<{
   icon: BrandIconName;
 }> = [
   {
-    title: "NLC Kids",
-    text: "Un lugar seguro y divertido donde los niños descubren a Jesús a su nivel — cada domingo durante la adoración y los Grupos de Vida.",
+    title: "Kids Life",
+    text: "K–5.º grado. Un lugar seguro y divertido donde los niños descubren a Jesús a su nivel — domingos a las 9:45 AM, y Kidz Klub los miércoles por la noche.",
     icon: "kids",
   },
   {
-    title: "Vida Estudiantil",
-    text: "Jóvenes de secundaria y preparatoria creciendo en fe y amistad, guiados por líderes que realmente se preocupan.",
+    title: "Student Life",
+    text: "6.º–12.º grado. Jóvenes de secundaria y preparatoria creciendo en fe y amistad, guiados por líderes que realmente se preocupan.",
     icon: "students",
   },
   {
@@ -220,7 +220,21 @@ export default function HomeEs() {
               </div>
             ))}
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-3 text-sea-800/75">
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link
+              href="/es/life-groups"
+              className="rounded-full bg-sea-700 px-7 py-3.5 font-semibold text-white shadow-lg shadow-sea-700/20 transition-all hover:scale-105 hover:bg-sea-800"
+            >
+              Encuentra tu Grupo
+            </Link>
+            <Link
+              href="/es/schools"
+              className="rounded-full border-2 border-sea-700/30 px-7 py-3.5 font-semibold text-sea-800 transition-colors hover:bg-white"
+            >
+              Conoce las Escuelas
+            </Link>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3 text-sea-800/75">
             <p>
               Dos escuelas cristianas tienen su hogar en este campus —{" "}
               <span className="font-semibold text-sea-900">
@@ -232,12 +246,6 @@ export default function HomeEs() {
               </span>{" "}
               (K – 8.º).
             </p>
-            <Link
-              href="/es/schools"
-              className="font-semibold text-gold-700 hover:text-gold-600"
-            >
-              Conoce las escuelas →
-            </Link>
           </div>
         </div>
       </section>

@@ -5,7 +5,7 @@ import { createPageMetadata } from "../lib/metadata";
 export const metadata = createPageMetadata({
   title: "Student Life",
   description:
-    "Student Life at New Life Church Bonita Springs — middle and high schoolers growing in faith, friendship, and fun. Sundays at 9:45 AM and Wednesday nights, plus worship music you'll actually want on repeat.",
+    "Student Life at New Life Church Bonita Springs — middle and high schoolers growing in faith, friendship, and fun. Sundays at 9:45 AM, plus worship music you'll actually want on repeat.",
   path: "/students",
   locale: "en",
 });
@@ -250,7 +250,7 @@ export default function Students() {
                       </p>
                       <p className="font-semibold text-sea-900">{item.label}</p>
                       {"detail" in item && item.detail && (
-                        <p className="text-sm text-sea-800/70">{item.detail}</p>
+                        <p className="text-sm text-sea-800/75">{item.detail}</p>
                       )}
                     </li>
                   ))}

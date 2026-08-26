@@ -19,7 +19,7 @@ const schools = [
     agesLong: "Infants through Pre-K",
     relationship: "A ministry of New Life Church",
     accent: "bg-sage-100",
-    band: "from-sage-600 to-sage-500",
+    band: "from-sage-700 to-sage-600",
     paragraphs: [
       "Bonita Springs Academy is a Christian preschool and a ministry of New Life Church Bonita Springs. The Academy strives to offer high-quality care and a developmentally appropriate program for children of families in the community and in the church. It is our goal to work in partnership with parents to best meet the needs of the child.",
       "We respect each child as an individual and use teaching techniques that are relevant to the child's learning. We seek to promote a positive self-concept within each child, so that the child develops respect for self and others.",
@@ -45,7 +45,7 @@ const schools = [
     agesLong: "Kindergarten through 8th grade",
     relationship: "A school we gladly partner with",
     accent: "bg-gold-100",
-    band: "from-gold-600 to-gold-500",
+    band: "from-gold-700 to-gold-600",
     paragraphs: [
       "At Grace Classical Academy we are classical in our teaching method and Christian in our core values. We strive to educate our children to reflect the model of Jesus Christ, while also becoming productive citizens of society.",
       "Grace Classical Academy is a kindergarten through 8th grade school with small class sizes, allowing better teacher-to-student ratios. The curriculum has a biblical focus integrated into each subject, and encompasses a traditional liberal arts program including history, science, art, literature, the Bible, and Latin.",
@@ -117,13 +117,13 @@ export default function Schools() {
               <div
                 className={`bg-gradient-to-r px-8 py-7 sm:px-10 ${s.band}`}
               >
-                <p className="text-xs font-semibold tracking-widest text-white/80 uppercase">
+                <p className="text-xs font-semibold tracking-widest text-white uppercase">
                   {s.relationship}
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
                   {s.name}
                 </h2>
-                <p className="mt-1 font-display text-lg text-white/90 italic">
+                <p className="mt-1 font-display text-lg text-white italic">
                   {s.tagline}
                 </p>
               </div>

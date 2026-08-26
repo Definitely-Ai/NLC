@@ -18,13 +18,13 @@ const ministries: Array<{
   icon: BrandIconName;
 }> = [
   {
-    title: "NLC Kids",
-    text: "A safe, fun place where kids discover Jesus at their level — every Sunday during worship and Life Groups.",
+    title: "Kids Life",
+    text: "K–5th grade. A safe, fun place where kids discover Jesus at their level — Sundays at 9:45 AM, plus Kidz Klub on Wednesday nights.",
     icon: "kids",
   },
   {
     title: "Student Life",
-    text: "Middle and high schoolers growing in faith and friendship, led by leaders who genuinely care.",
+    text: "6th–12th grade. Middle and high schoolers growing in faith and friendship, led by leaders who genuinely care.",
     icon: "students",
   },
   {
@@ -225,7 +225,21 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-3 text-sea-800/75">
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link
+              href="/life-groups"
+              className="rounded-full bg-sea-700 px-7 py-3.5 font-semibold text-white shadow-lg shadow-sea-700/20 transition-all hover:scale-105 hover:bg-sea-800"
+            >
+              Find Your Group
+            </Link>
+            <Link
+              href="/schools"
+              className="rounded-full border-2 border-sea-700/30 px-7 py-3.5 font-semibold text-sea-800 transition-colors hover:bg-white"
+            >
+              Meet the Schools
+            </Link>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3 text-sea-800/75">
             <p>
               Two Christian schools call this campus home —{" "}
               <span className="font-semibold text-sea-900">
@@ -237,12 +251,6 @@ export default function Home() {
               </span>{" "}
               (K – 8th).
             </p>
-            <Link
-              href="/schools"
-              className="font-semibold text-gold-700 hover:text-gold-600"
-            >
-              Meet the schools →
-            </Link>
           </div>
         </div>
       </section>

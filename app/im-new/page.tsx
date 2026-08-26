@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "What about my kids?",
-    a: "NLC Kids offers a safe, joyful environment where children learn about Jesus at their level. Friendly volunteers will help you check in — arrive a few minutes early on your first visit.",
+    a: "Kids Life offers a safe, joyful environment where children learn about Jesus at their level. Friendly volunteers will help you check in — arrive a few minutes early on your first visit.",
   },
   {
     q: "Will I be singled out?",

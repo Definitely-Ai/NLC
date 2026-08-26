@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "¿Y mis hijos?",
-    a: "NLC Kids ofrece un ambiente seguro y alegre donde los niños aprenden de Jesús a su nivel. Voluntarios amables te ayudarán con el registro — llega unos minutos antes en tu primera visita.",
+    a: "Kids Life ofrece un ambiente seguro y alegre donde los niños aprenden de Jesús a su nivel. Voluntarios amables te ayudarán con el registro — llega unos minutos antes en tu primera visita.",
   },
   {
     q: "¿Me pondrán en evidencia?",

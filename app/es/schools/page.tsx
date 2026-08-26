@@ -19,7 +19,7 @@ const schools = [
     agesLong: "De bebés hasta Pre-K",
     relationship: "Un ministerio de New Life Church",
     accent: "bg-sage-100",
-    band: "from-sage-600 to-sage-500",
+    band: "from-sage-700 to-sage-600",
     paragraphs: [
       "Bonita Springs Academy es un preescolar cristiano y un ministerio de New Life Church Bonita Springs. La Academia se esfuerza por ofrecer cuidado de alta calidad y un programa apropiado para el desarrollo de los niños de las familias de la comunidad y de la iglesia. Nuestra meta es trabajar en asociación con los padres para atender mejor las necesidades de cada niño.",
       "Respetamos a cada niño como individuo y usamos técnicas de enseñanza relevantes para su forma de aprender. Buscamos promover un concepto positivo de sí mismo en cada niño, para que desarrolle respeto por sí mismo y por los demás.",
@@ -45,7 +45,7 @@ const schools = [
     agesLong: "De kínder a octavo grado",
     relationship: "Una escuela con la que colaboramos con gusto",
     accent: "bg-gold-100",
-    band: "from-gold-600 to-gold-500",
+    band: "from-gold-700 to-gold-600",
     paragraphs: [
       "En Grace Classical Academy somos clásicos en nuestro método de enseñanza y cristianos en nuestros valores fundamentales. Nos esforzamos por educar a nuestros niños para que reflejen el modelo de Jesucristo, y a la vez lleguen a ser ciudadanos productivos de la sociedad.",
       "Grace Classical Academy es una escuela de kínder a octavo grado con clases pequeñas, lo que permite una mejor proporción entre maestros y estudiantes. El plan de estudios tiene un enfoque bíblico integrado en cada materia y abarca un programa tradicional de artes liberales que incluye historia, ciencias, arte, literatura, la Biblia y latín.",
@@ -115,13 +115,13 @@ export default function SchoolsEs() {
               className="scroll-mt-28 overflow-hidden rounded-3xl border border-sea-100 bg-white shadow-sm"
             >
               <div className={`bg-gradient-to-r px-8 py-7 sm:px-10 ${s.band}`}>
-                <p className="text-xs font-semibold tracking-widest text-white/80 uppercase">
+                <p className="text-xs font-semibold tracking-widest text-white uppercase">
                   {s.relationship}
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
                   {s.name}
                 </h2>
-                <p className="mt-1 font-display text-lg text-white/90 italic">
+                <p className="mt-1 font-display text-lg text-white italic">
                   {s.tagline}
                 </p>
               </div>

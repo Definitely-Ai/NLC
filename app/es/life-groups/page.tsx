@@ -62,7 +62,7 @@ export default function LifeGroupsEs() {
       <PageHero
         kicker="Grupos de Vida"
         title="Encuentra a tu gente."
-        subtitle="Los círculos son mejores que las filas. Cada grupo de abajo es un Grupo de Vida — incluidos los de niños y estudiantes — y todos se reúnen los domingos de 9:45 a 10:30 AM o los miércoles a las 6 PM."
+        subtitle="Los círculos son mejores que las filas. Cada grupo de abajo es un Grupo de Vida — incluidos los de niños y estudiantes — y la mayoría se reúnen los domingos de 9:45 a 10:30 AM o los miércoles a las 6 PM."
       />
 
       <section className="mx-auto max-w-6xl px-5 pt-16">

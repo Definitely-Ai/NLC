@@ -143,7 +143,7 @@ export default function GroupFinder({
                 {g.name}
               </h3>
               {g.tagline && (
-                <p className="mt-1 font-display text-sea-800/70 italic">
+                <p className="mt-1 font-display text-sea-800/75 italic">
                   {g.tagline}
                 </p>
               )}
@@ -162,7 +162,7 @@ export default function GroupFinder({
               <p className="mt-3 leading-relaxed text-sea-800/75">{g.text}</p>
 
               {g.verse && (
-                <p className="mt-3 font-display text-sea-800/70 italic">
+                <p className="mt-3 font-display text-sea-800/75 italic">
                   {g.verse}
                 </p>
               )}

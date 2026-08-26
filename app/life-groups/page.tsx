@@ -59,7 +59,7 @@ export default function LifeGroups() {
       <PageHero
         kicker="Life Groups"
         title="Find your people."
-        subtitle="Circles are better than rows. Every group below is a Life Group — including the ones for kids and students — and they all meet Sundays from 9:45 to 10:30 AM or Wednesday nights at 6."
+        subtitle="Circles are better than rows. Every group below is a Life Group — including the ones for kids and students — and most meet Sundays from 9:45 to 10:30 AM or Wednesday nights at 6."
       />
 
       <section className="mx-auto max-w-6xl px-5 pt-16">

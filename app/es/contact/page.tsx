@@ -19,7 +19,7 @@ export default function ContactEs() {
       />
 
       <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="grid gap-10 md:grid-cols-2">
+        <div className="grid gap-10 *:min-w-0 md:grid-cols-2">
           <div className="space-y-5">
             {[
               {
@@ -49,7 +49,7 @@ export default function ContactEs() {
                 <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
                   {c.label}
                 </p>
-                <p className="mt-1.5 font-display text-xl font-semibold text-sea-900">
+                <p className="mt-1.5 font-display text-xl font-semibold break-words text-sea-900">
                   {c.value}
                 </p>
                 <p className="mt-1.5 text-sm text-sea-800/75">{c.note}</p>
