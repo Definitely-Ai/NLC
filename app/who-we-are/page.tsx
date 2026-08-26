@@ -26,15 +26,15 @@ const pastors = [
     name: "Rick Futch",
     role: "Associate Pastor · Worship & Next Gen",
     photo: rickPhoto,
-    bio: "Called to vocational ministry while at the University of Miami, Rick brings years of experience in youth, worship, and missions across Florida, Texas, and Tennessee. He also serves with The Forerunner Group as a worship leader and missions mobilizer. Rick lives in Estero with his wife Emily and their three children.",
+    bio: "Called to vocational ministry while at the University of Miami, Rick brings years of experience in youth, worship, and missions across Florida, Texas, and Tennessee. He also serves with The Forerunner Group as a worship leader and missions mobilizer. Rick lives in Bonita Springs with his wife Emily and their three children.",
   },
 ];
 
 const team = [
-  { name: "Amanda", role: "Pastoral Ministry Team", photo: amandaPhoto },
+  { name: "Amanda", role: "Office Administrator · Pastoral Ministry Team", photo: amandaPhoto },
   {
     name: "Christine",
-    role: "Office Administrator · Bonita Springs Academy Director",
+    role: "Bonita Springs Academy Director",
     photo: christinePhoto,
   },
 ];

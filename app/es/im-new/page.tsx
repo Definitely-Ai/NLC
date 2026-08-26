@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "¿Y mis hijos?",
-    a: "NLC Kids ofrece un ambiente seguro y alegre donde los niños aprenden de Jesús a su nivel. Voluntarios amables te ayudarán con el registro — llega unos minutos antes en tu primera visita.",
+    a: "Kids Life ofrece un ambiente seguro y alegre donde los niños aprenden de Jesús a su nivel. Voluntarios amables te ayudarán con el registro — llega unos minutos antes en tu primera visita.",
   },
   {
     q: "¿Me pondrán en evidencia?",
@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     q: "¿Qué son los Grupos de Vida?",
-    a: "Después de la adoración, a las 11:15 AM, nos dividimos en grupos para café, conversación y estudio bíblico más profundo. Es la mejor manera de pasar de visitar a pertenecer.",
+    a: "Antes de la adoración, de 9:45 a 10:30 AM, nos dividimos en grupos para café, conversación y estudio bíblico más profundo — y lo repetimos los miércoles a las 6 PM. Es la mejor manera de pasar de visitar a pertenecer.",
   },
 ];
 
@@ -49,8 +49,8 @@ export default function ImNewEs() {
       <section id="plan-your-visit" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20">
         <div className="grid gap-6 sm:grid-cols-3">
           {[
-            ["10:00 AM", "Servicio de Adoración", "Música, oración y enseñanza bíblica — unos 75 minutos juntos."],
-            ["11:15 AM", "Grupos de Vida", "Toma un café y únete a un grupo para conversar y crecer en comunidad."],
+            ["9:45 AM", "Grupos de Vida", "Toma un café y únete a un grupo para conversar y crecer en comunidad. Termina a las 10:30."],
+            ["11:00 AM", "Servicio de Adoración", "Música, oración y enseñanza bíblica — unos 75 minutos juntos."],
             ["Cada Domingo", "3971 Via Del Rey", "Bonita Springs, FL 34134 — estacionamiento gratuito y anfitriones amables."],
           ].map(([time, title, text]) => (
             <div

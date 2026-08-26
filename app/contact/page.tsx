@@ -4,7 +4,7 @@ import { createPageMetadata } from "../lib/metadata";
 export const metadata = createPageMetadata({
   title: "Contact",
   description:
-    "Contact New Life Church Bonita Springs — 3971 Via Del Rey, Bonita Springs, FL 34134. Call (239) 992-2952 or email pastor@nlcbonita.com.",
+    "Contact New Life Church Bonita Springs — 3971 Via Del Rey, Bonita Springs, FL 34134. Call (239) 992-2952 or email communications@nlcbonita.com.",
   path: "/contact",
   locale: "en",
 });
@@ -19,7 +19,7 @@ export default function Contact() {
       />
 
       <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="grid gap-10 md:grid-cols-2">
+        <div className="grid gap-10 *:min-w-0 md:grid-cols-2">
           <div className="space-y-5">
             {[
               {
@@ -30,15 +30,15 @@ export default function Contact() {
               },
               {
                 label: "Email us",
-                value: "pastor@nlcbonita.com",
-                href: "mailto:pastor@nlcbonita.com",
+                value: "communications@nlcbonita.com",
+                href: "mailto:communications@nlcbonita.com",
                 note: "We read every message and reply as soon as we can.",
               },
               {
                 label: "Visit us",
                 value: "3971 Via Del Rey, Bonita Springs, FL 34134",
                 href: "https://maps.google.com/?q=3971+Via+Del+Rey,+Bonita+Springs,+FL+34134",
-                note: "Sundays — Worship 10:00 AM · Life Groups 11:15 AM",
+                note: "Sundays — Life Groups 9:45 AM · Worship 11:00 AM",
               },
             ].map((c) => (
               <a
@@ -49,7 +49,7 @@ export default function Contact() {
                 <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
                   {c.label}
                 </p>
-                <p className="mt-1.5 font-display text-xl font-semibold text-sea-900">
+                <p className="mt-1.5 font-display text-xl font-semibold break-words text-sea-900">
                   {c.value}
                 </p>
                 <p className="mt-1.5 text-sm text-sea-800/75">{c.note}</p>

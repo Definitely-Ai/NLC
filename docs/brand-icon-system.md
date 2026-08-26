@@ -47,7 +47,7 @@ visible text beside it:
 
 Use the icons at 24–28 px inside a 48 px badge. On a gold badge, keep the icon
 dark teal; white on logo gold does not provide enough non-text contrast. Keep
-official YouTube, Vimeo, Facebook, and Instagram glyphs unchanged.
+official YouTube, Facebook, and Instagram glyphs unchanged.
 
 The shared page and theme files were intentionally left for the developer who
 is actively editing them. Suggested first integrations are the six homepage

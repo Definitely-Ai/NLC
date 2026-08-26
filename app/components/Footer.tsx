@@ -27,8 +27,8 @@ const labels = {
     mission:
       "Making disciples of Jesus Christ in Bonita and beyond — helping people love God wholeheartedly, learn His Word faithfully, and live for His glory every day.",
     sundays: "Sundays",
-    worship: "Worship — 10:00 AM",
-    groups: "Life Groups — 11:15 AM",
+    worship: "Worship — 11:00 AM",
+    groups: "Life Groups — 9:45 AM",
     office: "Office Hours",
     officeHours: "Mon–Thu, 9 AM – 4 PM",
     visit: "Visit Us",
@@ -41,8 +41,8 @@ const labels = {
     mission:
       "Haciendo discípulos de Jesucristo en Bonita y más allá — ayudando a las personas a amar a Dios de todo corazón, aprender Su Palabra fielmente y vivir para Su gloria cada día.",
     sundays: "Domingos",
-    worship: "Adoración — 10:00 AM",
-    groups: "Grupos de Vida — 11:15 AM",
+    worship: "Adoración — 11:00 AM",
+    groups: "Grupos de Vida — 9:45 AM",
     office: "Horario de Oficina",
     officeHours: "Lun–Jue, 9 AM – 4 PM",
     visit: "Visítanos",
@@ -61,26 +61,20 @@ export default function Footer() {
   return (
     <footer lang={es ? "es" : "en"} className="bg-sea-900 text-sand-100">
       <div className="mx-auto max-w-6xl px-5 py-14">
-        <div className="grid gap-10 md:grid-cols-4">
+        <div className="grid gap-10 *:min-w-0 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
-              <span className="inline-flex items-center justify-center rounded-xl bg-white p-2">
+              <span className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-3">
                 <Image
-                  src="/brand/nlc-symbol.svg"
-                  alt=""
-                  width={32}
-                  height={40}
-                  unoptimized
-                  className="h-10 w-auto"
+                  src="/logo.png"
+                  alt="New Life Church"
+                  width={720}
+                  height={346}
+                  className="h-11 w-auto"
                 />
               </span>
-              <span className="leading-tight">
-                <span className="block font-display text-xl font-semibold text-sand-50">
-                  New Life Church
-                </span>
-                <span className="block font-display text-sage-300 italic">
-                  We Love Bonita.
-                </span>
+              <span className="font-display text-lg text-sage-300 italic">
+                We Love Bonita.
               </span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-sand-100/70">
@@ -109,8 +103,8 @@ export default function Footer() {
               {t.sundays}
             </p>
             <ul className="mt-3 space-y-2 text-sm text-sand-100/80">
-              <li>{t.worship}</li>
               <li>{t.groups}</li>
+              <li>{t.worship}</li>
             </ul>
             <p className="mt-6 text-xs font-semibold tracking-widest text-gold-300 uppercase">
               {t.office}
@@ -134,8 +128,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:pastor@nlcbonita.com" className="hover:text-gold-300">
-                  pastor@nlcbonita.com
+                <a
+                  href="mailto:communications@nlcbonita.com"
+                  className="break-words hover:text-gold-300"
+                >
+                  communications@nlcbonita.com
                 </a>
               </li>
             </ul>

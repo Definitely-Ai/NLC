@@ -69,13 +69,30 @@ These stay current with zero maintenance — never replace them with a pinned vi
 ## Facts that must never drift (preflight enforces most of these)
 
 - Address: 3971 Via Del Rey, Bonita Springs, FL 34134
-- Phone: (239) 992-2952 · Email: pastor@nlcbonita.com
-- Sundays: Worship 10:00 AM · Life Groups 11:15 AM · Office: Mon–Thu 9 AM–4 PM
+- Phone: (239) 992-2952 · Email: communications@nlcbonita.com
+- Sundays: Life Groups 9:45–10:30 AM, then Worship 11:00 AM — in that order, everywhere.
+  Groups come *before* the service; never write "right after worship".
+- Wednesdays: Life Groups 6:00 PM · Kidz Klub (K–5th) 6:00–8:00 PM
+- Office: Mon–Thu 9 AM–4 PM
 - Online giving: https://onrealm.org/NewLifeChurchBonitaSprings/-/form/give/now
 - Socials: facebook.com/nlcbonita · instagram.com/nlcbonita · youtube.com/@NLCBonita
+  Students have their own: instagram.com/nlc_bonita_students
 - Footer credit "Website donated with ♥ by aidreambuilders.com" must remain.
 - Pastors: James Julian (Senior), Rick Futch (Associate, Worship & Next Gen).
-  Team: Amanda, Christine. Photos in `public/team/` match these names — do not swap them.
+  Team: Amanda (Office Administrator · Pastoral Ministry Team), Christine (Bonita
+  Springs Academy Director). Photos in `public/team/` match these names — do not swap them.
+- Age bands, used consistently in both languages: Kids Life K–5th · Student Life 6th–12th ·
+  YAC (Young Adult Collective) is for **young professionals** — never print an age range.
+- Schools: Bonita Springs Academy (infants 6 weeks – VPK, a ministry of the church,
+  bonitaspringsacademy.com) and Grace Classical Academy (K–8th, wearegca.com). The age
+  split is the point — BSA is a preschool, GCA is not.
+
+## Where group content lives
+
+All Life Groups — including the kids and student ones — are defined once in
+`app/lib/groups.ts` as `groupsEn` / `groupsEs`, and rendered by the `GroupFinder`
+client component on `/life-groups`. Add or edit a group **there**, in both arrays,
+and both languages stay in sync. Don't hardcode a group into a page.
 
 ## Voice & style decisions the owner has already made (don't relitigate)
 

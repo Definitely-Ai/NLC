@@ -7,7 +7,7 @@ import jamesPhoto from "../../public/team/james.jpg";
 export const metadata = createPageMetadata({
   title: "Nueva Vida | Iglesia en Bonita Springs, FL",
   description:
-    "Amamos a Bonita. New Life Church existe para hacer discípulos de Jesucristo en Bonita y más allá. Domingos — Adoración 10:00 AM, Grupos de Vida 11:15 AM.",
+    "Amamos a Bonita. New Life Church existe para hacer discípulos de Jesucristo en Bonita y más allá. Domingos — Grupos de Vida 9:45 AM, Adoración 11:00 AM.",
   path: "/es",
   locale: "es",
 });
@@ -18,13 +18,13 @@ const ministries: Array<{
   icon: BrandIconName;
 }> = [
   {
-    title: "NLC Kids",
-    text: "Un lugar seguro y divertido donde los niños descubren a Jesús a su nivel — cada domingo durante la adoración y los Grupos de Vida.",
+    title: "Kids Life",
+    text: "K–5.º grado. Un lugar seguro y divertido donde los niños descubren a Jesús a su nivel — domingos a las 9:45 AM, y Kidz Klub los miércoles por la noche.",
     icon: "kids",
   },
   {
-    title: "Vida Estudiantil",
-    text: "Jóvenes de secundaria y preparatoria creciendo en fe y amistad, guiados por líderes que realmente se preocupan.",
+    title: "Student Life",
+    text: "6.º–12.º grado. Jóvenes de secundaria y preparatoria creciendo en fe y amistad, guiados por líderes que realmente se preocupan.",
     icon: "students",
   },
   {
@@ -39,7 +39,7 @@ const ministries: Array<{
   },
   {
     title: "Grupos de Vida para Adultos",
-    text: "Domingos a las 11:15 AM — donde el sermón se convierte en conversación y las filas en relaciones.",
+    text: "Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM — donde el sermón se convierte en conversación y las filas en relaciones.",
     icon: "groups",
   },
   {
@@ -104,7 +104,7 @@ export default function HomeEs() {
                 Domingos
               </p>
               <p className="mt-0.5 font-display text-xl text-sea-900">
-                Adoración 10:00 AM · Grupos de Vida 11:15 AM
+                Grupos de Vida 9:45 AM · Adoración 11:00 AM
               </p>
             </div>
             <div className="hidden h-10 w-px bg-sea-100 sm:block" />
@@ -121,7 +121,7 @@ export default function HomeEs() {
             <span key={i} className="flex items-center">
               {[
                 "Amamos a Bonita",
-                "Domingos · 10:00 AM",
+                "Domingos · 11:00 AM",
                 "Ven tal como eres",
                 "El café está listo",
                 "A los niños les encanta",
@@ -220,17 +220,33 @@ export default function HomeEs() {
               </div>
             ))}
           </div>
-          <p className="mt-10 text-sea-800/75">
-            También nos asociamos con{" "}
-            <span className="font-semibold text-sea-900">
-              Bonita Springs Academy
-            </span>{" "}
-            y{" "}
-            <span className="font-semibold text-sea-900">
-              Grace Classical Academy
-            </span>
-            .
-          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link
+              href="/es/life-groups"
+              className="rounded-full bg-sea-700 px-7 py-3.5 font-semibold text-white shadow-lg shadow-sea-700/20 transition-all hover:scale-105 hover:bg-sea-800"
+            >
+              Encuentra tu Grupo
+            </Link>
+            <Link
+              href="/es/schools"
+              className="rounded-full border-2 border-sea-700/30 px-7 py-3.5 font-semibold text-sea-800 transition-colors hover:bg-white"
+            >
+              Conoce las Escuelas
+            </Link>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3 text-sea-800/75">
+            <p>
+              Dos escuelas cristianas tienen su hogar en este campus —{" "}
+              <span className="font-semibold text-sea-900">
+                Bonita Springs Academy
+              </span>{" "}
+              (bebés – VPK) y{" "}
+              <span className="font-semibold text-sea-900">
+                Grace Classical Academy
+              </span>{" "}
+              (K – 8.º).
+            </p>
+          </div>
         </div>
       </section>
 
@@ -340,8 +356,8 @@ export default function HomeEs() {
             </h2>
             <ul className="mt-6 space-y-4">
               {[
-                ["10:00 AM", "Adoración — cantos, oración y enseñanza bíblica (unos 75 minutos)."],
-                ["11:15 AM", "Grupos de Vida — café en mano, Biblia abierta, conversación real."],
+                ["9:45 AM", "Grupos de Vida — café en mano, Biblia abierta, conversación real. Termina a las 10:30."],
+                ["11:00 AM", "Adoración — cantos, oración y enseñanza bíblica (unos 75 minutos)."],
                 ["Ven tal como eres", "De sandalias o de gala — encajarás de cualquier manera."],
               ].map(([t, d]) => (
                 <li key={t} className="flex gap-4">

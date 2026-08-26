@@ -50,7 +50,7 @@ export default function GiveEs() {
               adoración — también hay una caja de ofrendas en el vestíbulo.
             </p>
             <p className="mt-5 font-display text-lg text-sea-700">
-              Domingos · 10:00 AM
+              Domingos · 11:00 AM
             </p>
           </div>
           <div className="rounded-3xl border border-sea-100 bg-white p-9 shadow-sm">

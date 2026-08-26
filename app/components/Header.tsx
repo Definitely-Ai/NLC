@@ -10,8 +10,9 @@ const labels = {
     nav: [
       { href: "/who-we-are", label: "Who We Are" },
       { href: "/im-new", label: "I'm New" },
-      { href: "/life-groups", label: "Life Groups" },
+      { href: "/life-groups", label: "Groups" },
       { href: "/students", label: "Students" },
+      { href: "/schools", label: "Schools" },
       { href: "/sermons", label: "Sermons" },
       { href: "/give", label: "Give" },
       { href: "/contact", label: "Contact" },
@@ -29,8 +30,9 @@ const labels = {
     nav: [
       { href: "/es/who-we-are", label: "Quiénes Somos" },
       { href: "/es/im-new", label: "Soy Nuevo" },
-      { href: "/es/life-groups", label: "Grupos de Vida" },
+      { href: "/es/life-groups", label: "Grupos" },
       { href: "/es/students", label: "Estudiantes" },
+      { href: "/es/schools", label: "Escuelas" },
       { href: "/es/sermons", label: "Sermones" },
       { href: "/es/give", label: "Ofrendar" },
       { href: "/es/contact", label: "Contacto" },
@@ -83,24 +85,23 @@ export default function Header() {
           className="flex items-center gap-3"
         >
           <Image
-            src="/brand/nlc-symbol.svg"
-            alt=""
-            width={35}
-            height={44}
-            unoptimized
-            className="h-11 w-auto"
+            src="/logo.png"
+            alt="New Life Church"
+            width={720}
+            height={346}
+            priority
+            className="h-11 w-auto sm:h-12"
           />
-          <span className="leading-tight">
-            <span className="block font-display text-lg font-semibold tracking-tight text-sea-900">
-              New Life Church
-            </span>
-            <span className="block text-[0.65rem] font-semibold tracking-[0.22em] text-sage-600 uppercase">
-              {t.tagline}
-            </span>
+          <span
+            aria-hidden="true"
+            className="hidden h-8 w-px bg-sea-900/15 sm:max-xl:block"
+          />
+          <span className="hidden text-[0.65rem] font-semibold tracking-[0.22em] text-sage-600 uppercase sm:max-xl:block">
+            {t.tagline}
           </span>
         </Link>
 
-        <nav aria-label={t.navigation} className="hidden items-center gap-6 lg:flex">
+        <nav aria-label={t.navigation} className="hidden items-center gap-5 xl:flex">
           {t.nav.map((l) => (
             <Link
               key={l.href}
@@ -130,7 +131,7 @@ export default function Header() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-3 lg:hidden">
+        <div className="flex items-center gap-3 xl:hidden">
           <Link
             href={switchHref}
             aria-label={t.switchLanguage}
@@ -162,7 +163,7 @@ export default function Header() {
         <nav
           id="mobile-navigation"
           aria-label={t.navigation}
-          className="border-t border-sea-100 bg-sand-50 px-5 py-4 lg:hidden"
+          className="border-t border-sea-100 bg-sand-50 px-5 py-4 xl:hidden"
         >
           <div className="flex flex-col gap-1">
             {t.nav.map((l) => (
