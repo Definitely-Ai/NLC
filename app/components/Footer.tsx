@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import DirectionsLink from "./DirectionsLink";
 
 const social = [
   {
@@ -32,6 +33,7 @@ const labels = {
     office: "Office Hours",
     officeHours: "Mon–Thu, 9 AM – 4 PM",
     visit: "Visit Us",
+    directions: "Get directions",
     give: "Give",
     contact: "Contact",
     giveHref: "/give",
@@ -46,6 +48,7 @@ const labels = {
     office: "Horario de Oficina",
     officeHours: "Lun–Jue, 9 AM – 4 PM",
     visit: "Visítanos",
+    directions: "Cómo llegar",
     give: "Ofrendar",
     contact: "Contacto",
     giveHref: "/es/give",
@@ -117,9 +120,17 @@ export default function Footer() {
               {t.visit}
             </p>
             <address className="mt-3 text-sm text-sand-100/80 not-italic">
-              3971 Via Del Rey
-              <br />
-              Bonita Springs, FL 34134
+              <DirectionsLink
+                label={t.directions}
+                className="transition-colors hover:text-gold-300"
+              >
+                3971 Via Del Rey
+                <br />
+                Bonita Springs, FL 34134
+                <span className="mt-1 block text-xs font-semibold tracking-widest text-gold-300 uppercase">
+                  {t.directions} →
+                </span>
+              </DirectionsLink>
             </address>
             <ul className="mt-4 space-y-2 text-sm">
               <li>

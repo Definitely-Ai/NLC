@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import BrandIcon, { type BrandIconName } from "./components/BrandIcon";
 import FamilyMark, { type FamilyMarkName } from "./components/FamilyMark";
+import DirectionsLink from "./components/DirectionsLink";
 import { createPageMetadata } from "./lib/metadata";
 import jamesPhoto from "../public/team/james.jpg";
 
@@ -141,9 +142,15 @@ export default function Home() {
               </p>
             </div>
             <div className="hidden h-10 w-px bg-sea-100 sm:block" />
-            <p className="text-sm text-sea-800/75">
+            <DirectionsLink
+              label="Get directions to 3971 Via Del Rey, Bonita Springs, FL"
+              className="group text-sm text-sea-800/75 underline decoration-sea-300 decoration-dotted underline-offset-4 transition-colors hover:text-sea-900 hover:decoration-gold-500"
+            >
               3971 Via Del Rey, Bonita Springs, FL
-            </p>
+              <span className="ml-1.5 whitespace-nowrap font-semibold text-gold-600 group-hover:text-sea-900">
+                Directions →
+              </span>
+            </DirectionsLink>
           </div>
         </div>
       </section>
