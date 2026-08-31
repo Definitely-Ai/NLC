@@ -12,9 +12,14 @@ import BrandIcon, { type BrandIconName } from "./BrandIcon";
  * supply the words through a typed `copy` object, so they cannot drift.
  *
  * `gallery` is optional and deliberately unset today — the church has not
- * supplied Kidz Life photos (there is nothing in /public/groups for it, and no
- * export of facebook.com/newlifekidsbonita). Drop shots into /public/kids,
- * add the `gallery` block to both copy objects, and the section appears.
+ * supplied Kidz Life media (there is nothing in /public/groups for it, and no
+ * export of facebook.com/newlifekidsbonita). It takes both stills and short
+ * clips. To switch it on: put the files in /public/kids, add a `gallery` block
+ * to both copy objects in `lib/kidsCopy.ts`, and the section appears.
+ *
+ * Do NOT fill it with photos from the student ministry — Student Life is
+ * 6th–12th grade and this page is K–5th; a parent reading it would be misled
+ * about who is actually in the room.
  */
 
 export type KidsCopy = {
@@ -60,7 +65,17 @@ export type KidsCopy = {
     kicker: string;
     title: string;
     body: string;
-    shots: Array<{ src: string; alt: string }>;
+    /**
+     * A still, or a short clip. A clip needs `poster` (a frame to show before
+     * it loads) and plays muted, looping and inline — no sound fires at a
+     * parent unprompted, and it degrades to the poster if it cannot autoplay.
+     */
+    shots: Array<{
+      src: string;
+      alt: string;
+      video?: boolean;
+      poster?: string;
+    }>;
   };
   cta: { title: string; body: string; button: string; facebook: string };
 };
@@ -387,18 +402,36 @@ export default function KidsPage({ copy }: { copy: KidsCopy }) {
             </h2>
             <p className="mt-3 max-w-2xl text-sea-50/80">{gallery.body}</p>
             <div className="mt-10 grid auto-rows-[14rem] gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {gallery.shots.map((s, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={s.src}
-                  src={s.src}
-                  alt={s.alt}
-                  loading="lazy"
-                  className={`h-full w-full rounded-2xl object-cover shadow-lg transition-transform duration-300 hover:scale-[1.02] ${
-                    i === 0 ? "row-span-2 sm:col-span-2" : ""
-                  }`}
-                />
-              ))}
+              {gallery.shots.map((s, i) => {
+                // The first tile is the anchor: two columns and two rows on
+                // desktop, so the rest tile around it without leaving a hole.
+                const tile = `h-full w-full rounded-2xl object-cover shadow-lg transition-transform duration-300 hover:scale-[1.02] ${
+                  i === 0 ? "row-span-2 sm:col-span-2" : ""
+                }`;
+                return s.video ? (
+                  <video
+                    key={s.src}
+                    src={s.src}
+                    poster={s.poster}
+                    aria-label={s.alt}
+                    className={tile}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                  />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={s.src}
+                    src={s.src}
+                    alt={s.alt}
+                    loading="lazy"
+                    className={tile}
+                  />
+                );
+              })}
             </div>
           </div>
         </section>
