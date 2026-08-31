@@ -1,40 +1,76 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette drawn from the NLC logo: deep teal #0E3D45, sage #619277, gold #D5AB55 */
-  --color-sea-50: #f2f7f6;
-  --color-sea-100: #e0edea;
-  --color-sea-200: #c2dad6;
-  --color-sea-300: #93bdb9;
-  --color-sea-400: #5c9899;
-  --color-sea-500: #3a7a7e;
-  --color-sea-600: #2a6168;
-  --color-sea-700: #1d4e56;
-  --color-sea-800: #14444c;
-  --color-sea-900: #0e3d45;
-  --color-sea-950: #082a30;
-  --color-sage-100: #e3eee6;
-  --color-sage-200: #cbdfd2;
-  --color-sage-300: #a7c7b0;
-  --color-sage-500: #619277;
-  --color-sage-600: #4e7d63;
-  --color-sage-700: #3e6b52;
-  --color-sand-50: #fcfcfb;
-  --color-sand-100: #f4f1e9;
-  --color-sand-200: #e9e0cb;
-  --color-sand-300: #dcc08e;
-  --color-gold-100: #f6ecd6;
-  --color-gold-200: #ecd9a9;
-  --color-gold-300: #e2c377;
-  --color-gold-400: #ddb967;
-  --color-gold-500: #d5ab55;
-  /* Darker gold steps keep small gold text readable on sand and white. */
-  --color-gold-600: #765817;
-  --color-gold-700: #684a10;
-  /* legacy aliases (coral-* classes now render logo gold) */
-  --color-coral-400: #ddb967;
-  --color-coral-500: #d5ab55;
-  --color-coral-600: #b8903b;
+  /*
+   * Family Life brand palette (see "FamilyLife — Final Logo proofs and Colors").
+   * Six brand colours, each expanded into a scale so every existing utility
+   * class re-skins from here. The brand hex sits on the step marked BRAND;
+   * never edit those five values without a new proof from the church.
+   *
+   *   Warm Black       #093D47   sea-900
+   *   Light Sea Green  #11A3A9   sea-500
+   *   Shiny Shamrock   #52AF82   sage-500
+   *   Topaz            #FACA78   gold-500
+   *   Sapphire Blue    #0067A5   sapphire-500
+   *   Light Gray       #D3D3D3   mist-300
+   */
+
+  /* Teal — runs from Warm Black through Light Sea Green. */
+  --color-sea-50: #f0fafa;
+  --color-sea-100: #dcf2f3;
+  --color-sea-200: #b3e5e7;
+  --color-sea-300: #7dd1d5;
+  --color-sea-400: #3ebac0;
+  --color-sea-500: #11a3a9; /* BRAND — Light Sea Green */
+  --color-sea-600: #0f818a;
+  --color-sea-700: #0d6470;
+  --color-sea-800: #0b4c57;
+  --color-sea-900: #093d47; /* BRAND — Warm Black */
+  --color-sea-950: #062a31;
+
+  /* Green — Shiny Shamrock. */
+  --color-sage-50: #f2fbf6;
+  --color-sage-100: #e4f5ec;
+  --color-sage-200: #c4e7d4;
+  --color-sage-300: #9bd5b7;
+  --color-sage-400: #74c29b;
+  --color-sage-500: #52af82; /* BRAND — Shiny Shamrock */
+  --color-sage-600: #3f9569;
+  --color-sage-700: #2e7a55;
+
+  /* Warm neutrals — the paper the brand colours sit on. */
+  --color-sand-50: #fdfcfa;
+  --color-sand-100: #f6f2ea;
+  --color-sand-200: #ece2d1;
+  --color-sand-300: #ddc79c;
+
+  /* Amber — Topaz. 600/700 are deliberately dark: they carry small text. */
+  --color-gold-100: #fef4e3;
+  --color-gold-200: #fde9c6;
+  --color-gold-300: #fcdca3;
+  --color-gold-400: #fbd48d;
+  --color-gold-500: #faca78; /* BRAND — Topaz */
+  --color-gold-600: #8a5e12;
+  --color-gold-700: #6e4a0c;
+
+  /* Blue — Sapphire Blue. 600/700 carry small text and buttons. */
+  --color-sapphire-100: #e1f0fa;
+  --color-sapphire-200: #b9ddf3;
+  --color-sapphire-300: #7fc1e8;
+  --color-sapphire-500: #0067a5; /* BRAND — Sapphire Blue */
+  --color-sapphire-600: #005589;
+  --color-sapphire-700: #01446c;
+
+  /* Neutral — Light Gray, for rules and dividers. */
+  --color-mist-100: #f1f1f1;
+  --color-mist-200: #e2e2e2;
+  --color-mist-300: #d3d3d3; /* BRAND — Light Gray */
+
+  /* legacy aliases (coral-* classes now render brand Topaz) */
+  --color-coral-400: #fbd48d;
+  --color-coral-500: #faca78;
+  --color-coral-600: #8a5e12;
+
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }

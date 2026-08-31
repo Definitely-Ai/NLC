@@ -5,7 +5,7 @@ import { createPageMetadata } from "../../lib/metadata";
 export const metadata = createPageMetadata({
   title: "Vida Estudiantil",
   description:
-    "Vida Estudiantil en New Life Church Bonita Springs — jóvenes de secundaria y preparatoria creciendo en fe, amistad y diversión. Domingos a las 11:15 AM, con música de adoración que querrás en repetición.",
+    "Vida Estudiantil en New Life Church Bonita Springs — jóvenes de secundaria y preparatoria creciendo en fe, amistad y diversión. Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM, con música de adoración que querrás en repetición.",
   path: "/es/students",
   locale: "es",
 });
@@ -37,6 +37,54 @@ const vibes: Array<{
   },
 ];
 
+const calendar = {
+  kicker: "Otoño 2026",
+  title: "Masa × velocidad = impulso.",
+  intro:
+    "Revolution: un avivamiento espiritual entre los estudiantes del suroeste de Florida y más allá. Esto es lo que ya está en el calendario.",
+  verse:
+    "Que nadie te menosprecie por ser joven. Al contrario, que los creyentes vean en ti un ejemplo a seguir en la manera de hablar, en la conducta, y en amor, fe y pureza.",
+  verseRef: "1 Timoteo 4:12, NVI",
+  columns: [
+    {
+      heading: "Viajes y retiros",
+      tint: "bg-gold-100",
+      items: [
+        { date: "20 – 27 nov 2026", label: "Viaje misionero", detail: "Puebla, México — toda la iglesia" },
+        { date: "12 – 15 feb 2027", label: "Retiro de invierno", detail: "Camp Crosspoint, GA" },
+        { date: "12 – 18 jun 2027", label: "Viaje misionero", detail: "Bayamón, Puerto Rico" },
+        { date: "28 jun 2027", label: "Student Life Kids Camp", detail: "SEU, Lakeland, FL" },
+      ],
+    },
+    {
+      heading: "S.N.T. (Sunday Night Thang)",
+      tint: "bg-sage-100",
+      items: [
+        { date: "6 sep 2026", label: "Lock-in (noche completa)" },
+        { date: "4 oct 2026", label: "Noche de juegos desordenados" },
+      ],
+    },
+    {
+      heading: "Toda la iglesia",
+      tint: "bg-sea-100",
+      items: [
+        { date: "20 sep 2026", label: "Domingo de Regreso a la Iglesia" },
+        { date: "28 oct 2026", label: "Trunk-or-Treat" },
+        { date: "17 nov 2026", label: "Banquete de Acción de Gracias" },
+        { date: "13 dic 2026", label: "Programa de Navidad" },
+        { date: "24 dic 2026", label: "Servicio de Nochebuena" },
+      ],
+    },
+  ],
+  tbaHeading: "Por anunciar",
+  tba: ["Recaudaciones para los viajes misioneros", "Campamento de chicos / pijamada de chicas"],
+  contactHeading: "Comunícate con el Pastor Rick",
+  contactRole: "Pastor Asociado de Adoración y Ministerios de Nueva Generación",
+  contactEmail: "rick@rickfutch.com",
+  contactPhone: "(615) 202-4580",
+  contactTel: "+16152024580",
+};
+
 export default function StudentsEs() {
   return (
     <>
@@ -45,7 +93,7 @@ export default function StudentsEs() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(50rem 30rem at 90% -10%, #d5ab55 0%, transparent 55%), radial-gradient(45rem 28rem at -5% 110%, #619277 0%, transparent 55%), linear-gradient(135deg, #0e3d45 0%, #1d4e56 60%, #2a6168 100%)",
+              "radial-gradient(50rem 30rem at 90% -10%, #faca78 0%, transparent 55%), radial-gradient(45rem 28rem at -5% 110%, #52AF82 0%, transparent 55%), linear-gradient(135deg, #093d47 0%, #0d6470 60%, #0f818a 100%)",
           }}
         />
         <div className="relative mx-auto w-full max-w-6xl px-5 pt-36 pb-20">
@@ -59,7 +107,7 @@ export default function StudentsEs() {
           </h1>
           <p className="animate-fade-up delay-200 mt-6 max-w-xl text-xl leading-relaxed text-sea-50/90">
             Fe, amigos y comida — la iglesia primitiva descubrió esa
-            combinación en Hechos 2. Domingos a las 11:15 AM.
+            combinación en Hechos 2. Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM.
           </p>
           <div className="animate-fade-up delay-300 mt-8 flex flex-wrap gap-4">
             <Link
@@ -69,12 +117,20 @@ export default function StudentsEs() {
               Ven Este Domingo
             </Link>
             <a
-              href="https://www.instagram.com/nlcbonita"
+              href="https://www.instagram.com/nlc_bonita_students/"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full border-2 border-white/40 px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-white/10"
             >
               Salúdanos en Instagram
+            </a>
+            <a
+              href="https://www.facebook.com/NLCBStudents"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border-2 border-white/40 px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-white/10"
+            >
+              Síguenos en Facebook
             </a>
           </div>
         </div>
@@ -86,6 +142,44 @@ export default function StudentsEs() {
         >
           <path d="M0 30c120 14 300 22 480 17s360-20 540-22 300 12 420 19v6H0V30z" />
         </svg>
+      </section>
+
+
+      {/* Miércoles: primero la cena, y autobús si lo necesitas */}
+      <section className="mx-auto max-w-6xl px-5 pb-4">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="rounded-2xl bg-gold-100 p-7">
+            <p className="text-xs font-bold tracking-widest text-gold-700 uppercase">
+              Miércoles · 6:00 – 6:30 PM · El Gimnasio
+            </p>
+            <p className="mt-2 font-display text-xl font-semibold text-sea-900">
+              Primero la cena — todos los miércoles
+            </p>
+            <p className="mt-2 leading-relaxed text-sea-800/80">
+              Una cena familiar en el gimnasio antes de que los grupos se
+              separen. Los estudiantes comen a las 6 y luego pasan a Student Life.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-sea-900 p-7">
+            <p className="text-xs font-bold tracking-widest text-gold-300 uppercase">
+              Miércoles · K–12.º
+            </p>
+            <p className="mt-2 font-display text-xl font-semibold text-sand-50">
+              ¿Necesitas transporte? Tenemos autobús.
+            </p>
+            <p className="mt-2 leading-relaxed text-sand-100/80">
+              New Life se enorgullece de ofrecer un ministerio de autobús para
+              estudiantes de K a 12.º en todo Bonita los miércoles por la noche.
+              Si llegar hasta aquí es lo único que estorba, no tiene por qué serlo.
+            </p>
+            <a
+              href="tel:+12399922952"
+              className="mt-4 inline-block font-semibold text-gold-300 hover:text-gold-200"
+            >
+              Llama a la iglesia al (239) 992-2952 para los detalles de recogida.
+            </a>
+          </div>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20">
@@ -160,6 +254,95 @@ export default function StudentsEs() {
         </div>
       </section>
 
+      {/* Fall calendar */}
+      <section className="bg-sand-100 py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="text-xs font-bold tracking-widest text-gold-600 uppercase">
+            {calendar.kicker}
+          </p>
+          <h2 className="mt-2 font-display text-4xl font-semibold text-sea-900">
+            {calendar.title}
+          </h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-sea-800/75">
+            {calendar.intro}
+          </p>
+
+          <figure className="mt-8 max-w-2xl border-l-4 border-gold-500 pl-5">
+            <blockquote className="font-display text-lg leading-relaxed text-sea-800 italic">
+              &ldquo;{calendar.verse}&rdquo;
+            </blockquote>
+            <figcaption className="mt-2 text-sm font-semibold text-sage-700">
+              {calendar.verseRef}
+            </figcaption>
+          </figure>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {calendar.columns.map((col) => (
+              <div
+                key={col.heading}
+                className={`rounded-2xl p-7 shadow-sm ${col.tint}`}
+              >
+                <h3 className="font-display text-xl font-semibold text-sea-900">
+                  {col.heading}
+                </h3>
+                <ul className="mt-4 space-y-4">
+                  {col.items.map((item) => (
+                    <li key={item.date + item.label}>
+                      <p className="text-xs font-bold tracking-widest text-gold-700 uppercase">
+                        {item.date}
+                      </p>
+                      <p className="font-semibold text-sea-900">{item.label}</p>
+                      {"detail" in item && item.detail && (
+                        <p className="text-sm text-sea-800/75">{item.detail}</p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-[1fr_1.2fr]">
+            <div className="rounded-2xl border border-dashed border-sea-300 bg-white/60 p-7">
+              <h3 className="font-display text-xl font-semibold text-sea-900">
+                {calendar.tbaHeading}
+              </h3>
+              <ul className="mt-3 space-y-2 text-sea-800/75">
+                {calendar.tba.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-sea-900 p-7">
+              <p className="text-xs font-bold tracking-widest text-gold-300 uppercase">
+                {calendar.contactHeading}
+              </p>
+              <p className="mt-2 font-display text-2xl font-semibold text-sand-50">
+                Pastor Rick Futch
+              </p>
+              <p className="mt-1 text-sm text-sand-100/70">
+                {calendar.contactRole}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <a
+                  href={`mailto:${calendar.contactEmail}`}
+                  className="font-semibold text-gold-300 hover:text-gold-200"
+                >
+                  {calendar.contactEmail}
+                </a>
+                <a
+                  href={`tel:${calendar.contactTel}`}
+                  className="font-semibold text-gold-300 hover:text-gold-200"
+                >
+                  {calendar.contactPhone}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-5 py-20">
         <div className="grid gap-8 md:grid-cols-2">
           <div className="rounded-3xl border border-sea-100 bg-white p-9 shadow-sm">
@@ -173,7 +356,7 @@ export default function StudentsEs() {
               Vida Estudiantil está dirigida por el Pastor Rick Futch y un
               equipo de líderes con antecedentes verificados que aman a sus
               hijos y toman la Biblia en serio. Los estudiantes se reúnen los
-              domingos a las 11:15 AM durante los Grupos de Vida. ¿Preguntas?
+              domingos de 9:45 a 10:30 AM durante Life Groups, y otra vez los miércoles a las 6. ¿Preguntas?
               Llámanos al{" "}
               <a href="tel:+12399922952" className="font-semibold text-gold-600">
                 (239) 992-2952
@@ -187,7 +370,7 @@ export default function StudentsEs() {
             </p>
             <p className="mt-3 text-sea-50/85">
               Los pescadores dejaron sus redes con menos aviso (Mateo 4:20).
-              Domingos · 11:15 AM · 3971 Via Del Rey.
+              Domingos · 9:45–10:30 AM · Miércoles · 6:00 PM · 3971 Via Del Rey.
             </p>
             <Link
               href="/es/im-new"

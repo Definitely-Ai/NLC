@@ -4,7 +4,7 @@ import { createPageMetadata } from "../../lib/metadata";
 export const metadata = createPageMetadata({
   title: "Contacto",
   description:
-    "Contacta a New Life Church Bonita Springs — 3971 Via Del Rey, Bonita Springs, FL 34134. Llama al (239) 992-2952 o escribe a pastor@nlcbonita.com.",
+    "Contacta a New Life Church Bonita Springs — 3971 Via Del Rey, Bonita Springs, FL 34134. Llama al (239) 992-2952 o escribe a communications@nlcbonita.com.",
   path: "/es/contact",
   locale: "es",
 });
@@ -19,7 +19,7 @@ export default function ContactEs() {
       />
 
       <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="grid gap-10 md:grid-cols-2">
+        <div className="grid gap-10 *:min-w-0 md:grid-cols-2">
           <div className="space-y-5">
             {[
               {
@@ -30,15 +30,15 @@ export default function ContactEs() {
               },
               {
                 label: "Escríbenos",
-                value: "pastor@nlcbonita.com",
-                href: "mailto:pastor@nlcbonita.com",
+                value: "communications@nlcbonita.com",
+                href: "mailto:communications@nlcbonita.com",
                 note: "Leemos cada mensaje y respondemos tan pronto como podemos.",
               },
               {
                 label: "Visítanos",
                 value: "3971 Via Del Rey, Bonita Springs, FL 34134",
                 href: "https://maps.google.com/?q=3971+Via+Del+Rey,+Bonita+Springs,+FL+34134",
-                note: "Domingos — Adoración 10:00 AM · Grupos de Vida 11:15 AM",
+                note: "Domingos — Life Groups 9:45 AM · Adoración 11:00 AM",
               },
             ].map((c) => (
               <a
@@ -49,7 +49,7 @@ export default function ContactEs() {
                 <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
                   {c.label}
                 </p>
-                <p className="mt-1.5 font-display text-xl font-semibold text-sea-900">
+                <p className="mt-1.5 font-display text-xl font-semibold break-words text-sea-900">
                   {c.value}
                 </p>
                 <p className="mt-1.5 text-sm text-sea-800/75">{c.note}</p>

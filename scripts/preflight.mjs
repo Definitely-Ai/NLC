@@ -44,11 +44,23 @@ function allSourceFiles(base) {
   return files;
 }
 
+// Dynamic segments (e.g. /life-groups/[slug]) are expanded with the real slugs
+// from app/lib/groups.ts, so the link checker can validate /life-groups/settled.
+const groupsSrc = readFileSync(join(APP, "lib", "groups.ts"), "utf8");
+const groupSlugs = [...groupsSrc.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
+function expandDynamic(routes) {
+  return routes.flatMap((r) =>
+    r.includes("[slug]")
+      ? groupSlugs.map((slug) => r.replace("[slug]", slug))
+      : [r]
+  );
+}
+
 // ---------- 1. EN/ES parity ----------
-const enRoutes = pageDirs(APP).sort();
+const enRoutes = expandDynamic(pageDirs(APP)).sort();
 const esBase = join(APP, "es");
 const esRoutes = existsSync(esBase)
-  ? pageDirs(esBase).map((r) => (r === "/" ? "/" : r)).sort()
+  ? expandDynamic(pageDirs(esBase)).map((r) => (r === "/" ? "/" : r)).sort()
   : [];
 
 for (const r of enRoutes) {
@@ -92,9 +104,9 @@ for (const file of files) {
 const REQUIRED_FACTS = [
   ["3971 Via Del Rey", "street address"],
   ["(239) 992-2952", "phone number"],
-  ["10:00 AM", "worship time"],
-  ["11:15 AM", "Life Groups time"],
-  ["pastor@nlcbonita.com", "email"],
+  ["11:00 AM", "worship time"],
+  ["9:45 AM", "Life Groups time"],
+  ["communications@nlcbonita.com", "email"],
   ["aidreambuilders.com", "site credit"],
 ];
 const footerSrc = readFileSync(join(APP, "components", "Footer.tsx"), "utf8");

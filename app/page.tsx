@@ -1,51 +1,82 @@
 import Link from "next/link";
 import Image from "next/image";
 import BrandIcon, { type BrandIconName } from "./components/BrandIcon";
+import FamilyMark, { type FamilyMarkName } from "./components/FamilyMark";
 import { createPageMetadata } from "./lib/metadata";
 import jamesPhoto from "../public/team/james.jpg";
 
 export const metadata = createPageMetadata({
   title: "New Life Church | Bonita Springs, FL",
   description:
-    "We Love Bonita. New Life Church exists to make disciples of Jesus Christ in Bonita and beyond. Join us Sundays — Worship at 10:00 AM, Life Groups at 11:15 AM.",
+    "We Love Bonita. New Life Church exists to make disciples of Jesus Christ in Bonita and beyond. Join us Sundays — Life Groups at 9:45 AM, Worship at 11:00 AM.",
   path: "/",
   locale: "en",
 });
 
+/**
+ * The ministries, in Family Life order. The five that carry a Family Life mark
+ * show it in place of the line icon; the rest keep their brand icon and take a
+ * supporting colour from the same palette.
+ */
 const ministries: Array<{
   title: string;
   text: string;
   icon: BrandIconName;
+  accent: string;
+  mark?: FamilyMarkName;
 }> = [
   {
-    title: "NLC Kids",
-    text: "A safe, fun place where kids discover Jesus at their level — every Sunday during worship and Life Groups.",
+    title: "Little Life",
+    text: "Infants through Pre-K. A calm, clean, well-staffed room, and screened volunteers who will learn your child's name and yours.",
     icon: "kids",
+    accent: "bg-sage-500",
+    mark: "little",
+  },
+  {
+    title: "Kidz Life",
+    text: "K–5th grade. A safe, fun place where kids discover Jesus at their level — Sundays at 9:45 AM, plus Kidz Klub on Wednesday nights.",
+    icon: "kids",
+    accent: "bg-sea-500",
+    mark: "kidz",
   },
   {
     title: "Student Life",
-    text: "Middle and high schoolers growing in faith and friendship, led by leaders who genuinely care.",
+    text: "6th–12th grade. Middle and high schoolers growing in faith and friendship, led by leaders who genuinely care.",
     icon: "students",
+    accent: "bg-gold-500",
+    mark: "student",
+  },
+  {
+    title: "Life Groups",
+    text: "Sundays 9:45–10:30 AM and Wednesdays at 6 PM — where the sermon becomes a conversation and rows become relationships.",
+    icon: "groups",
+    accent: "bg-sapphire-500",
+    mark: "group",
+  },
+  {
+    title: "Parent Life",
+    text: "Parenting is discipleship nobody gets to opt into. Parents at every stage, working it out together around Scripture.",
+    icon: "groups",
+    accent: "bg-sea-900",
+    mark: "parent",
   },
   {
     title: "Women's Ministry",
     text: "Bible study, prayer, and real community — women encouraging women in every season of life.",
     icon: "women",
+    accent: "bg-sage-600",
   },
   {
     title: "Men's Ministry",
     text: "Iron sharpening iron. Men gathering around the Word, breakfast, and honest conversation.",
     icon: "men",
-  },
-  {
-    title: "Adult Life Groups",
-    text: "Sundays at 11:15 AM — where the sermon becomes a conversation and rows become relationships.",
-    icon: "groups",
+    accent: "bg-sea-700",
   },
   {
     title: "Worship & Music",
     text: "Christ-centered worship led by Pastor Rick Futch and a team that loves pointing people to Jesus.",
     icon: "worship",
+    accent: "bg-sea-600",
   },
 ];
 
@@ -58,7 +89,7 @@ export default function Home() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(60rem 36rem at 88% -12%, #a7c7b0 0%, transparent 60%), radial-gradient(48rem 30rem at -8% 115%, #ecd9a9 0%, transparent 58%), radial-gradient(70rem 44rem at 50% 120%, #c2dad6 0%, transparent 55%), linear-gradient(180deg, #e0edea 0%, #f4f1e9 100%)",
+              "radial-gradient(56rem 34rem at 88% -6%, #3ebac0 0%, transparent 58%), radial-gradient(46rem 30rem at -6% 106%, #faca78 0%, transparent 56%), radial-gradient(52rem 34rem at 54% 116%, #74c29b 0%, transparent 55%), linear-gradient(158deg, #f0fafa 0%, #b3e5e7 52%, #f6f2ea 100%)",
           }}
         />
         <Image
@@ -106,7 +137,7 @@ export default function Home() {
                 Sundays
               </p>
               <p className="mt-0.5 font-display text-xl text-sea-900">
-                Worship 10:00 AM · Life Groups 11:15 AM
+                Life Groups 9:45 AM · Worship 11:00 AM
               </p>
             </div>
             <div className="hidden h-10 w-px bg-sea-100 sm:block" />
@@ -124,7 +155,7 @@ export default function Home() {
             <span key={i} className="flex items-center">
               {[
                 "We Love Bonita",
-                "Sundays · 10:00 AM",
+                "Sundays · 11:00 AM",
                 "Come as you are",
                 "The coffee's ready",
                 "Kids love it here",
@@ -165,7 +196,7 @@ export default function Home() {
             </p>
             <p className="mt-5 leading-relaxed text-sea-800/80">
               Everything we do flows from that one mission. Whether it&apos;s
-              Sunday worship, a Life Group around a table, or serving our
+              Sunday worship, a Life Group table, or serving our
               neighbors across Bonita Springs — we&apos;re here to help people
               know Jesus and grow to be like Him.
             </p>
@@ -213,29 +244,62 @@ export default function Home() {
             {ministries.map((m) => (
               <div
                 key={m.title}
-                className="group rounded-2xl border border-sea-100 bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
+                className="group overflow-hidden rounded-2xl border border-sea-100 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-sea-900/10"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-sea-100 bg-sand-50 shadow-sm transition-all group-hover:scale-105 group-hover:border-gold-300 group-hover:bg-gold-100">
-                  <BrandIcon name={m.icon} size={28} />
-                </div>
+                <div className={`h-1.5 w-full ${m.accent}`} />
+                <div className="p-7">
+                {m.mark ? (
+                  <FamilyMark
+                    name={m.mark}
+                    size={48}
+                    className="shadow-sm transition-transform group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-sea-100 bg-sand-50 shadow-sm transition-all group-hover:scale-105 group-hover:border-gold-300 group-hover:bg-gold-100">
+                    <BrandIcon name={m.icon} size={28} />
+                  </div>
+                )}
                 <p className="mt-5 font-display text-xl font-semibold text-sea-900">
                   {m.title}
                 </p>
                 <p className="mt-2 leading-relaxed text-sea-800/75">{m.text}</p>
+                </div>
               </div>
             ))}
           </div>
-          <p className="mt-10 text-sea-800/75">
-            We also gladly partner with{" "}
-            <span className="font-semibold text-sea-900">
-              Bonita Springs Academy
-            </span>{" "}
-            and{" "}
-            <span className="font-semibold text-sea-900">
-              Grace Classical Academy
-            </span>
-            .
-          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link
+              href="/life-groups"
+              className="rounded-full bg-sea-700 px-7 py-3.5 font-semibold text-white shadow-lg shadow-sea-700/20 transition-all hover:scale-105 hover:bg-sea-800"
+            >
+              Find Your Group
+            </Link>
+            <Link
+              href="/events"
+              className="rounded-full border-2 border-sea-700/30 px-7 py-3.5 font-semibold text-sea-800 transition-colors hover:bg-white"
+            >
+              See What&apos;s Coming Up
+            </Link>
+            <Link
+              href="/schools"
+              className="rounded-full border-2 border-sea-700/30 px-7 py-3.5 font-semibold text-sea-800 transition-colors hover:bg-white"
+            >
+              Meet the Schools
+            </Link>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3 text-sea-800/75">
+            <p>
+              Two Christian schools call this campus home —{" "}
+              <span className="font-semibold text-sea-900">
+                Bonita Springs Academy
+              </span>{" "}
+              (infants – VPK) and{" "}
+              <span className="font-semibold text-sea-900">
+                Grace Classical Academy
+              </span>{" "}
+              (K – 8th).
+            </p>
+          </div>
         </div>
       </section>
 
@@ -348,8 +412,8 @@ export default function Home() {
             </h2>
             <ul className="mt-6 space-y-4">
               {[
-                ["10:00 AM", "Worship — singing, prayer, and Bible teaching (about 75 minutes)."],
-                ["11:15 AM", "Life Groups — coffee in hand, Bible open, real conversation."],
+                ["9:45 AM", "Life Groups — coffee in hand, Bible open, real conversation. Wraps at 10:30."],
+                ["11:00 AM", "Worship — singing, prayer, and Bible teaching (about 75 minutes)."],
                 ["Come as you are", "Flip-flops or Sunday best — you'll fit right in either way."],
               ].map(([t, d]) => (
                 <li key={t} className="flex gap-4">

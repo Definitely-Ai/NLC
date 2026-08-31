@@ -46,15 +46,44 @@ components are shared and hold both languages in their `labels` objects; update 
   database, no environment variables. Keep it that way unless the user asks otherwise.
 - Shared components live in `app/components/`: `Header.tsx` (nav + EN/ES toggle),
   `Footer.tsx`, `PageHero.tsx` (interior page banner).
-- Design tokens are CSS variables in `app/globals.css` under `@theme`. The palette comes
-  from the church's logo: teal `sea-*` (#0e3d45 core), sage `sage-*` (#619277),
-  gold `gold-*` (#d5ab55), warm neutrals `sand-*`. `coral-*` is a legacy alias for gold —
-  don't use it in new code.
+- Design tokens are CSS variables in `app/globals.css` under `@theme`. The palette is the
+  church's **Family Life** brand proof ("FamilyLife — Final Logo proofs and Colors"):
+  Warm Black #093D47 (`sea-900`), Light Sea Green #11A3A9 (`sea-500`), Shiny Shamrock
+  #52AF82 (`sage-500`), Topaz #FACA78 (`gold-500`), Sapphire Blue #0067A5
+  (`sapphire-500`), Light Gray #D3D3D3 (`mist-300`), plus warm neutrals `sand-*`.
+  Each brand hex sits on the step marked `BRAND` in globals.css — **never change those
+  five values without a new proof from the church.** `gold-600/700` are deliberately dark
+  ambers, not Topaz: they carry small text on light backgrounds. `coral-*` is a legacy
+  alias for gold — don't use it in new code.
+- **Ministry names come from the Family Life system, not from what feels natural in a
+  sentence.** The correct names are **Family Life** (the umbrella), **Parent Life**,
+  **Little Life**, **Kidz Life**, **Student Life** and **Life Groups** (mark `group`,
+  initials **LG**). Earlier copy said "Kids Life" and "Group Life"; the owner confirmed
+  the group ministry is called **Life Groups**. They are proper
+  nouns — they stay in English on the Spanish pages, exactly like Kidz Klub and YAC.
+- Each mark has a fixed badge, initials and colour in `app/components/FamilyMark.tsx`
+  (Family = Warm Black square; Parent = Warm Black; Little = Shamrock; Kidz = Light Sea
+  Green; Student = Topaz; Life Group = Sapphire, initials LG — all circles). Home-page ministry cards show
+  the mark and carry its colour as a top rule; a group that sets `mark` in `groups.ts`
+  uses it as its cover when it has no flyer photo.
+- **The `/life-groups` route matches the ministry name, Life Groups** —
+  the church's printed flyers send people to `nlcbonita.com/lifegroups`. Rename the
+  display name, never that path.
+- ⚠ **Little Life and Parent Life have unconfirmed details.** They were added because the
+  brand proof gives them marks, but the church has not supplied ages, meeting times or
+  descriptions. Their `times` deliberately say "ask us" rather than assert an hour. Get
+  the real details before anyone leans on those two pages.
 - **Gotcha:** Tailwind does not generate a `font-display` utility (name collides with the
   CSS property). The `.font-display` class is defined manually in `globals.css` — that's
   the serif (Fraunces) heading font. Don't remove it.
 - Images are plain `<img>` tags (each needs the eslint-disable comment you'll see nearby).
   Team photos in `public/team/`, logo files `public/logo.png` + `public/logo-mark.png`.
+- Life Group cover photos live in `public/groups/<slug>.jpg`, cropped 3:2 from the
+  *artwork behind the text* on the church's printed flyers — never the flyer itself, whose
+  type is illegible at card size. `GroupCover` uses the photo when the group sets `image`
+  and falls back to on-brand illustration otherwise. Any drawn motif must be explicitly
+  Christian: the owner rejected the generic ♀/♂ symbols that used to sit on Women's and
+  Men's Ministry.
 
 ## Live-data embeds (do not hardcode replacements)
 
@@ -69,13 +98,48 @@ These stay current with zero maintenance — never replace them with a pinned vi
 ## Facts that must never drift (preflight enforces most of these)
 
 - Address: 3971 Via Del Rey, Bonita Springs, FL 34134
-- Phone: (239) 992-2952 · Email: pastor@nlcbonita.com
-- Sundays: Worship 10:00 AM · Life Groups 11:15 AM · Office: Mon–Thu 9 AM–4 PM
+- Phone: (239) 992-2952 · Email: communications@nlcbonita.com
+- Sundays: Life Groups 9:45–10:30 AM, then Worship 11:00 AM — in that order, everywhere.
+  Groups come *before* the service; never write "right after worship".
+- Wednesdays: **family-friendly dinner in the gym 6:00–6:30 PM** (state this everywhere
+  Wednesday nights appear), then Life Groups 6:00 PM · Student Life (6th–12th) 6:00 PM ·
+  Kidz Klub (K–5th) 6:00–8:00 PM. Wednesday is never kids-only.
+- Bus ministry: the church buses K–12 students across Bonita on Wednesday nights —
+  call (239) 992-2952 for pickup. Mention it wherever kids/students Wednesdays appear.
+- Office: Mon–Thu 9 AM–4 PM
 - Online giving: https://onrealm.org/NewLifeChurchBonitaSprings/-/form/give/now
 - Socials: facebook.com/nlcbonita · instagram.com/nlcbonita · youtube.com/@NLCBonita
+  Students have their own: instagram.com/nlc_bonita_students ·
+  facebook.com/NLCBStudents · Kids: facebook.com/newlifekidsbonita
 - Footer credit "Website donated with ♥ by aidreambuilders.com" must remain.
 - Pastors: James Julian (Senior), Rick Futch (Associate, Worship & Next Gen).
-  Team: Amanda, Christine. Photos in `public/team/` match these names — do not swap them.
+  Team: Amanda (Office Administrator · Pastoral Ministry Team), Christine (Bonita
+  Springs Academy Director). Photos in `public/team/` match these names — do not swap them.
+- Age bands, used consistently in both languages: Kids Life K–5th · Student Life 6th–12th ·
+  YAC (Young Adult Collective) is for **young professionals** — never print an age range.
+- Schools: Bonita Springs Academy (infants 6 weeks – VPK, a ministry of the church,
+  bonitaspringsacademy.com) and Grace Classical Academy (K–8th, wearegca.com). The age
+  split is the point — BSA is a preschool, GCA is not.
+
+- "Find Your Group" sign-up form: https://forms.gle/niy27TnyfFqcC8iZ6 (the URL the printed
+  flyers point to). Linked from the groups hub and every group page.
+- YAC meets in The Gym — 9:30 AM coffee, donuts and pastries, 9:45 AM Bible study.
+
+## Where events live
+
+Dated events are defined once in `app/lib/events.ts` as `eventsEn` / `eventsEs` (same `id`
+in both) and rendered by the `EventsCalendar` client component on `/events`. Dates are plain
+ISO strings; "today" is computed in the browser, never at build time, so a static build never
+goes stale. The standing weekly rhythm (Wednesday dinner, groups, Sunday) lives in the page
+labels, and `wednesdayDinner` / `busMinistry` / `groupSignupForm` in `app/lib/groups.ts` are
+the single source for those three facts everywhere they appear.
+
+## Where group content lives
+
+All Life Groups — including the kids and student ones — are defined once in
+`app/lib/groups.ts` as `groupsEn` / `groupsEs`, and rendered by the `GroupFinder`
+client component on `/life-groups`. Add or edit a group **there**, in both arrays,
+and both languages stay in sync. Don't hardcode a group into a page.
 
 ## Voice & style decisions the owner has already made (don't relitigate)
 

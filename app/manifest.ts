@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "New Life Church exists to make disciples of Jesus Christ in Bonita and beyond.",
     start_url: "/",
     display: "standalone",
-    background_color: "#FCFCFB",
-    theme_color: "#0E3D45",
+    background_color: "#FDFCFA",
+    theme_color: "#093D47",
     icons: [
       {
         src: "/icons/app/icon-192.png",
