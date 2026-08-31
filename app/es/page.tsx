@@ -93,11 +93,11 @@ export default function HomeEs() {
           }}
         />
         <Image
-          src="/brand/nlc-symbol.svg"
+          src="/logo-mark.png"
           alt=""
           aria-hidden="true"
-          width={416}
-          height={520}
+          width={320}
+          height={543}
           unoptimized
           className="animate-float absolute right-[-4rem] top-1/2 hidden w-[26rem] -translate-y-1/2 opacity-[0.14] lg:block"
         />

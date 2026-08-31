@@ -71,12 +71,14 @@
   --color-coral-500: #faca78;
   --color-coral-600: #8a5e12;
 
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-display-serif), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
+/* Tailwind will not generate a `font-display` utility (the name collides with
+   the CSS property), so the serif heading class is defined by hand. */
 .font-display {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-display-serif), Georgia, serif;
 }
 
 html {

@@ -75,7 +75,7 @@ components are shared and hold both languages in their `labels` objects; update 
   the real details before anyone leans on those two pages.
 - **Gotcha:** Tailwind does not generate a `font-display` utility (name collides with the
   CSS property). The `.font-display` class is defined manually in `globals.css` — that's
-  the serif (Fraunces) heading font. Don't remove it.
+  the serif (Playfair Display) heading font. Don't remove it.
 - Images are plain `<img>` tags (each needs the eslint-disable comment you'll see nearby).
   Team photos in `public/team/`, logo files `public/logo.png` + `public/logo-mark.png`.
 - Life Group cover photos live in `public/groups/<slug>.jpg`, cropped 3:2 from the

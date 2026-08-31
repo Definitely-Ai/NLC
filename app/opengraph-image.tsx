@@ -8,10 +8,10 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const symbolData = await readFile(
-  join(process.cwd(), "public", "brand", "nlc-symbol.svg"),
+  join(process.cwd(), "public", "logo-mark.png"),
   "base64",
 );
-const symbolSrc = `data:image/svg+xml;base64,${symbolData}`;
+const symbolSrc = `data:image/png;base64,${symbolData}`;
 
 export default function OpenGraphImage() {
   return new ImageResponse(

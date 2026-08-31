@@ -19,11 +19,11 @@ export default function PageHero({
         }}
       />
       <Image
-        src="/brand/nlc-symbol.svg"
+        src="/logo-mark.png"
         alt=""
         aria-hidden="true"
-        width={288}
-        height={360}
+        width={224}
+        height={380}
         unoptimized
         className="absolute right-[-3rem] bottom-[-4rem] hidden w-72 rotate-6 opacity-10 brightness-0 invert lg:block"
       />

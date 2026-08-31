@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Fraunces used to set the headings, but its wonky, soft-cornered letterforms
+// read as a wobble at display sizes. Playfair Display keeps the warm, classic
+// serif voice with an even baseline and straight stems.
+const playfair = Playfair_Display({
+  variable: "--font-display-serif",
   subsets: ["latin"],
 });
 
@@ -78,7 +81,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${fraunces.variable} ${inter.variable} antialiased`}>
+      <body className={`${playfair.variable} ${inter.variable} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
