@@ -96,6 +96,37 @@ components are shared and hold both languages in their `labels` objects; update 
   Christian: the owner rejected the generic ♀/♂ symbols that used to sit on Women's and
   Men's Ministry.
 
+## Student Life (the /students pages)
+
+Both languages render one shared component, `app/components/StudentsPage.tsx`, with all
+words supplied as a typed `copy` object from `app/students/page.tsx` and
+`app/es/students/page.tsx`. **Add content to the component and to both copy objects** —
+that's how the two languages are kept from drifting.
+
+Content and photos come from the church's own student Instagram,
+`instagram.com/nlc_bonita_students`, and the printed Student Ministry Calendar:
+
+- **MDWK** is the brand name for Wednesday student night — *Worship - Message - Small
+  Groups*, 6th-12th grade, **6:00-8:00 PM** (the family dinner in the gym runs
+  6:00-6:30 PM inside that window). Don't rename it "Student Life Wednesdays".
+- **S.N.T. (Sunday Night Thang)** is the roughly monthly Sunday-night event: Fiesta Game
+  Night, Bonfire & Cookout, Super Bowl Party, Underground Church, Kickball, Worship
+  Night, Dodgeball, Pool Party, Pontoon Day, the annual Lock-In.
+- **Revolution** is the stated vision — "a spiritual revival among the students of
+  Southwest Florida and beyond" — carried by the equation **mass x velocity = momentum**
+  and the theme verse **1 Timothy 4:12**. All three are printed on the calendar.
+- Annual trip rhythm: Fall Escape (Camp Gilead, FL) - Winter Retreat (Camp Crosspoint,
+  Pelham, GA) - June mission trip (Bayamon, Puerto Rico) - Student Life Kids Camp (SEU,
+  Lakeland) - Word of Life Youth Camp.
+- ⚠ **The page deliberately names seasons, not dates.** The 2025-26 calendar has expired
+  and the church has not published 2026-27 dates. Do not invent dates; when the new
+  calendar arrives, add real ones to `trips.items` in both languages.
+- Photos live in `public/students/` — crops from that Instagram feed (`hero.jpg`,
+  `group.jpg`, `baptism.jpg`, `wednesday.jpg`, `camp.jpg`, `retreat.jpg`, `mission.jpg`,
+  `bus-rick.jpg`). Source media is in the sibling `NLC-students/` folder, outside the repo.
+- Pastor Rick's student-ministry contact is `rick@rickfutch.com` / (615) 202-4580 — that
+  is what the calendar prints, and it is different from the church office number.
+
 ## Live-data embeds (do not hardcode replacements)
 
 These stay current with zero maintenance — never replace them with a pinned video ID:
@@ -113,7 +144,7 @@ These stay current with zero maintenance — never replace them with a pinned vi
 - Sundays: Life Groups 9:45–10:30 AM, then Worship 11:00 AM — in that order, everywhere.
   Groups come *before* the service; never write "right after worship".
 - Wednesdays: **family-friendly dinner in the gym 6:00–6:30 PM** (state this everywhere
-  Wednesday nights appear), then Life Groups 6:00 PM · Student Life (6th–12th) 6:00 PM ·
+  Wednesday nights appear), then Life Groups 6:00 PM · Student Life (MDWK, 6th–12th) 6:00–8:00 PM ·
   Kidz Klub (K–5th) 6:00–8:00 PM. Wednesday is never kids-only.
 - Bus ministry: the church buses K–12 students across Bonita on Wednesday nights —
   call (239) 992-2952 for pickup. Mention it wherever kids/students Wednesdays appear.
