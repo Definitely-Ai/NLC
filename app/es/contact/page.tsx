@@ -14,7 +14,7 @@ const contactJsonLd = {
   "@type": "ContactPage",
   inLanguage: "es-US",
   name: "Contacta a New Life Church Bonita Springs",
-  about: { "@id": "https://nlc-rust.vercel.app/#church" },
+  about: { "@id": "https://www.nlcbonita.com/#church" },
 };
 
 const breadcrumbJsonLd = {
@@ -25,13 +25,13 @@ const breadcrumbJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: "Inicio",
-      item: "https://nlc-rust.vercel.app/es",
+      item: "https://www.nlcbonita.com/es",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "Contacto",
-      item: "https://nlc-rust.vercel.app/es/contact",
+      item: "https://www.nlcbonita.com/es/contact",
     },
   ],
 };

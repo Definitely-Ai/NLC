@@ -20,15 +20,15 @@ const inter = Inter({
 const churchJsonLd = {
   "@context": "https://schema.org",
   "@type": "Church",
-  "@id": "https://nlc-rust.vercel.app/#church",
+  "@id": "https://www.nlcbonita.com/#church",
   name: "New Life Church of Bonita Springs",
-  url: "https://nlc-rust.vercel.app",
+  url: "https://www.nlcbonita.com",
   description:
     "New Life Church exists to make disciples of Jesus Christ in Bonita and beyond.",
   alternateName: ["New Life Church Bonita", "NLC Bonita Springs", "NLC Bonita"],
   slogan: "We Love Bonita",
-  logo: "https://nlc-rust.vercel.app/icons/app/icon-512.png",
-  image: "https://nlc-rust.vercel.app/opengraph-image",
+  logo: "https://www.nlcbonita.com/icons/app/icon-512.png",
+  image: "https://www.nlcbonita.com/opengraph-image",
   telephone: "+1-239-992-2952",
   email: "communications@nlcbonita.com",
   address: {
@@ -72,7 +72,7 @@ const churchJsonLd = {
         repeatFrequency: "P1W",
         scheduleTimezone: "America/New_York",
       },
-      location: { "@id": "https://nlc-rust.vercel.app/#church" },
+      location: { "@id": "https://www.nlcbonita.com/#church" },
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       isAccessibleForFree: true,
     },
@@ -88,7 +88,7 @@ const churchJsonLd = {
         repeatFrequency: "P1W",
         scheduleTimezone: "America/New_York",
       },
-      location: { "@id": "https://nlc-rust.vercel.app/#church" },
+      location: { "@id": "https://www.nlcbonita.com/#church" },
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       isAccessibleForFree: true,
     },
@@ -105,7 +105,7 @@ const churchJsonLd = {
         repeatFrequency: "P1W",
         scheduleTimezone: "America/New_York",
       },
-      location: { "@id": "https://nlc-rust.vercel.app/#church" },
+      location: { "@id": "https://www.nlcbonita.com/#church" },
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       isAccessibleForFree: true,
     },
@@ -118,7 +118,7 @@ const churchJsonLd = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nlc-rust.vercel.app"),
+  metadataBase: new URL("https://www.nlcbonita.com"),
   title: {
     default: "New Life Church | Bonita Springs, FL",
     template: "%s | New Life Church Bonita Springs",

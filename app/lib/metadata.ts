@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const siteUrl = "https://nlc-rust.vercel.app";
+const siteUrl = "https://www.nlcbonita.com";
 const siteName = "New Life Church of Bonita Springs";
 const socialImageUrl = `${siteUrl}/opengraph-image`;
 const socialImageAlt = "New Life Church of Bonita Springs — We Love Bonita";

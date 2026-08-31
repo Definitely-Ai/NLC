@@ -19,12 +19,12 @@ const homeJsonLd = {
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://nlc-rust.vercel.app/#webpage",
-      url: "https://nlc-rust.vercel.app/",
+      "@id": "https://www.nlcbonita.com/#webpage",
+      url: "https://www.nlcbonita.com/",
       name: "New Life Church Bonita Springs, FL | Sundays 9:45 & 11 AM",
       inLanguage: "en-US",
-      isPartOf: { "@id": "https://nlc-rust.vercel.app/#church" },
-      about: { "@id": "https://nlc-rust.vercel.app/#church" },
+      isPartOf: { "@id": "https://www.nlcbonita.com/#church" },
+      about: { "@id": "https://www.nlcbonita.com/#church" },
     },
     {
       "@type": "BreadcrumbList",
@@ -33,7 +33,7 @@ const homeJsonLd = {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://nlc-rust.vercel.app/",
+          item: "https://www.nlcbonita.com/",
         },
       ],
     },
@@ -243,7 +243,7 @@ export default function Home() {
               We meet at 3971 Via Del Rey in Bonita Springs, FL, and this site
               is written in English and Spanish — visit{" "}
               <Link href="/es" className="font-semibold text-gold-600 hover:text-gold-500">
-                nlc-rust.vercel.app/es
+                www.nlcbonita.com/es
               </Link>{" "}
               for Nueva Vida en español.
             </p>

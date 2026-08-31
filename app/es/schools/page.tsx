@@ -15,19 +15,19 @@ const schoolsJsonLd = {
   "@graph": [
     {
       "@type": "EducationalOrganization",
-      "@id": "https://nlc-rust.vercel.app/schools#bonita-springs-academy",
+      "@id": "https://www.nlcbonita.com/schools#bonita-springs-academy",
       name: "Bonita Springs Academy",
       description:
         "Preescolar cristiano para bebés de 6 semanas hasta VPK, y un ministerio de New Life Church Bonita Springs.",
       url: "https://www.bonitaspringsacademy.com/",
       telephone: "+12399491845",
-      parentOrganization: { "@id": "https://nlc-rust.vercel.app/#church" },
+      parentOrganization: { "@id": "https://www.nlcbonita.com/#church" },
       areaServed: "Bonita Springs, FL",
       inLanguage: "es-US",
     },
     {
       "@type": "EducationalOrganization",
-      "@id": "https://nlc-rust.vercel.app/schools#grace-classical-academy",
+      "@id": "https://www.nlcbonita.com/schools#grace-classical-academy",
       name: "Grace Classical Academy",
       description:
         "Escuela cristiana clásica de kínder a 8.º grado, en colaboración con New Life Church Bonita Springs.",
@@ -42,13 +42,13 @@ const schoolsJsonLd = {
           "@type": "ListItem",
           position: 1,
           name: "Inicio",
-          item: "https://nlc-rust.vercel.app/es",
+          item: "https://www.nlcbonita.com/es",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Escuelas",
-          item: "https://nlc-rust.vercel.app/es/schools",
+          item: "https://www.nlcbonita.com/es/schools",
         },
       ],
     },

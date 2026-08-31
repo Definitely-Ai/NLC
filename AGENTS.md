@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # New Life Church Bonita Springs — Agent Guide
 
-Production site for a real church: **https://nlc-rust.vercel.app** (repo: Definitely-Ai/NLC).
+Production site for a real church: **https://www.nlcbonita.com** (repo: Definitely-Ai/NLC).
 **Every push to `main` deploys to production automatically via Vercel.** There is no staging
 environment — treat `main` as live.
 
@@ -21,7 +21,7 @@ environment — treat `main` as live.
    commit if it fails — a red build on `main` means a broken deploy attempt on the live site.
 3. Commit with a descriptive message and push to `main`. GitHub Actions runs the same
    checks (`.github/workflows/ci.yml`); Vercel deploys.
-4. If you can, verify the deploy: `curl -s https://nlc-rust.vercel.app/ | grep "<something you changed>"`
+4. If you can, verify the deploy: `curl -s https://www.nlcbonita.com/ | grep "<something you changed>"`
    (deploys take ~1–2 minutes).
 
 `npm run preflight` alone (fast, no build) checks: EN/ES page parity, broken internal

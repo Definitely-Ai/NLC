@@ -126,13 +126,13 @@ const breadcrumbJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: "Home",
-      item: "https://nlc-rust.vercel.app/",
+      item: "https://www.nlcbonita.com/",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "I'm New",
-      item: "https://nlc-rust.vercel.app/im-new",
+      item: "https://www.nlcbonita.com/im-new",
     },
   ],
 };

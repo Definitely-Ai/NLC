@@ -13,7 +13,7 @@ import {
   wednesdayDinner,
 } from "../../lib/groups";
 
-const siteUrl = "https://nlc-rust.vercel.app";
+const siteUrl = "https://www.nlcbonita.com";
 
 export const metadata = createPageMetadata({
   title: "Life Groups",

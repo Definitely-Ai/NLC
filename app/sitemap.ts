@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { groupPageSlugs } from "./lib/groups";
 
-const siteUrl = "https://nlc-rust.vercel.app";
+const siteUrl = "https://www.nlcbonita.com";
 
 const routePairs = [
   { en: "", es: "/es", changeFrequency: "weekly", priority: 1 },

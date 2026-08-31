@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://nlc-rust.vercel.app";
+const siteUrl = "https://www.nlcbonita.com";
 
 export default function robots(): MetadataRoute.Robots {
   return {

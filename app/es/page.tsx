@@ -20,12 +20,12 @@ const homeJsonLdEs = {
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://nlc-rust.vercel.app/es#webpage",
-      url: "https://nlc-rust.vercel.app/es",
+      "@id": "https://www.nlcbonita.com/es#webpage",
+      url: "https://www.nlcbonita.com/es",
       name: "Iglesia en Bonita Springs, FL | Domingos 9:45 y 11 AM",
       inLanguage: "es-US",
-      isPartOf: { "@id": "https://nlc-rust.vercel.app/#church" },
-      about: { "@id": "https://nlc-rust.vercel.app/#church" },
+      isPartOf: { "@id": "https://www.nlcbonita.com/#church" },
+      about: { "@id": "https://www.nlcbonita.com/#church" },
     },
     {
       "@type": "BreadcrumbList",
@@ -34,7 +34,7 @@ const homeJsonLdEs = {
           "@type": "ListItem",
           position: 1,
           name: "Inicio",
-          item: "https://nlc-rust.vercel.app/es",
+          item: "https://www.nlcbonita.com/es",
         },
       ],
     },
@@ -240,7 +240,7 @@ export default function HomeEs() {
               Nos reunimos en 3971 Via Del Rey, Bonita Springs, FL, y también
               ofrecemos servicios en inglés — visita{" "}
               <Link href="/" className="font-semibold text-gold-600 hover:text-gold-500">
-                nlc-rust.vercel.app
+                www.nlcbonita.com
               </Link>{" "}
               para New Life Church in English.
             </p>

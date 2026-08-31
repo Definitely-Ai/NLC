@@ -7,7 +7,7 @@ import { createPageMetadata } from "../../lib/metadata";
 import { eventsEs } from "../../lib/events";
 import { wednesdayDinner } from "../../lib/groups";
 
-const siteUrl = "https://nlc-rust.vercel.app";
+const siteUrl = "https://www.nlcbonita.com";
 const churchId = `${siteUrl}/#church`;
 
 export const metadata = createPageMetadata({

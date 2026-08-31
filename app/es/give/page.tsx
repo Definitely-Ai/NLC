@@ -14,17 +14,17 @@ const giveJsonLd = {
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://nlc-rust.vercel.app/es/give#webpage",
+      "@id": "https://www.nlcbonita.com/es/give#webpage",
       name: "Ofrendar en New Life Church Bonita Springs",
-      url: "https://nlc-rust.vercel.app/es/give",
+      url: "https://www.nlcbonita.com/es/give",
       inLanguage: "es-US",
-      isPartOf: { "@id": "https://nlc-rust.vercel.app/#church" },
-      about: { "@id": "https://nlc-rust.vercel.app/#church" },
+      isPartOf: { "@id": "https://www.nlcbonita.com/#church" },
+      about: { "@id": "https://www.nlcbonita.com/#church" },
       potentialAction: {
         "@type": "DonateAction",
         target:
           "https://onrealm.org/NewLifeChurchBonitaSprings/-/form/give/now",
-        recipient: { "@id": "https://nlc-rust.vercel.app/#church" },
+        recipient: { "@id": "https://www.nlcbonita.com/#church" },
       },
     },
     {
@@ -34,13 +34,13 @@ const giveJsonLd = {
           "@type": "ListItem",
           position: 1,
           name: "Inicio",
-          item: "https://nlc-rust.vercel.app/es",
+          item: "https://www.nlcbonita.com/es",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Ofrendar",
-          item: "https://nlc-rust.vercel.app/es/give",
+          item: "https://www.nlcbonita.com/es/give",
         },
       ],
     },
