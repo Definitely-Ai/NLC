@@ -13,9 +13,9 @@ import {
 } from "../../lib/groups";
 
 export const metadata = createPageMetadata({
-  title: "Group Life",
+  title: "Life Groups",
   description:
-    "Encuentra tu Group Life en New Life Church Bonita Springs. Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM — Kidz Life, Student Life, YAC para jóvenes profesionales y estudios bíblicos para adultos.",
+    "Encuentra tu Life Group en New Life Church Bonita Springs. Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM — Kidz Life, Student Life, YAC para jóvenes profesionales y estudios bíblicos para adultos.",
   path: "/es/life-groups",
   locale: "es",
 });
@@ -74,9 +74,9 @@ export default function LifeGroupsEs() {
   return (
     <>
       <PageHero
-        kicker="Group Life"
+        kicker="Life Groups"
         title="Encuentra a tu gente."
-        subtitle="Los círculos son mejores que las filas. Cada grupo de abajo es parte de Group Life — incluidos los de niños y estudiantes — y cada uno tiene su propia página para que sepas exactamente a qué llegas."
+        subtitle="Los círculos son mejores que las filas. Cada grupo de abajo es parte de Life Groups — incluidos los de niños y estudiantes — y cada uno tiene su propia página para que sepas exactamente a qué llegas."
       />
 
       <section className="mx-auto max-w-6xl px-5 pt-16">

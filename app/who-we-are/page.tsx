@@ -26,7 +26,7 @@ const pastors = [
     name: "Rick Futch",
     role: "Associate Pastor · Worship & Next Gen",
     photo: rickPhoto,
-    bio: "Called to vocational ministry while at the University of Miami, Rick brings years of experience in youth, worship, and missions across Florida, Texas, and Tennessee. He also serves with The Forerunner Group as a worship leader and missions mobilizer. Rick lives in Bonita Springs with his wife Emily and their three children.",
+    bio: "Called to vocational ministry while at the University of Miami, Rick brings years of experience in youth, worship, and missions across Florida, Texas, and Tennessee. He also serves with The Forerunner Group as a worship leader and missions mobilizer. Rick lives in Bonita Springs with his wife and their two sons.",
   },
 ];
 

@@ -65,8 +65,8 @@ export const familyMarks: Record<FamilyMarkName, Mark> = {
     accent: "bg-gold-500",
   },
   group: {
-    initials: "GL",
-    name: "Group Life",
+    initials: "LG",
+    name: "Life Group",
     badge: "bg-sapphire-500",
     ink: "text-sand-50",
     accent: "bg-sapphire-500",

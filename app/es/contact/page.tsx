@@ -38,7 +38,7 @@ export default function ContactEs() {
                 label: "Visítanos",
                 value: "3971 Via Del Rey, Bonita Springs, FL 34134",
                 href: "https://maps.google.com/?q=3971+Via+Del+Rey,+Bonita+Springs,+FL+34134",
-                note: "Domingos — Group Life 9:45 AM · Adoración 11:00 AM",
+                note: "Domingos — Life Groups 9:45 AM · Adoración 11:00 AM",
               },
             ].map((c) => (
               <a

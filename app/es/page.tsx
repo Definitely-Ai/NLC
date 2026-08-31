@@ -8,7 +8,7 @@ import jamesPhoto from "../../public/team/james.jpg";
 export const metadata = createPageMetadata({
   title: "Nueva Vida | Iglesia en Bonita Springs, FL",
   description:
-    "Amamos a Bonita. New Life Church existe para hacer discípulos de Jesucristo en Bonita y más allá. Domingos — Group Life 9:45 AM, Adoración 11:00 AM.",
+    "Amamos a Bonita. New Life Church existe para hacer discípulos de Jesucristo en Bonita y más allá. Domingos — Life Groups 9:45 AM, Adoración 11:00 AM.",
   path: "/es",
   locale: "es",
 });
@@ -47,7 +47,7 @@ const ministries: Array<{
     mark: "student",
   },
   {
-    title: "Group Life",
+    title: "Life Groups",
     text: "Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM — donde el sermón se vuelve conversación y las filas se vuelven relaciones.",
     icon: "groups",
     accent: "bg-sapphire-500",
@@ -135,7 +135,7 @@ export default function HomeEs() {
                 Domingos
               </p>
               <p className="mt-0.5 font-display text-xl text-sea-900">
-                Group Life 9:45 AM · Adoración 11:00 AM
+                Life Groups 9:45 AM · Adoración 11:00 AM
               </p>
             </div>
             <div className="hidden h-10 w-px bg-sea-100 sm:block" />
@@ -192,7 +192,7 @@ export default function HomeEs() {
             </p>
             <p className="mt-5 leading-relaxed text-sea-800/80">
               Todo lo que hacemos fluye de esa misión. Ya sea la adoración
-              dominical, una mesa de Group Life, o servir a
+              dominical, una mesa de Life Groups, o servir a
               nuestros vecinos por todo Bonita Springs — estamos aquí para
               ayudar a las personas a conocer a Jesús y crecer para ser como Él.
             </p>
@@ -404,7 +404,7 @@ export default function HomeEs() {
             </h2>
             <ul className="mt-6 space-y-4">
               {[
-                ["9:45 AM", "Group Life — café en mano, Biblia abierta, conversación real. Termina a las 10:30."],
+                ["9:45 AM", "Life Groups — café en mano, Biblia abierta, conversación real. Termina a las 10:30."],
                 ["11:00 AM", "Adoración — cantos, oración y enseñanza bíblica (unos 75 minutos)."],
                 ["Ven tal como eres", "De sandalias o de gala — encajarás de cualquier manera."],
               ].map(([t, d]) => (

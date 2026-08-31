@@ -50,7 +50,7 @@ const calendar = {
       heading: "Trips & retreats",
       tint: "bg-gold-100",
       items: [
-        { date: "Nov 20 – 27, 2026", label: "Mission trip", detail: "Puebla, Mexico" },
+        { date: "Nov 20 – 27, 2026", label: "Mission trip", detail: "Puebla, Mexico — whole church" },
         { date: "Feb 12 – 15, 2027", label: "Winter retreat", detail: "Camp Crosspoint, GA" },
         { date: "Jun 12 – 18, 2027", label: "Mission trip", detail: "Bayamón, Puerto Rico" },
         { date: "Jun 28, 2027", label: "Student Life Kids Camp", detail: "SEU, Lakeland, FL" },
@@ -359,7 +359,7 @@ export default function Students() {
             <p className="mt-3 leading-relaxed text-sea-800/75">
               Student Life is led by Pastor Rick Futch and a team of
               background-checked leaders who love your kids and take the Bible
-              seriously. Students meet Sundays 9:45–10:30 AM during Group Life, and again Wednesday nights at 6.
+              seriously. Students meet Sundays 9:45–10:30 AM during Life Groups, and again Wednesday nights at 6.
               Questions? Call us at{" "}
               <a href="tel:+12399922952" className="font-semibold text-gold-600">
                 (239) 992-2952

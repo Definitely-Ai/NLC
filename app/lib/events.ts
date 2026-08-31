@@ -107,7 +107,7 @@ export const eventsEn: ChurchEvent[] = [
   },
   {
     id: "womens-naples-zoo",
-    title: "Women's Group Life · Naples Zoo",
+    title: "Women's Life Group · Naples Zoo",
     start: "2026-10-24",
     time: "Around 9:00 AM",
     where: "Naples Zoo",
@@ -151,10 +151,11 @@ export const eventsEn: ChurchEvent[] = [
   },
   {
     id: "student-mission-puebla",
-    title: "Student Mission Trip · Puebla, Mexico",
+    title: "Mission Trip · Puebla, Mexico",
     start: "2026-11-20",
     end: "2026-11-27",
-    audience: "students",
+    audience: "everyone",
+    text: "A church-wide mission trip — open to the whole church, not students only.",
   },
   {
     id: "yac-lights",
@@ -294,10 +295,11 @@ export const eventsEs: ChurchEvent[] = [
   },
   {
     id: "student-mission-puebla",
-    title: "Viaje Misionero de Estudiantes · Puebla, México",
+    title: "Viaje Misionero · Puebla, México",
     start: "2026-11-20",
     end: "2026-11-27",
-    audience: "students",
+    audience: "everyone",
+    text: "Un viaje misionero de toda la iglesia — no es solo para estudiantes.",
   },
   {
     id: "yac-lights",

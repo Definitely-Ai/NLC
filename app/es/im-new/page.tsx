@@ -29,7 +29,7 @@ const arrival: { when: string; title: string; text: string; icon: BrandIconName 
   },
   {
     when: "9:45 – 10:30 AM",
-    title: "Group Life",
+    title: "Life Groups",
     text: "Café, conversación y estudio bíblico en salones más pequeños, según la etapa de vida. Los grupos van antes del servicio, no después — y no venir tu primera semana está perfectamente bien.",
     icon: "groups",
   },
@@ -64,7 +64,7 @@ const faces = [
 
 const wednesday = [
   { time: "6:00 – 6:30 PM", label: "Cena en el gimnasio", note: "Todos comen, nadie cocina" },
-  { time: "6:00 PM", label: "Group Life", note: "Adultos" },
+  { time: "6:00 PM", label: "Life Groups", note: "Adultos" },
   { time: "6:00 PM", label: "Student Life", note: "6.º – 12.º grado" },
   { time: "6:00 – 8:00 PM", label: "Kidz Klub", note: "K – 5.º grado" },
 ];
@@ -95,12 +95,12 @@ const faqs = [
     a: "Hay bastante estacionamiento gratuito en 3971 Via Del Rey. Busca a nuestros anfitriones en la entrada — te indicarán a donde necesites ir.",
   },
   {
-    q: "¿Qué es Group Life?",
+    q: "¿Qué son los Life Groups?",
     a: "Antes de la adoración, de 9:45 a 10:30 AM, nos dividimos en grupos para café, conversación y estudio bíblico más profundo — y lo repetimos los miércoles a las 6 PM. Es la mejor manera de pasar de visitar a pertenecer.",
   },
   {
     q: "¿Qué pasa los miércoles por la noche?",
-    a: "Cena en el gimnasio a las 6:00, y luego cada quien a su salón: Group Life para adultos, Student Life para 6.º–12.º y Kidz Klub para K–5.º hasta las 8:00. Ven con hambre y trae a toda la familia.",
+    a: "Cena en el gimnasio a las 6:00, y luego cada quien a su salón: Life Groups para adultos, Student Life para 6.º–12.º y Kidz Klub para K–5.º hasta las 8:00. Ven con hambre y trae a toda la familia.",
   },
 ];
 
@@ -175,7 +175,7 @@ export default function ImNewEs() {
                     Domingos
                   </dt>
                   <dd className="mt-1 leading-relaxed text-sea-900">
-                    Group Life 9:45 – 10:30 AM
+                    Life Groups 9:45 – 10:30 AM
                     <br />
                     Adoración 11:00 AM
                   </dd>

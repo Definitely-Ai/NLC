@@ -15,7 +15,7 @@ export function generateStaticParams() {
 }
 
 const labels: GroupDetailLabels = {
-  kicker: "Group Life",
+  kicker: "Life Groups",
   back: "← Todos los grupos",
   when: "Cuándo se reúne",
   whoFor: "Para quién es",

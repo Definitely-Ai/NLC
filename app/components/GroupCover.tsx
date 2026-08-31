@@ -2,7 +2,7 @@ import FamilyMark, { familyMarks } from "./FamilyMark";
 import type { ArtMotif, Group } from "../lib/groups";
 
 /**
- * Cover art for a Group Life group.
+ * Cover art for a Life Group.
  *
  * Three tiers, in order: a group with flyer artwork in /public/groups shows the
  * photograph from behind the flyer's text (set `image`); a Family Life ministry

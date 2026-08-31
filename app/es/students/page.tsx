@@ -50,7 +50,7 @@ const calendar = {
       heading: "Viajes y retiros",
       tint: "bg-gold-100",
       items: [
-        { date: "20 – 27 nov 2026", label: "Viaje misionero", detail: "Puebla, México" },
+        { date: "20 – 27 nov 2026", label: "Viaje misionero", detail: "Puebla, México — toda la iglesia" },
         { date: "12 – 15 feb 2027", label: "Retiro de invierno", detail: "Camp Crosspoint, GA" },
         { date: "12 – 18 jun 2027", label: "Viaje misionero", detail: "Bayamón, Puerto Rico" },
         { date: "28 jun 2027", label: "Student Life Kids Camp", detail: "SEU, Lakeland, FL" },
@@ -356,7 +356,7 @@ export default function StudentsEs() {
               Vida Estudiantil está dirigida por el Pastor Rick Futch y un
               equipo de líderes con antecedentes verificados que aman a sus
               hijos y toman la Biblia en serio. Los estudiantes se reúnen los
-              domingos de 9:45 a 10:30 AM durante Group Life, y otra vez los miércoles a las 6. ¿Preguntas?
+              domingos de 9:45 a 10:30 AM durante Life Groups, y otra vez los miércoles a las 6. ¿Preguntas?
               Llámanos al{" "}
               <a href="tel:+12399922952" className="font-semibold text-gold-600">
                 (239) 992-2952

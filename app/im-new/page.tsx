@@ -29,7 +29,7 @@ const arrival: { when: string; title: string; text: string; icon: BrandIconName 
   },
   {
     when: "9:45 – 10:30 AM",
-    title: "Group Life",
+    title: "Life Groups",
     text: "Coffee, conversation and Bible study in smaller rooms, sorted by season of life. Groups come before the service, not after — and skipping your first week is completely fine.",
     icon: "groups",
   },
@@ -64,7 +64,7 @@ const faces = [
 
 const wednesday = [
   { time: "6:00 – 6:30 PM", label: "Dinner in the gym", note: "Everyone eats, nobody cooks" },
-  { time: "6:00 PM", label: "Group Life", note: "Adults" },
+  { time: "6:00 PM", label: "Life Groups", note: "Adults" },
   { time: "6:00 PM", label: "Student Life", note: "6th – 12th grade" },
   { time: "6:00 – 8:00 PM", label: "Kidz Klub", note: "K – 5th grade" },
 ];
@@ -95,12 +95,12 @@ const faqs = [
     a: "Plenty of free parking on-site at 3971 Via Del Rey. Look for our greeters at the entrance — they'll point you anywhere you need to go.",
   },
   {
-    q: "What is Group Life?",
+    q: "What are Life Groups?",
     a: "Before worship, from 9:45 to 10:30 AM, we break into groups for coffee, conversation, and deeper Bible study — and we do it again Wednesday nights at 6. It's the best way to move from visiting to belonging.",
   },
   {
     q: "What happens on Wednesday nights?",
-    a: "Dinner in the gym at 6:00, then everyone scatters: Group Life for adults, Student Life for 6th–12th, and Kidz Klub for K–5th until 8:00. Come hungry and bring the whole family.",
+    a: "Dinner in the gym at 6:00, then everyone scatters: Life Groups for adults, Student Life for 6th–12th, and Kidz Klub for K–5th until 8:00. Come hungry and bring the whole family.",
   },
 ];
 
@@ -175,7 +175,7 @@ export default function ImNew() {
                     Sundays
                   </dt>
                   <dd className="mt-1 leading-relaxed text-sea-900">
-                    Group Life 9:45 – 10:30 AM
+                    Life Groups 9:45 – 10:30 AM
                     <br />
                     Worship 11:00 AM
                   </dd>

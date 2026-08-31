@@ -57,15 +57,16 @@ components are shared and hold both languages in their `labels` objects; update 
   alias for gold — don't use it in new code.
 - **Ministry names come from the Family Life system, not from what feels natural in a
   sentence.** The correct names are **Family Life** (the umbrella), **Parent Life**,
-  **Little Life**, **Kidz Life**, **Student Life** and **Group Life**. Earlier copy said
-  "Kids Life" and "Life Groups"; the owner confirmed those were wrong. They are proper
+  **Little Life**, **Kidz Life**, **Student Life** and **Life Groups** (mark `group`,
+  initials **LG**). Earlier copy said "Kids Life" and "Group Life"; the owner confirmed
+  the group ministry is called **Life Groups**. They are proper
   nouns — they stay in English on the Spanish pages, exactly like Kidz Klub and YAC.
 - Each mark has a fixed badge, initials and colour in `app/components/FamilyMark.tsx`
   (Family = Warm Black square; Parent = Warm Black; Little = Shamrock; Kidz = Light Sea
-  Green; Student = Topaz; Group = Sapphire — all circles). Home-page ministry cards show
+  Green; Student = Topaz; Life Group = Sapphire, initials LG — all circles). Home-page ministry cards show
   the mark and carry its colour as a top rule; a group that sets `mark` in `groups.ts`
   uses it as its cover when it has no flyer photo.
-- **The `/life-groups` route keeps its URL even though the ministry is now Group Life** —
+- **The `/life-groups` route matches the ministry name, Life Groups** —
   the church's printed flyers send people to `nlcbonita.com/lifegroups`. Rename the
   display name, never that path.
 - ⚠ **Little Life and Parent Life have unconfirmed details.** They were added because the

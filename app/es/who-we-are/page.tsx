@@ -26,7 +26,7 @@ const pastors = [
     name: "Rick Futch",
     role: "Pastor Asociado · Adoración y Nueva Generación",
     photo: rickPhoto,
-    bio: "Llamado al ministerio vocacional mientras estudiaba en la Universidad de Miami, Rick aporta años de experiencia en jóvenes, adoración y misiones en Florida, Texas y Tennessee. También sirve con The Forerunner Group como líder de adoración y movilizador de misiones. Rick vive en Bonita Springs con su esposa Emily y sus tres hijos.",
+    bio: "Llamado al ministerio vocacional mientras estudiaba en la Universidad de Miami, Rick aporta años de experiencia en jóvenes, adoración y misiones en Florida, Texas y Tennessee. También sirve con The Forerunner Group como líder de adoración y movilizador de misiones. Rick vive en Bonita Springs con su esposa y sus dos hijos.",
   },
 ];
 

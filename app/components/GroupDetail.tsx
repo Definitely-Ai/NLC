@@ -4,7 +4,7 @@ import GroupCover from "./GroupCover";
 import { groupSignupForm, type Group } from "../lib/groups";
 
 export const groupDetailLabelsEn = {
-  kicker: "Group Life",
+  kicker: "Life Groups",
   back: "← All groups",
   when: "When it meets",
   whoFor: "Who it's for",

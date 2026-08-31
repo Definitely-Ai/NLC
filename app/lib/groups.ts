@@ -2,9 +2,9 @@ import type { BrandIconName } from "../components/BrandIcon";
 import type { FamilyMarkName } from "../components/FamilyMark";
 
 /**
- * Every Group Life at New Life, in both languages.
+ * Every Life Group at New Life, in both languages.
  *
- * Kidz Life and Student Life are Group Life too — they just meet in their own
+ * Kidz Life and Student Life are Life Groups too — they just meet in their own
  * rooms. Keeping all of them in one file is what stops the EN and ES group
  * lists from drifting apart; preflight can only catch missing *pages*.
  *
@@ -345,7 +345,7 @@ export const groupsEn: Group[] = [
     text: "Real questions, loud worship, and food — the Acts 2 formula. Middle and high schoolers, Sunday mornings and Wednesday nights, led by people who take both the Bible and teenagers seriously.",
     about: [
       "Job asked hard questions. Thomas doubted to Jesus' face. David wrote entire psalms complaining. Your questions are welcome here — we open the Bible and actually deal with them.",
-      "Student Life meets twice a week: Sunday mornings with the rest of the Group Life, and again Wednesday nights. Add mission trips, a winter retreat, and Sunday Night Thang, and there is always something next on the calendar.",
+      "Student Life meets twice a week: Sunday mornings with the rest of the Life Groups, and again Wednesday nights. Add mission trips, a winter retreat, and Sunday Night Thang, and there is always something next on the calendar.",
     ],
     expect: [
       "Come as you are — flip-flops are fine.",
@@ -477,13 +477,17 @@ export const groupsEn: Group[] = [
     ...shared.women,
     name: "Women's Ministry",
     who: "Women of all ages",
-    times: [{ day: "ask", label: "Ask us for the next start date" }],
+    times: [
+      { day: "sunday", label: "Sundays · 9:45 AM", where: "Classroom B", note: "Rooted class" },
+      { day: "ask", label: "Mondays & Fridays · 9:30 AM", where: "Classroom B", note: "Ladies' gathering" },
+    ],
     text: "Bible study, honest prayer, and friendship for every season — coffee always included.",
     about: [
       "Mary went to Elizabeth's house first. Before the shepherds, before the wise men, before anyone else believed her — she found the one woman who would understand, and stayed three months. Some things you can only walk through with someone who has been there.",
       "The women of New Life gather for Bible study, honest prayer, and the kind of friendship that outlasts a season. Newly married, thirty years in, raising toddlers, raising nobody, brand new to Bonita or here your whole life — the door is the same width for all of it.",
       "It is not only Bible study, either. The group gets out of the building: an early morning at the Naples Zoo in October is next on the calendar.",
-      "Studies start through the year rather than running continuously — ask us and we will tell you what is next and when.",
+      "The Rooted class meets Sunday mornings at 9:45 in Classroom B, and the ladies gather again Mondays and Fridays at 9:30 AM in Classroom B.",
+      "Other studies start through the year rather than running continuously — ask us and we will tell you what is next and when.",
     ],
     expect: [
       "Coffee. Obviously.",
@@ -496,13 +500,15 @@ export const groupsEn: Group[] = [
     ...shared.men,
     name: "Men's Ministry",
     who: "Men of all ages",
-    times: [{ day: "ask", label: "Ask us for the next start date" }],
+    times: [
+      { day: "ask", label: "2nd & 4th Tuesdays", note: "Call (239) 992-2952 for more information" },
+    ],
     text: "Iron sharpens iron (Proverbs 27:17) — and so does breakfast. Men around the Word and honest conversation.",
     about: [
       "Most men will tell you they are fine. Proverbs 27:17 says iron sharpens iron, which is a way of saying that nobody gets sharper alone — and that the sharpening involves some friction.",
       "The men of New Life gather around the Word and around honest conversation about what following Christ actually looks like this week: at work, at home, with your kids, with your temper, with your phone. Nobody is performing, because everyone in the room already knows better.",
       "If \"small group\" is a phrase that makes you want to stay home, start with the breakfast. Bring a friend and say nothing the whole time if you want. It counts.",
-      "Studies and breakfasts start through the year rather than running continuously — ask us what is next.",
+      "The men meet every second and fourth Tuesday — call the church office at (239) 992-2952 for more information.",
     ],
     expect: [
       "Yes, there's bacon.",
@@ -576,7 +582,7 @@ export const groupsEs: Group[] = [
     text: "Preguntas reales, adoración a todo volumen y comida — la fórmula de Hechos 2. Jóvenes de secundaria y preparatoria, domingos por la mañana y miércoles por la noche.",
     about: [
       "Job hizo preguntas difíciles. Tomás dudó frente a Jesús. David escribió salmos enteros quejándose. Tus preguntas son bienvenidas aquí — abrimos la Biblia y de verdad las enfrentamos.",
-      "Student Life se reúne dos veces por semana: los domingos por la mañana con los demás Group Life, y otra vez los miércoles por la noche. Súmale viajes misioneros, un retiro de invierno y el Sunday Night Thang, y siempre hay algo próximo en el calendario.",
+      "Student Life se reúne dos veces por semana: los domingos por la mañana con los demás Life Groups, y otra vez los miércoles por la noche. Súmale viajes misioneros, un retiro de invierno y el Sunday Night Thang, y siempre hay algo próximo en el calendario.",
     ],
     expect: [
       "Ven como estés — las chanclas están bien.",
@@ -708,13 +714,17 @@ export const groupsEs: Group[] = [
     ...shared.women,
     name: "Ministerio de Mujeres",
     who: "Mujeres de todas las edades",
-    times: [{ day: "ask", label: "Pregúntanos por la próxima fecha de inicio" }],
+    times: [
+      { day: "sunday", label: "Domingos · 9:45 AM", where: "Salón B", note: "Clase Rooted" },
+      { day: "ask", label: "Lunes y viernes · 9:30 AM", where: "Salón B", note: "Reunión de damas" },
+    ],
     text: "Estudio bíblico, oración honesta y amistad para cada temporada — el café siempre incluido.",
     about: [
       "María fue primero a casa de Elisabet. Antes de los pastores, antes de los magos, antes de que nadie más le creyera — buscó a la única mujer que iba a entenderla, y se quedó tres meses. Hay cosas que solo se caminan con alguien que ya pasó por ahí.",
       "Las mujeres de New Life se reúnen para estudio bíblico, oración honesta y el tipo de amistad que sobrevive a una temporada. Recién casada, treinta años de matrimonio, criando niños pequeños, sin criar a nadie, nueva en Bonita o de aquí de toda la vida — la puerta es igual de ancha para todas.",
       "Y no es solo estudio bíblico: el grupo también sale. Una mañana temprano en el zoológico de Naples en octubre es lo próximo en el calendario.",
-      "Los estudios comienzan a lo largo del año en vez de correr sin parar — pregúntanos y te decimos cuál sigue y cuándo.",
+      "La clase Rooted se reúne los domingos por la mañana a las 9:45 en el Salón B, y las damas se reúnen otra vez los lunes y viernes a las 9:30 AM en el Salón B.",
+      "Los demás estudios comienzan a lo largo del año en vez de correr sin parar — pregúntanos y te decimos cuál sigue y cuándo.",
     ],
     expect: [
       "Café. Obviamente.",
@@ -727,13 +737,15 @@ export const groupsEs: Group[] = [
     ...shared.men,
     name: "Ministerio de Hombres",
     who: "Hombres de todas las edades",
-    times: [{ day: "ask", label: "Pregúntanos por la próxima fecha de inicio" }],
+    times: [
+      { day: "ask", label: "2.º y 4.º martes de cada mes", note: "Llama al (239) 992-2952 para más información" },
+    ],
     text: "El hierro afila al hierro (Proverbios 27:17) — y el desayuno también. Hombres alrededor de la Palabra y de la conversación honesta.",
     about: [
       "Casi todos los hombres te dirán que están bien. Proverbios 27:17 dice que el hierro afila al hierro, que es una forma de decir que nadie se afila solo — y que afilarse implica algo de fricción.",
       "Los hombres de New Life se reúnen alrededor de la Palabra y de conversaciones honestas sobre lo que seguir a Cristo significa de verdad esta semana: en el trabajo, en la casa, con tus hijos, con tu carácter, con tu teléfono. Nadie está actuando, porque todos en la sala ya se conocen demasiado bien.",
       'Si "grupo pequeño" es una frase que te dan ganas de quedarte en casa, empieza por el desayuno. Trae a un amigo y no digas nada en toda la mañana si quieres. Igual cuenta.',
-      "Los estudios y desayunos comienzan a lo largo del año en vez de correr sin parar — pregúntanos qué sigue.",
+      "Los hombres se reúnen cada segundo y cuarto martes del mes — llama a la oficina de la iglesia al (239) 992-2952 para más información.",
     ],
     expect: [
       "Sí, hay tocino.",

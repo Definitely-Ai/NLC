@@ -61,7 +61,7 @@ const routePairs = [
   },
 ] as const;
 
-/** Each Group Life page, in both languages. */
+/** Each Life Group page, in both languages. */
 const groupPairs = groupPageSlugs.map((slug) => ({
   en: `/life-groups/${slug}`,
   es: `/es/life-groups/${slug}`,

@@ -8,7 +8,7 @@ import jamesPhoto from "../public/team/james.jpg";
 export const metadata = createPageMetadata({
   title: "New Life Church | Bonita Springs, FL",
   description:
-    "We Love Bonita. New Life Church exists to make disciples of Jesus Christ in Bonita and beyond. Join us Sundays — Group Life at 9:45 AM, Worship at 11:00 AM.",
+    "We Love Bonita. New Life Church exists to make disciples of Jesus Christ in Bonita and beyond. Join us Sundays — Life Groups at 9:45 AM, Worship at 11:00 AM.",
   path: "/",
   locale: "en",
 });
@@ -47,7 +47,7 @@ const ministries: Array<{
     mark: "student",
   },
   {
-    title: "Group Life",
+    title: "Life Groups",
     text: "Sundays 9:45–10:30 AM and Wednesdays at 6 PM — where the sermon becomes a conversation and rows become relationships.",
     icon: "groups",
     accent: "bg-sapphire-500",
@@ -137,7 +137,7 @@ export default function Home() {
                 Sundays
               </p>
               <p className="mt-0.5 font-display text-xl text-sea-900">
-                Group Life 9:45 AM · Worship 11:00 AM
+                Life Groups 9:45 AM · Worship 11:00 AM
               </p>
             </div>
             <div className="hidden h-10 w-px bg-sea-100 sm:block" />
@@ -196,7 +196,7 @@ export default function Home() {
             </p>
             <p className="mt-5 leading-relaxed text-sea-800/80">
               Everything we do flows from that one mission. Whether it&apos;s
-              Sunday worship, a Group Life table, or serving our
+              Sunday worship, a Life Group table, or serving our
               neighbors across Bonita Springs — we&apos;re here to help people
               know Jesus and grow to be like Him.
             </p>
@@ -412,7 +412,7 @@ export default function Home() {
             </h2>
             <ul className="mt-6 space-y-4">
               {[
-                ["9:45 AM", "Group Life — coffee in hand, Bible open, real conversation. Wraps at 10:30."],
+                ["9:45 AM", "Life Groups — coffee in hand, Bible open, real conversation. Wraps at 10:30."],
                 ["11:00 AM", "Worship — singing, prayer, and Bible teaching (about 75 minutes)."],
                 ["Come as you are", "Flip-flops or Sunday best — you'll fit right in either way."],
               ].map(([t, d]) => (

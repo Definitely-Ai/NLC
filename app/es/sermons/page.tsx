@@ -102,7 +102,7 @@ export default function SermonsEs() {
                   @nlcbonita en Instagram
                 </p>
                 <p className="mt-2 text-white/85">
-                  Fotos de los domingos, Group Life y todo lo de Amamos a
+                  Fotos de los domingos, Life Groups y todo lo de Amamos a
                   Bonita — síguenos y saluda.
                 </p>
                 <p className="mt-4 font-semibold underline-offset-4 group-hover:underline">
