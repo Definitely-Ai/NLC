@@ -25,7 +25,9 @@ const churchJsonLd = {
   url: "https://nlc-rust.vercel.app",
   description:
     "New Life Church exists to make disciples of Jesus Christ in Bonita and beyond.",
-  logo: "https://nlc-rust.vercel.app/icon.svg",
+  alternateName: ["New Life Church Bonita", "NLC Bonita Springs", "NLC Bonita"],
+  slogan: "We Love Bonita",
+  logo: "https://nlc-rust.vercel.app/icons/app/icon-512.png",
   image: "https://nlc-rust.vercel.app/opengraph-image",
   telephone: "+1-239-992-2952",
   email: "communications@nlcbonita.com",
@@ -43,6 +45,69 @@ const churchJsonLd = {
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"],
       opens: "09:00",
       closes: "16:00",
+    },
+  ],
+  hasMap:
+    "https://www.google.com/maps/search/?api=1&query=3971+Via+Del+Rey,+Bonita+Springs,+FL+34134",
+  areaServed: [
+    { "@type": "City", name: "Bonita Springs" },
+    { "@type": "City", name: "Estero" },
+    { "@type": "City", name: "Naples" },
+    { "@type": "City", name: "Fort Myers" },
+  ],
+  knowsLanguage: ["en-US", "es-US"],
+  // The weekly rhythm, so search and answer engines can quote service times
+  // without having to parse the page copy.
+  event: [
+    {
+      "@type": "Event",
+      name: "Life Groups",
+      description:
+        "Life Groups for every age meet before Sunday worship, from 9:45 to 10:30 AM.",
+      eventSchedule: {
+        "@type": "Schedule",
+        byDay: "https://schema.org/Sunday",
+        startTime: "09:45",
+        endTime: "10:30",
+        repeatFrequency: "P1W",
+        scheduleTimezone: "America/New_York",
+      },
+      location: { "@id": "https://nlc-rust.vercel.app/#church" },
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      isAccessibleForFree: true,
+    },
+    {
+      "@type": "Event",
+      name: "Sunday Worship",
+      description:
+        "Sunday worship service at New Life Church, 11:00 AM, following Life Groups.",
+      eventSchedule: {
+        "@type": "Schedule",
+        byDay: "https://schema.org/Sunday",
+        startTime: "11:00",
+        repeatFrequency: "P1W",
+        scheduleTimezone: "America/New_York",
+      },
+      location: { "@id": "https://nlc-rust.vercel.app/#church" },
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      isAccessibleForFree: true,
+    },
+    {
+      "@type": "Event",
+      name: "Wednesday Night at New Life",
+      description:
+        "A family-friendly dinner in the gym from 6:00 to 6:30 PM, then Life Groups for adults at 6:00 PM, Student Life for 6th–12th grade at 6:00 PM, and Kidz Klub for K–5th grade from 6:00 to 8:00 PM. The church runs a bus for K–12 students across Bonita — call (239) 992-2952 for pickup.",
+      eventSchedule: {
+        "@type": "Schedule",
+        byDay: "https://schema.org/Wednesday",
+        startTime: "18:00",
+        endTime: "20:00",
+        repeatFrequency: "P1W",
+        scheduleTimezone: "America/New_York",
+      },
+      location: { "@id": "https://nlc-rust.vercel.app/#church" },
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      isAccessibleForFree: true,
     },
   ],
   sameAs: [
