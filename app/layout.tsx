@@ -125,6 +125,11 @@ export const metadata: Metadata = {
   },
   description:
     "We Love Bonita. New Life Church exists to make disciples of Jesus Christ in Bonita and beyond. Join us Sundays — Life Groups at 9:45 AM, Worship at 11:00 AM. 3971 Via Del Rey, Bonita Springs, FL.",
+  // Google Search Console. The HTML file in /public verifies the property too;
+  // keeping both means one can be lost without dropping verification.
+  verification: {
+    google: "google9a82afcd12e042b7.html",
+  },
   openGraph: {
     title: "New Life Church | Bonita Springs, FL",
     description:
