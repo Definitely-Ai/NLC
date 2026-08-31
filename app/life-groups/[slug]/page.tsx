@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import GroupDetail, {
-  groupDetailLabelsEn,
-} from "../../components/GroupDetail";
+import GroupDetail, { groupDetailLabelsEn } from "../../components/GroupDetail";
+import KidsPage from "../../components/KidsPage";
+import { kidsCopyEn } from "../../lib/kidsCopy";
 import { createPageMetadata } from "../../lib/metadata";
 import {
   findGroup,
@@ -145,7 +145,17 @@ export default async function GroupPage({
           __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <GroupDetail group={group} labels={groupDetailLabelsEn} otherGroups={others} />
+      {/* Kidz Life keeps this URL and its structured data, but gets its own
+          layout; every other group still renders GroupDetail. */}
+      {group.slug === "kids-life" ? (
+        <KidsPage copy={kidsCopyEn} />
+      ) : (
+        <GroupDetail
+          group={group}
+          labels={groupDetailLabelsEn}
+          otherGroups={others}
+        />
+      )}
     </>
   );
 }

@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import GroupDetail, {
   type GroupDetailLabels,
 } from "../../../components/GroupDetail";
+import KidsPage from "../../../components/KidsPage";
+import { kidsCopyEs } from "../../../lib/kidsCopy";
 import { createPageMetadata } from "../../../lib/metadata";
 import {
   findGroup,
@@ -140,7 +142,12 @@ export default async function GroupPageEs({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Inicio", item: `${siteUrl}/es` },
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Inicio",
+        item: `${siteUrl}/es`,
+      },
       {
         "@type": "ListItem",
         position: 2,
@@ -165,12 +172,18 @@ export default async function GroupPageEs({
           __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <GroupDetail
-        group={group}
-        labels={labels}
-        locale="es"
-        otherGroups={others}
-      />
+      {/* Kidz Life keeps this URL and its structured data, but gets its own
+          layout; every other group still renders GroupDetail. */}
+      {group.slug === "kids-life" ? (
+        <KidsPage copy={kidsCopyEs} />
+      ) : (
+        <GroupDetail
+          group={group}
+          labels={labels}
+          locale="es"
+          otherGroups={others}
+        />
+      )}
     </>
   );
 }
