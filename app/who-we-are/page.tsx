@@ -8,12 +8,41 @@ import jamesPhoto from "../../public/team/james.jpg";
 import rickPhoto from "../../public/team/rick.jpg";
 
 export const metadata = createPageMetadata({
-  title: "Who We Are",
+  title: "Who We Are | New Life Church Bonita Springs",
   description:
-    "Meet the pastors and team of New Life Church Bonita Springs, and learn about our mission to make disciples of Jesus Christ in Bonita and beyond.",
+    "Meet Pastor James Julian and Pastor Rick Futch of New Life Church, Bonita Springs, FL — our mission, our team, and what shapes this church family at 3971 Via Del Rey.",
   path: "/who-we-are",
   locale: "en",
 });
+
+const aboutJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://nlc-rust.vercel.app/who-we-are#webpage",
+      url: "https://nlc-rust.vercel.app/who-we-are",
+      name: "Who We Are | New Life Church Bonita Springs",
+      inLanguage: "en-US",
+      isPartOf: { "@id": "https://nlc-rust.vercel.app/#church" },
+      about: { "@id": "https://nlc-rust.vercel.app/#church" },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://nlc-rust.vercel.app/who-we-are#james-julian",
+      name: "James Julian",
+      jobTitle: "Senior Pastor",
+      worksFor: { "@id": "https://nlc-rust.vercel.app/#church" },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://nlc-rust.vercel.app/who-we-are#rick-futch",
+      name: "Rick Futch",
+      jobTitle: "Associate Pastor, Worship & Next Gen",
+      worksFor: { "@id": "https://nlc-rust.vercel.app/#church" },
+    },
+  ],
+};
 
 const pastors = [
   {
@@ -61,11 +90,29 @@ const values = [
 export default function WhoWeAre() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(aboutJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         kicker="Who We Are"
         title="A church family on mission."
         subtitle="Our mission is to make disciples of Jesus Christ in Bonita and beyond — helping people love God wholeheartedly, learn His Word faithfully, and live for His glory every day. (Colossians 1:28)"
       />
+
+      <section className="mx-auto max-w-6xl px-5 pt-10">
+        <p className="leading-relaxed text-sea-800/80">
+          New Life Church meets at 3971 Via Del Rey, Bonita Springs, FL, with
+          Life Groups Sundays at 9:45 AM and Worship at 11:00 AM. This site is
+          written in English and Spanish — visit our{" "}
+          <Link href="/es/who-we-are" className="font-semibold text-gold-600 hover:text-gold-500">
+            Spanish-language page
+          </Link>{" "}
+          for Nueva Vida en español.
+        </p>
+      </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20">
         <h2 className="font-display text-3xl font-semibold text-sea-900">

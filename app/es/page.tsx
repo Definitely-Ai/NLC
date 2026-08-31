@@ -7,12 +7,39 @@ import { createPageMetadata } from "../lib/metadata";
 import jamesPhoto from "../../public/team/james.jpg";
 
 export const metadata = createPageMetadata({
-  title: "Nueva Vida | Iglesia en Bonita Springs, FL",
+  title: "Iglesia en Bonita Springs, FL | Domingos 9:45 y 11 AM",
   description:
-    "Amamos a Bonita. New Life Church existe para hacer discípulos de Jesucristo en Bonita y más allá. Domingos — Life Groups 9:45 AM, Adoración 11:00 AM.",
+    "New Life Church en Bonita Springs, FL: domingos Life Groups 9:45–10:30 AM y Adoración 11:00 AM, en 3971 Via Del Rey. Sitio en inglés y español. Ven tal como eres."
+      ,
   path: "/es",
   locale: "es",
 });
+
+const homeJsonLdEs = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nlc-rust.vercel.app/es#webpage",
+      url: "https://nlc-rust.vercel.app/es",
+      name: "Iglesia en Bonita Springs, FL | Domingos 9:45 y 11 AM",
+      inLanguage: "es-US",
+      isPartOf: { "@id": "https://nlc-rust.vercel.app/#church" },
+      about: { "@id": "https://nlc-rust.vercel.app/#church" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Inicio",
+          item: "https://nlc-rust.vercel.app/es",
+        },
+      ],
+    },
+  ],
+};
 
 /**
  * Los ministerios, en orden Family Life. Los cinco que llevan una marca Family
@@ -84,6 +111,12 @@ const ministries: Array<{
 export default function HomeEs() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeJsonLdEs).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="relative flex min-h-[88vh] items-center overflow-hidden">
         <div
           className="absolute inset-0"
@@ -202,6 +235,14 @@ export default function HomeEs() {
               dominical, una mesa de Life Groups, o servir a
               nuestros vecinos por todo Bonita Springs — estamos aquí para
               ayudar a las personas a conocer a Jesús y crecer para ser como Él.
+            </p>
+            <p className="mt-5 leading-relaxed text-sea-800/80">
+              Nos reunimos en 3971 Via Del Rey, Bonita Springs, FL, y también
+              ofrecemos servicios en inglés — visita{" "}
+              <Link href="/" className="font-semibold text-gold-600 hover:text-gold-500">
+                nlc-rust.vercel.app
+              </Link>{" "}
+              para New Life Church in English.
             </p>
             <Link
               href="/es/who-we-are"

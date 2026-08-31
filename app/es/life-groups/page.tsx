@@ -7,10 +7,13 @@ import PageHero from "../../components/PageHero";
 import { createPageMetadata } from "../../lib/metadata";
 import {
   busMinistry,
+  groupHref,
   groupSignupForm,
   groupsEs,
   wednesdayDinner,
 } from "../../lib/groups";
+
+const siteUrl = "https://nlc-rust.vercel.app";
 
 export const metadata = createPageMetadata({
   title: "Life Groups",
@@ -70,9 +73,48 @@ const dinner = wednesdayDinner.es;
 const bus = busMinistry.es;
 const signUp = groupSignupForm.es;
 
+const itemListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Life Groups en New Life Church Bonita Springs",
+  inLanguage: "es-US",
+  itemListElement: groupsEs.map((g, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: g.name,
+    url: `${siteUrl}${groupHref(g, "es")}`,
+  })),
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: `${siteUrl}/es` },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Life Groups",
+      item: `${siteUrl}/es/life-groups`,
+    },
+  ],
+};
+
 export default function LifeGroupsEs() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(itemListJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         kicker="Life Groups"
         title="Encuentra a tu gente."

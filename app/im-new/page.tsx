@@ -9,9 +9,9 @@ import jamesPhoto from "../../public/team/james.jpg";
 import rickPhoto from "../../public/team/rick.jpg";
 
 export const metadata = createPageMetadata({
-  title: "I'm New",
+  title: "Plan Your Visit",
   description:
-    "Planning your first visit to New Life Church Bonita Springs? Here's everything you need to know — service times, what to expect, kids programs, and directions.",
+    "Planning your first visit? Church near me in Bonita Springs, FL — Sunday Life Groups 9:45 AM, Worship 11:00 AM, what to expect and what to wear. 3971 Via Del Rey, (239) 992-2952.",
   path: "/im-new",
   locale: "en",
 });
@@ -100,13 +100,58 @@ const faqs = [
   },
   {
     q: "What happens on Wednesday nights?",
-    a: "Dinner in the gym at 6:00, then everyone scatters: Life Groups for adults, Student Life for 6th–12th, and Kidz Klub for K–5th until 8:00. Come hungry and bring the whole family.",
+    a: "A family-friendly dinner in the gym runs 6:00–6:30 PM, then everyone scatters: Life Groups for adults at 6:00 PM, Student Life (6th–12th) at 6:00 PM, and Kidz Klub (K–5th) 6:00–8:00 PM. The church buses K–12 students across Bonita on Wednesday nights — call (239) 992-2952 for pickup. Come hungry and bring the whole family.",
   },
 ];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "en-US",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: f.a,
+    },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://nlc-rust.vercel.app/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "I'm New",
+      item: "https://nlc-rust.vercel.app/im-new",
+    },
+  ],
+};
 
 export default function ImNew() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         kicker="I'm New"
         title="We'll save you a seat."

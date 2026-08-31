@@ -3,20 +3,59 @@ import PageHero from "../../components/PageHero";
 import { createPageMetadata } from "../../lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Servicios y Sermones",
+  title: "Sermones y Servicios — Míralos en Línea",
   description:
-    "Mira los sermones de New Life Church Bonita Springs en YouTube. Enseñanza bíblica fiel, versículo por versículo, cada domingo a las 11:00 AM.",
+    "Mira gratis los sermones de New Life Church Bonita Springs en YouTube — enseñanza bíblica versículo por versículo, el mensaje más reciente primero. Únete en persona los domingos a las 11:00 AM.",
   path: "/es/sermons",
   locale: "es",
 });
 
+const sermonsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      name: "Servicios y Sermones",
+      description:
+        "La biblioteca de sermones de New Life Church Bonita Springs — enseñanza bíblica versículo por versículo, disponible gratis en YouTube, con el mensaje más reciente siempre primero.",
+      url: "https://nlc-rust.vercel.app/es/sermons",
+      inLanguage: "es-US",
+      isPartOf: { "@id": "https://nlc-rust.vercel.app/#church" },
+      publisher: { "@id": "https://nlc-rust.vercel.app/#church" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Inicio",
+          item: "https://nlc-rust.vercel.app/es",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Servicios y Sermones",
+          item: "https://nlc-rust.vercel.app/es/sermons",
+        },
+      ],
+    },
+  ],
+};
+
 export default function SermonsEs() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(sermonsJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         kicker="Servicios y Sermones"
         title="La Palabra, enseñada fielmente."
-        subtitle="¿Te perdiste un domingo, o quieres conocernos antes de visitar? Cada sermón está disponible en línea — enseñanza versículo por versículo a través de los libros de la Biblia."
+        subtitle="¿Te perdiste un domingo, o quieres conocernos antes de visitar? Cada sermón está disponible gratis en línea en youtube.com/@NLCBonita — enseñanza versículo por versículo, el mensaje más reciente primero."
       />
 
       <section className="mx-auto max-w-6xl px-5 py-20">

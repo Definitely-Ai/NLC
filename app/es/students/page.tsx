@@ -3,12 +3,80 @@ import BrandIcon, { type BrandIconName } from "../../components/BrandIcon";
 import { createPageMetadata } from "../../lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Vida Estudiantil",
+  title: "Student Life — Grupo de Jóvenes Bonita Springs",
   description:
-    "Vida Estudiantil en New Life Church Bonita Springs — jóvenes de secundaria y preparatoria creciendo en fe, amistad y diversión. Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM, con música de adoración que querrás en repetición.",
+    "Student Life es nuestro ministerio de jóvenes de 6.º a 12.º grado en New Life Church Bonita Springs. Domingos 9:45–10:30 AM y miércoles 6 PM, con autobús K–12 por Bonita — llama al (239) 992-2952.",
   path: "/es/students",
   locale: "es",
 });
+
+const studentsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalEvent",
+      name: "Student Life — Domingo",
+      description:
+        "Student Life, el ministerio de New Life Church para estudiantes de 6.º a 12.º grado, se reúne los domingos durante Life Groups.",
+      eventSchedule: {
+        "@type": "Schedule",
+        repeatFrequency: "P1W",
+        scheduleTimezone: "America/New_York",
+        byDay: "https://schema.org/Sunday",
+        startTime: "09:45",
+        endTime: "10:30",
+      },
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      location: { "@id": "https://nlc-rust.vercel.app/#church" },
+      organizer: { "@id": "https://nlc-rust.vercel.app/#church" },
+      audience: {
+        "@type": "Audience",
+        audienceType: "estudiantes de 6.º a 12.º grado",
+      },
+      inLanguage: "es-US",
+    },
+    {
+      "@type": "EducationalEvent",
+      name: "Student Life — Miércoles",
+      description:
+        "Student Life se reúne los miércoles por la noche después de una cena familiar en el gimnasio; un autobús K–12 recorre Bonita para los estudiantes que necesitan transporte.",
+      eventSchedule: {
+        "@type": "Schedule",
+        repeatFrequency: "P1W",
+        scheduleTimezone: "America/New_York",
+        byDay: "https://schema.org/Wednesday",
+        startTime: "18:00",
+      },
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      location: { "@id": "https://nlc-rust.vercel.app/#church" },
+      organizer: { "@id": "https://nlc-rust.vercel.app/#church" },
+      audience: {
+        "@type": "Audience",
+        audienceType: "estudiantes de 6.º a 12.º grado",
+      },
+      inLanguage: "es-US",
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Inicio",
+          item: "https://nlc-rust.vercel.app/es",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Vida Estudiantil",
+          item: "https://nlc-rust.vercel.app/es/students",
+        },
+      ],
+    },
+  ],
+};
 
 const vibes: Array<{
   icon: BrandIconName;
@@ -88,6 +156,12 @@ const calendar = {
 export default function StudentsEs() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(studentsJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="relative flex min-h-[70vh] items-center overflow-hidden">
         <div
           className="absolute inset-0"
@@ -108,6 +182,13 @@ export default function StudentsEs() {
           <p className="animate-fade-up delay-200 mt-6 max-w-xl text-xl leading-relaxed text-sea-50/90">
             Fe, amigos y comida — la iglesia primitiva descubrió esa
             combinación en Hechos 2. Domingos de 9:45 a 10:30 AM y miércoles a las 6 PM.
+          </p>
+          <p className="animate-fade-up delay-200 mt-3 max-w-xl text-base leading-relaxed text-sea-50/75">
+            Student Life es el ministerio de New Life Church para estudiantes
+            de 6.º a 12.º grado en Bonita Springs. Se reúne los domingos de
+            9:45 a 10:30 AM durante Life Groups y los miércoles a las 6:00 PM,
+            y un autobús de la iglesia recorre Bonita llevando estudiantes de
+            K a 12.º los miércoles por la noche.
           </p>
           <div className="animate-fade-up delay-300 mt-8 flex flex-wrap gap-4">
             <Link

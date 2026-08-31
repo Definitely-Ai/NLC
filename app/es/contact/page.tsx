@@ -2,16 +2,55 @@ import PageHero from "../../components/PageHero";
 import { createPageMetadata } from "../../lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Contacto",
+  title: "Contáctanos",
   description:
-    "Contacta a New Life Church Bonita Springs — 3971 Via Del Rey, Bonita Springs, FL 34134. Llama al (239) 992-2952 o escribe a communications@nlcbonita.com.",
+    "Contacta a New Life Church en Bonita Springs, FL — 3971 Via Del Rey, 34134. Llama al (239) 992-2952 o escribe a communications@nlcbonita.com. Oficina lun–jue, 9 AM–4 PM.",
   path: "/es/contact",
   locale: "es",
 });
 
+const contactJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  inLanguage: "es-US",
+  name: "Contacta a New Life Church Bonita Springs",
+  about: { "@id": "https://nlc-rust.vercel.app/#church" },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Inicio",
+      item: "https://nlc-rust.vercel.app/es",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Contacto",
+      item: "https://nlc-rust.vercel.app/es/contact",
+    },
+  ],
+};
+
 export default function ContactEs() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(contactJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         kicker="Contacto"
         title="Nos encantaría saber de ti."

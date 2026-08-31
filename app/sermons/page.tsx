@@ -3,20 +3,59 @@ import PageHero from "../components/PageHero";
 import { createPageMetadata } from "../lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Services & Sermons",
+  title: "Sermons & Services — Watch Online",
   description:
-    "Watch sermons from New Life Church Bonita Springs on YouTube. Faithful, verse-by-verse Bible teaching every Sunday at 11:00 AM.",
+    "Watch New Life Church Bonita Springs sermons free on YouTube — verse-by-verse Bible teaching, newest message first. Join in person Sundays at 11:00 AM, 3971 Via Del Rey, Bonita Springs, FL.",
   path: "/sermons",
   locale: "en",
 });
 
+const sermonsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      name: "Services & Sermons",
+      description:
+        "New Life Church Bonita Springs' sermon library — verse-by-verse Bible teaching, watchable free on YouTube, with the newest message always playing first.",
+      url: "https://nlc-rust.vercel.app/sermons",
+      inLanguage: "en-US",
+      isPartOf: { "@id": "https://nlc-rust.vercel.app/#church" },
+      publisher: { "@id": "https://nlc-rust.vercel.app/#church" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://nlc-rust.vercel.app/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Services & Sermons",
+          item: "https://nlc-rust.vercel.app/sermons",
+        },
+      ],
+    },
+  ],
+};
+
 export default function Sermons() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(sermonsJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         kicker="Services & Sermons"
         title="The Word, taught faithfully."
-        subtitle="Missed a Sunday, or want a preview before you visit? Every sermon is available online — verse-by-verse teaching through books of the Bible."
+        subtitle="Missed a Sunday, or want a preview before you visit? Every sermon is available online, free, at youtube.com/@NLCBonita — verse-by-verse teaching through books of the Bible, newest message first."
       />
 
       <section className="mx-auto max-w-6xl px-5 py-20">

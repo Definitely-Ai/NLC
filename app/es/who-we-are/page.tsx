@@ -8,12 +8,41 @@ import jamesPhoto from "../../../public/team/james.jpg";
 import rickPhoto from "../../../public/team/rick.jpg";
 
 export const metadata = createPageMetadata({
-  title: "Quiénes Somos",
+  title: "Quiénes Somos | New Life Church Bonita Springs",
   description:
-    "Conoce a los pastores y al equipo de New Life Church Bonita Springs, y nuestra misión de hacer discípulos de Jesucristo en Bonita y más allá.",
+    "Conoce al Pastor James Julian y al Pastor Rick Futch de New Life Church en Bonita Springs, FL — nuestra misión, nuestro equipo y lo que nos define, en 3971 Via Del Rey.",
   path: "/es/who-we-are",
   locale: "es",
 });
+
+const aboutJsonLdEs = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://nlc-rust.vercel.app/es/who-we-are#webpage",
+      url: "https://nlc-rust.vercel.app/es/who-we-are",
+      name: "Quiénes Somos | New Life Church Bonita Springs",
+      inLanguage: "es-US",
+      isPartOf: { "@id": "https://nlc-rust.vercel.app/#church" },
+      about: { "@id": "https://nlc-rust.vercel.app/#church" },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://nlc-rust.vercel.app/es/who-we-are#james-julian",
+      name: "James Julian",
+      jobTitle: "Pastor Principal",
+      worksFor: { "@id": "https://nlc-rust.vercel.app/#church" },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://nlc-rust.vercel.app/es/who-we-are#rick-futch",
+      name: "Rick Futch",
+      jobTitle: "Pastor Asociado, Adoración y Nueva Generación",
+      worksFor: { "@id": "https://nlc-rust.vercel.app/#church" },
+    },
+  ],
+};
 
 const pastors = [
   {
@@ -61,11 +90,29 @@ const values = [
 export default function WhoWeAreEs() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(aboutJsonLdEs).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         kicker="Quiénes Somos"
         title="Una familia de iglesia en misión."
         subtitle="Nuestra misión es hacer discípulos de Jesucristo en Bonita y más allá — ayudando a las personas a amar a Dios de todo corazón, aprender Su Palabra fielmente y vivir para Su gloria cada día. (Colosenses 1:28)"
       />
+
+      <section className="mx-auto max-w-6xl px-5 pt-10">
+        <p className="leading-relaxed text-sea-800/80">
+          New Life Church se reúne en 3971 Via Del Rey, Bonita Springs, FL,
+          con Life Groups los domingos a las 9:45 AM y Adoración a las 11:00
+          AM. Este sitio está en inglés y español — visita nuestra{" "}
+          <Link href="/who-we-are" className="font-semibold text-gold-600 hover:text-gold-500">
+            página en inglés
+          </Link>{" "}
+          para New Life Church en inglés.
+        </p>
+      </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20">
         <h2 className="font-display text-3xl font-semibold text-sea-900">

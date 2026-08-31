@@ -2,16 +2,60 @@ import PageHero from "../components/PageHero";
 import { createPageMetadata } from "../lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Giving",
+  title: "Online Giving & Tithing",
   description:
-    "Giving at New Life Church Bonita Springs is an act of worship. Give in person on Sundays or by mail — every gift fuels ministry in Bonita and beyond.",
+    "Give online or tithe securely through Realm at New Life Church Bonita Springs. Give in person Sundays at 11 AM, or by mail — every gift fuels ministry in Bonita and beyond.",
   path: "/give",
   locale: "en",
 });
 
+const giveJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nlc-rust.vercel.app/give#webpage",
+      name: "Giving at New Life Church Bonita Springs",
+      url: "https://nlc-rust.vercel.app/give",
+      inLanguage: "en-US",
+      isPartOf: { "@id": "https://nlc-rust.vercel.app/#church" },
+      about: { "@id": "https://nlc-rust.vercel.app/#church" },
+      potentialAction: {
+        "@type": "DonateAction",
+        target:
+          "https://onrealm.org/NewLifeChurchBonitaSprings/-/form/give/now",
+        recipient: { "@id": "https://nlc-rust.vercel.app/#church" },
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://nlc-rust.vercel.app/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Giving",
+          item: "https://nlc-rust.vercel.app/give",
+        },
+      ],
+    },
+  ],
+};
+
 export default function Give() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(giveJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         kicker="Giving"
         title="Generosity is worship."
@@ -27,8 +71,8 @@ export default function Give() {
             Give online in seconds.
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sand-100/80">
-            Secure online giving through Realm — one-time or recurring, from
-            any device.
+            Give online or tithe securely through Realm, our giving
+            platform — one-time or recurring, from any device.
           </p>
           <a
             href="https://onrealm.org/NewLifeChurchBonitaSprings/-/form/give/now"

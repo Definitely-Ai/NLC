@@ -7,12 +7,38 @@ import { createPageMetadata } from "./lib/metadata";
 import jamesPhoto from "../public/team/james.jpg";
 
 export const metadata = createPageMetadata({
-  title: "New Life Church | Bonita Springs, FL",
+  title: "New Life Church Bonita Springs, FL | Sundays 9:45 & 11 AM",
   description:
-    "We Love Bonita. New Life Church exists to make disciples of Jesus Christ in Bonita and beyond. Join us Sundays — Life Groups at 9:45 AM, Worship at 11:00 AM.",
+    "New Life Church in Bonita Springs, FL: Sundays Life Groups 9:45–10:30 AM, then Worship at 11:00 AM, at 3971 Via Del Rey. Come as you are — English and Spanish site.",
   path: "/",
   locale: "en",
 });
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nlc-rust.vercel.app/#webpage",
+      url: "https://nlc-rust.vercel.app/",
+      name: "New Life Church Bonita Springs, FL | Sundays 9:45 & 11 AM",
+      inLanguage: "en-US",
+      isPartOf: { "@id": "https://nlc-rust.vercel.app/#church" },
+      about: { "@id": "https://nlc-rust.vercel.app/#church" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://nlc-rust.vercel.app/",
+        },
+      ],
+    },
+  ],
+};
 
 /**
  * The ministries, in Family Life order. The five that carry a Family Life mark
@@ -84,6 +110,12 @@ const ministries: Array<{
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Hero */}
       <section className="relative flex min-h-[88vh] items-center overflow-hidden">
         <div
@@ -206,6 +238,14 @@ export default function Home() {
               Sunday worship, a Life Group table, or serving our
               neighbors across Bonita Springs — we&apos;re here to help people
               know Jesus and grow to be like Him.
+            </p>
+            <p className="mt-5 leading-relaxed text-sea-800/80">
+              We meet at 3971 Via Del Rey in Bonita Springs, FL, and this site
+              is written in English and Spanish — visit{" "}
+              <Link href="/es" className="font-semibold text-gold-600 hover:text-gold-500">
+                nlc-rust.vercel.app/es
+              </Link>{" "}
+              for Nueva Vida en español.
             </p>
             <Link
               href="/who-we-are"

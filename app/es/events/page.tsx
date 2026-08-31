@@ -7,6 +7,9 @@ import { createPageMetadata } from "../../lib/metadata";
 import { eventsEs } from "../../lib/events";
 import { wednesdayDinner } from "../../lib/groups";
 
+const siteUrl = "https://nlc-rust.vercel.app";
+const churchId = `${siteUrl}/#church`;
+
 export const metadata = createPageMetadata({
   title: "Eventos",
   description:
@@ -61,9 +64,38 @@ const t = {
   groups: "Ver Life Groups",
 };
 
+const eventsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Próximos eventos en New Life Church Bonita Springs",
+  inLanguage: "es-US",
+  itemListElement: eventsEs.map((e, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Event",
+      name: e.title,
+      startDate: e.start,
+      ...(e.end ? { endDate: e.end } : {}),
+      ...(e.text ? { description: e.text } : {}),
+      location: e.where
+        ? { "@type": "Place", name: e.where }
+        : { "@id": churchId },
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+    },
+  })),
+};
+
 export default function EventsEs() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(eventsJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero kicker={t.kicker} title={t.title} subtitle={t.subtitle} />
 
       {/* The standing Wednesday dinner, called out before anything dated */}

@@ -3,12 +3,57 @@ import PageHero from "../components/PageHero";
 import { createPageMetadata } from "../lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Schools",
+  title: "Christian Schools in Bonita Springs",
   description:
-    "Two Christian schools connected to New Life Church Bonita Springs — Bonita Springs Academy, a preschool for infants through VPK, and Grace Classical Academy, a classical Christian school for grades K–8.",
+    "Bonita Springs Academy, a Christian preschool for infants 6 weeks through VPK and a ministry of New Life Church, and Grace Classical Academy, a K–8 classical Christian school.",
   path: "/schools",
   locale: "en",
 });
+
+const schoolsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://nlc-rust.vercel.app/schools#bonita-springs-academy",
+      name: "Bonita Springs Academy",
+      description:
+        "A Christian preschool serving infants 6 weeks through VPK, and a ministry of New Life Church Bonita Springs.",
+      url: "https://www.bonitaspringsacademy.com/",
+      telephone: "+12399491845",
+      parentOrganization: { "@id": "https://nlc-rust.vercel.app/#church" },
+      areaServed: "Bonita Springs, FL",
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://nlc-rust.vercel.app/schools#grace-classical-academy",
+      name: "Grace Classical Academy",
+      description:
+        "A classical Christian school for kindergarten through 8th grade, in partnership with New Life Church Bonita Springs.",
+      url: "https://wearegca.com/",
+      areaServed: "Bonita Springs, FL",
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://nlc-rust.vercel.app/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Schools",
+          item: "https://nlc-rust.vercel.app/schools",
+        },
+      ],
+    },
+  ],
+};
 
 const schools = [
   {
@@ -65,6 +110,12 @@ const schools = [
 export default function Schools() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schoolsJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         kicker="Schools"
         title="Two schools. One conviction."
@@ -77,8 +128,11 @@ export default function Schools() {
           Which one fits your child?
         </h2>
         <p className="mt-2 max-w-2xl leading-relaxed text-sea-800/75">
-          The simplest way to tell them apart is age — they pick up almost
-          exactly where the other leaves off.
+          Bonita Springs Academy is a Christian preschool and a ministry of
+          New Life Church, serving infants 6 weeks through VPK. Grace
+          Classical Academy is an independent K–8 classical Christian school
+          the church partners with. The simplest way to tell them apart is
+          age — they pick up almost exactly where the other leaves off.
         </p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {schools.map((s) => (

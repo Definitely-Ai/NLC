@@ -2,16 +2,60 @@ import PageHero from "../../components/PageHero";
 import { createPageMetadata } from "../../lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Ofrendar",
+  title: "Ofrendas y Diezmos en Línea",
   description:
-    "Ofrendar en New Life Church Bonita Springs es un acto de adoración. Da en persona los domingos o por correo — cada ofrenda impulsa el ministerio en Bonita y más allá.",
+    "Da en línea o diezma de forma segura por Realm en New Life Church Bonita Springs. Da en persona los domingos a las 11 AM, o por correo — cada ofrenda impulsa el ministerio en Bonita y más allá.",
   path: "/es/give",
   locale: "es",
 });
 
+const giveJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nlc-rust.vercel.app/es/give#webpage",
+      name: "Ofrendar en New Life Church Bonita Springs",
+      url: "https://nlc-rust.vercel.app/es/give",
+      inLanguage: "es-US",
+      isPartOf: { "@id": "https://nlc-rust.vercel.app/#church" },
+      about: { "@id": "https://nlc-rust.vercel.app/#church" },
+      potentialAction: {
+        "@type": "DonateAction",
+        target:
+          "https://onrealm.org/NewLifeChurchBonitaSprings/-/form/give/now",
+        recipient: { "@id": "https://nlc-rust.vercel.app/#church" },
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Inicio",
+          item: "https://nlc-rust.vercel.app/es",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Ofrendar",
+          item: "https://nlc-rust.vercel.app/es/give",
+        },
+      ],
+    },
+  ],
+};
+
 export default function GiveEs() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(giveJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         kicker="Ofrendar"
         title="La generosidad es adoración."
@@ -27,8 +71,9 @@ export default function GiveEs() {
             Da en línea en segundos.
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sand-100/80">
-            Ofrenda segura en línea a través de Realm — una sola vez o
-            recurrente, desde cualquier dispositivo.
+            Da o diezma en línea de forma segura a través de Realm, nuestra
+            plataforma de ofrendas — una sola vez o recurrente, desde
+            cualquier dispositivo.
           </p>
           <a
             href="https://onrealm.org/NewLifeChurchBonitaSprings/-/form/give/now"

@@ -3,12 +3,57 @@ import PageHero from "../../components/PageHero";
 import { createPageMetadata } from "../../lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Escuelas",
+  title: "Escuelas Cristianas en Bonita Springs",
   description:
-    "Dos escuelas cristianas conectadas con New Life Church Bonita Springs — Bonita Springs Academy, un preescolar para bebés hasta VPK, y Grace Classical Academy, una escuela clásica cristiana de K a 8.º grado.",
+    "Bonita Springs Academy, preescolar cristiano para bebés de 6 semanas hasta VPK y ministerio de New Life Church, y Grace Classical Academy, escuela cristiana clásica de K a 8.º grado.",
   path: "/es/schools",
   locale: "es",
 });
+
+const schoolsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://nlc-rust.vercel.app/schools#bonita-springs-academy",
+      name: "Bonita Springs Academy",
+      description:
+        "Preescolar cristiano para bebés de 6 semanas hasta VPK, y un ministerio de New Life Church Bonita Springs.",
+      url: "https://www.bonitaspringsacademy.com/",
+      telephone: "+12399491845",
+      parentOrganization: { "@id": "https://nlc-rust.vercel.app/#church" },
+      areaServed: "Bonita Springs, FL",
+      inLanguage: "es-US",
+    },
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://nlc-rust.vercel.app/schools#grace-classical-academy",
+      name: "Grace Classical Academy",
+      description:
+        "Escuela cristiana clásica de kínder a 8.º grado, en colaboración con New Life Church Bonita Springs.",
+      url: "https://wearegca.com/",
+      areaServed: "Bonita Springs, FL",
+      inLanguage: "es-US",
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Inicio",
+          item: "https://nlc-rust.vercel.app/es",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Escuelas",
+          item: "https://nlc-rust.vercel.app/es/schools",
+        },
+      ],
+    },
+  ],
+};
 
 const schools = [
   {
@@ -65,6 +110,12 @@ const schools = [
 export default function SchoolsEs() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schoolsJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         kicker="Escuelas"
         title="Dos escuelas. Una convicción."
@@ -77,7 +128,11 @@ export default function SchoolsEs() {
           ¿Cuál le queda a tu hijo?
         </h2>
         <p className="mt-2 max-w-2xl leading-relaxed text-sea-800/75">
-          La forma más sencilla de distinguirlas es la edad — una empieza casi
+          Bonita Springs Academy es un preescolar cristiano y un ministerio de
+          New Life Church, que atiende desde bebés de 6 semanas hasta VPK.
+          Grace Classical Academy es una escuela cristiana clásica
+          independiente de K a 8.º grado con la que la iglesia colabora. La
+          forma más sencilla de distinguirlas es la edad — una empieza casi
           exactamente donde la otra termina.
         </p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">

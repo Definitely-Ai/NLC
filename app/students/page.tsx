@@ -3,12 +3,78 @@ import BrandIcon, { type BrandIconName } from "../components/BrandIcon";
 import { createPageMetadata } from "../lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Student Life",
+  title: "Student Life — Youth Group Bonita Springs",
   description:
-    "Student Life at New Life Church Bonita Springs — middle and high schoolers growing in faith, friendship, and fun. Sundays 9:45–10:30 AM and Wednesdays at 6 PM, plus worship music you'll actually want on repeat.",
+    "Student Life is our student ministry for 6th–12th grade at New Life Church Bonita Springs. Meets Sundays 9:45–10:30 AM and Wednesdays 6 PM, with a K–12 bus across Bonita — call (239) 992-2952.",
   path: "/students",
   locale: "en",
 });
+
+const studentsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalEvent",
+      name: "Student Life — Sunday",
+      description:
+        "Student Life, New Life Church's ministry for 6th–12th grade students, meets Sundays during Life Groups.",
+      eventSchedule: {
+        "@type": "Schedule",
+        repeatFrequency: "P1W",
+        scheduleTimezone: "America/New_York",
+        byDay: "https://schema.org/Sunday",
+        startTime: "09:45",
+        endTime: "10:30",
+      },
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      location: { "@id": "https://nlc-rust.vercel.app/#church" },
+      organizer: { "@id": "https://nlc-rust.vercel.app/#church" },
+      audience: {
+        "@type": "Audience",
+        audienceType: "6th–12th grade students",
+      },
+    },
+    {
+      "@type": "EducationalEvent",
+      name: "Student Life — Wednesday",
+      description:
+        "Student Life meets Wednesday nights after a family-friendly dinner in the gym; a K–12 bus runs across Bonita for students who need a ride.",
+      eventSchedule: {
+        "@type": "Schedule",
+        repeatFrequency: "P1W",
+        scheduleTimezone: "America/New_York",
+        byDay: "https://schema.org/Wednesday",
+        startTime: "18:00",
+      },
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      location: { "@id": "https://nlc-rust.vercel.app/#church" },
+      organizer: { "@id": "https://nlc-rust.vercel.app/#church" },
+      audience: {
+        "@type": "Audience",
+        audienceType: "6th–12th grade students",
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://nlc-rust.vercel.app/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Student Life",
+          item: "https://nlc-rust.vercel.app/students",
+        },
+      ],
+    },
+  ],
+};
 
 const vibes: Array<{
   icon: BrandIconName;
@@ -88,6 +154,12 @@ const calendar = {
 export default function Students() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(studentsJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Hero */}
       <section className="relative flex min-h-[70vh] items-center overflow-hidden">
         <div
@@ -109,6 +181,12 @@ export default function Students() {
           <p className="animate-fade-up delay-200 mt-6 max-w-xl text-xl leading-relaxed text-sea-50/90">
             Faith, friends, and food — the early church figured that combo out
             in Acts 2. Sundays 9:45–10:30 AM and Wednesdays at 6 PM.
+          </p>
+          <p className="animate-fade-up delay-200 mt-3 max-w-xl text-base leading-relaxed text-sea-50/75">
+            Student Life is New Life Church&apos;s ministry for 6th–12th grade
+            students in Bonita Springs. It meets Sundays 9:45–10:30 AM during
+            Life Groups and Wednesdays at 6:00 PM, and a church bus runs K–12
+            students across Bonita on Wednesday nights.
           </p>
           <div className="animate-fade-up delay-300 mt-8 flex flex-wrap gap-4">
             <Link

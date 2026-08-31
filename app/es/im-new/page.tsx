@@ -9,9 +9,9 @@ import jamesPhoto from "../../../public/team/james.jpg";
 import rickPhoto from "../../../public/team/rick.jpg";
 
 export const metadata = createPageMetadata({
-  title: "Soy Nuevo",
+  title: "Planifica tu Visita",
   description:
-    "¿Planificas tu primera visita a New Life Church Bonita Springs? Aquí está todo lo que necesitas saber — horarios, qué esperar, programas para niños y direcciones.",
+    "¿Planificas tu primera visita? Iglesia cristiana en Bonita Springs, FL — Life Groups domingo 9:45 AM, Adoración 11:00 AM, qué esperar y qué vestir. 3971 Via Del Rey, (239) 992-2952.",
   path: "/es/im-new",
   locale: "es",
 });
@@ -100,13 +100,58 @@ const faqs = [
   },
   {
     q: "¿Qué pasa los miércoles por la noche?",
-    a: "Cena en el gimnasio a las 6:00, y luego cada quien a su salón: Life Groups para adultos, Student Life para 6.º–12.º y Kidz Klub para K–5.º hasta las 8:00. Ven con hambre y trae a toda la familia.",
+    a: "Una cena familiar en el gimnasio es de 6:00 a 6:30 PM, y luego cada quien a su salón: Life Groups para adultos a las 6:00 PM, Student Life (6.º–12.º) a las 6:00 PM, y Kidz Klub (K–5.º) de 6:00 a 8:00 PM. La iglesia lleva en autobús a estudiantes de K–12 por toda Bonita los miércoles — llama al (239) 992-2952 para el punto de recogida. Ven con hambre y trae a toda la familia.",
   },
 ];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "es-US",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: f.a,
+    },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Inicio",
+      item: "https://nlc-rust.vercel.app/es",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Soy Nuevo",
+      item: "https://nlc-rust.vercel.app/es/im-new",
+    },
+  ],
+};
 
 export default function ImNewEs() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         kicker="Soy Nuevo"
         title="Te guardamos un asiento."
