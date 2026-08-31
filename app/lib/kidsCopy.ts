@@ -110,6 +110,36 @@ export const kidsCopyEn: KidsCopy = {
     },
   ],
 
+  gallery: {
+    kicker: "Straight off a Wednesday",
+    title: "Loud, messy, and worth the drive.",
+    body: "Real nights at New Life — a summer Family Fun Night on the lawn, the bus ride home, and a camp full of raised hands. Not a stock photo among them.",
+    shots: [
+      {
+        src: "/kids/fun-night.mp4",
+        poster: "/kids/fun-night.jpg",
+        video: true,
+        alt: "Kids and families playing lawn games at a Family Fun Night at New Life Church",
+      },
+      {
+        src: "/kids/camp.jpg",
+        alt: "Kids in matching camp shirts with their hands in the air under a Welcome Camp Family banner",
+      },
+      {
+        src: "/kids/games.jpg",
+        alt: "Kids playing a pool-noodle game on the pavement at a Family Fun Night",
+      },
+      {
+        src: "/kids/slide.jpg",
+        alt: "A child running off the end of a slip-and-slide on the church lawn",
+      },
+      {
+        src: "/kids/bus.jpg",
+        alt: "Kids riding together on the New Life Church bus",
+      },
+    ],
+  },
+
   bigNights: {
     kicker: "Beyond a normal Wednesday",
     title: "The nights the whole family comes.",
@@ -240,6 +270,36 @@ export const kidsCopyEs: KidsCopy = {
       text: "Mismos salones, mismas caras, mismo ritmo. Esa constancia es el punto — es lo que convierte a un niño nervioso en su primera visita en un habitual para la tercera semana.",
     },
   ],
+
+  gallery: {
+    kicker: "Directo de un miércoles",
+    title: "Ruidoso, desordenado y vale el viaje.",
+    body: "Noches reales en New Life — una Family Fun Night de verano en el césped, el viaje de regreso en el autobús y un campamento lleno de manos levantadas. Ni una sola foto de banco de imágenes.",
+    shots: [
+      {
+        src: "/kids/fun-night.mp4",
+        poster: "/kids/fun-night.jpg",
+        video: true,
+        alt: "Niños y familias jugando en el césped durante una Family Fun Night en New Life Church",
+      },
+      {
+        src: "/kids/camp.jpg",
+        alt: "Niños con camisetas del campamento levantando las manos bajo un letrero de bienvenida",
+      },
+      {
+        src: "/kids/games.jpg",
+        alt: "Niños jugando con fideos de piscina en el pavimento durante una Family Fun Night",
+      },
+      {
+        src: "/kids/slide.jpg",
+        alt: "Una niña saliendo corriendo del tobogán de agua en el césped de la iglesia",
+      },
+      {
+        src: "/kids/bus.jpg",
+        alt: "Niños viajando juntos en el autobús de New Life Church",
+      },
+    ],
+  },
 
   bigNights: {
     kicker: "Más allá de un miércoles normal",
